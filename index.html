@@ -1,0 +1,3227 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบติดตามชั่วโมงทำงานคลังสินค้า</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --forest-950: #042F2E;
+            --forest-900: #064E3B;
+            --forest-800: #065F46;
+            --emerald-600: #059669;
+            --emerald-500: #10B981;
+            --emerald-100: #D1FAE5;
+            --emerald-50: #ECFDF5;
+            --sage-bg: #F3F7F5;
+            --surface: #FFFFFF;
+            --border: #E2E8F0;
+            --border-soft: #EDF2F0;
+            --text-main: #0F172A;
+            --text-sub: #475569;
+            --text-muted: #64748B;
+            --danger: #B91C1C;
+            --danger-bg: #FEF2F2;
+            --danger-border: #FECACA;
+            --warn: #B45309;
+            --warn-bg: #FFFBEB;
+            --warn-border: #FDE68A;
+            --radius-xl: 18px;
+            --radius-lg: 14px;
+            --radius-md: 10px;
+            --shadow-sm: 0 1px 3px rgba(6, 78, 59, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+            --shadow-md: 0 6px 20px rgba(6, 78, 59, 0.07), 0 2px 6px rgba(15, 23, 42, 0.03);
+            --shadow-lg: 0 16px 40px rgba(6, 78, 59, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Prompt', 'Sarabun', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: var(--sage-bg);
+            background-image:
+                radial-gradient(ellipse 85% 32% at 50% -8%, rgba(16, 185, 129, 0.15), transparent 70%),
+                radial-gradient(ellipse 45% 24% at 92% 0%, rgba(6, 78, 59, 0.08), transparent 60%);
+            background-repeat: no-repeat;
+            color: var(--text-main);
+            font-size: 15px;
+            line-height: 1.5;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .tabular {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #E9F2EE; }
+        ::-webkit-scrollbar-thumb { background: #A7D7C5; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--emerald-600); }
+
+        /* Header Glassmorphism */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(6, 78, 59, 0.1);
+            box-shadow: 0 2px 16px rgba(6, 78, 59, 0.04);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1760px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 14px 0;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, var(--forest-900), var(--emerald-500));
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 16px rgba(6, 78, 59, 0.22);
+            flex-shrink: 0;
+        }
+
+        .brand-title {
+            font-size: 21px;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: -0.01em;
+            line-height: 1.25;
+        }
+
+        .brand-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-top: 4px;
+            font-size: 13px;
+        }
+
+        .pill-live {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 2px 10px;
+            border-radius: 99px;
+            background: var(--emerald-50);
+            border: 1px solid #A7F3D0;
+            color: var(--forest-800);
+            font-weight: 500;
+        }
+
+        .pulse-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--emerald-500);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.85); }
+        }
+
+        .pill-muted {
+            padding: 2px 10px;
+            border-radius: 99px;
+            background: #F1F5F9;
+            color: var(--text-sub);
+            font-weight: 500;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 10px 18px;
+            border-radius: 12px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--forest-900), var(--emerald-600));
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(6, 78, 59, 0.2);
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.06);
+            box-shadow: 0 6px 18px rgba(6, 78, 59, 0.28);
+            transform: translateY(-1px);
+        }
+
+        .btn-soft {
+            background: var(--emerald-50);
+            color: var(--forest-800);
+            border-color: #A7F3D0;
+        }
+
+        .btn-soft:hover {
+            background: var(--emerald-100);
+        }
+
+        .btn-outline {
+            background: #fff;
+            color: var(--text-sub);
+            border-color: var(--border);
+        }
+
+        .btn-outline:hover {
+            background: #F8FAFC;
+            border-color: #CBD5E1;
+            color: var(--text-main);
+        }
+
+        .btn-danger-outline {
+            background: #fff;
+            color: var(--text-muted);
+            border-color: var(--border);
+        }
+
+        .btn-danger-outline:hover {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border-color: var(--danger-border);
+        }
+
+        /* Main Layout */
+        main.container {
+            padding-top: 22px;
+            padding-bottom: 48px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Alert Banner */
+        .alert-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 18px;
+            border-radius: var(--radius-lg);
+            border: 1px solid #A7F3D0;
+            background: var(--emerald-50);
+            color: var(--forest-900);
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .alert-bar.error {
+            background: var(--danger-bg);
+            border-color: var(--danger-border);
+            color: var(--danger);
+        }
+
+        /* Cards */
+        .card {
+            background: var(--surface);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-sm);
+            padding: 20px;
+            transition: box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 14px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid var(--border-soft);
+            flex-wrap: wrap;
+        }
+
+        .card-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .dot-green { background: var(--emerald-500); }
+        .dot-slate { background: #94A3B8; }
+        .dot-red { background: var(--danger); }
+
+        .card-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .card-sub {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Filter Bar */
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 14px;
+            align-items: end;
+        }
+
+        .col-3 { grid-column: span 3; }
+        .col-2 { grid-column: span 2; }
+        .col-1 { grid-column: span 1; }
+
+        .field-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-sub);
+            margin-bottom: 6px;
+        }
+
+        .input, .select {
+            width: 100%;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-main);
+            background: #F8FAF9;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 10px 13px;
+            outline: none;
+            transition: all 0.16s ease;
+        }
+
+        .input:focus, .select:focus {
+            background: #fff;
+            border-color: var(--emerald-600);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+        }
+
+        .filter-footer {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-soft);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 13px;
+            color: var(--text-sub);
+        }
+
+        /* Pill Tabs */
+        .tabs-nav {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            padding: 7px;
+            border-radius: 16px;
+            background: rgba(6, 78, 59, 0.055);
+            border: 1px solid rgba(6, 78, 59, 0.1);
+        }
+
+        .tab-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 18px;
+            border-radius: 12px;
+            border: none;
+            background: transparent;
+            color: var(--text-sub);
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.75);
+            color: var(--forest-900);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--forest-900), var(--emerald-600));
+            color: #fff;
+            box-shadow: 0 6px 16px rgba(6, 78, 59, 0.2);
+        }
+
+        .tab-label {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .tab-badge {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 2px 10px;
+            border-radius: 99px;
+            background: #fff;
+            color: var(--text-sub);
+            border: 1px solid var(--border);
+        }
+
+        .tab-badge.danger {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border-color: var(--danger-border);
+        }
+
+        .tab-btn.active .tab-badge {
+            background: rgba(255, 255, 255, 0.22);
+            color: #fff;
+            border-color: transparent;
+        }
+
+        /* KPI Grid */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .kpi-card {
+            background: var(--surface);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            border-radius: var(--radius-xl);
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .kpi-card.clickable {
+            cursor: pointer;
+        }
+
+        .kpi-label {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .kpi-value {
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-top: 8px;
+            color: var(--text-main);
+        }
+
+        .kpi-value.green { color: var(--forest-900); }
+        .kpi-value.emerald { color: var(--emerald-600); }
+        .kpi-value.red { color: var(--danger); }
+
+        .kpi-sub {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        .kpi-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .kpi-icon.green { background: var(--emerald-50); color: var(--emerald-600); }
+        .kpi-icon.red { background: var(--danger-bg); color: var(--danger); }
+        .kpi-icon.slate { background: #F1F5F9; color: #475569; }
+
+        /* 2-Column Dashboard Grid */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        /* Tables */
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+        }
+
+        .table-wrap.borderless {
+            border: none;
+            border-radius: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        thead th {
+            background: #F8FAF9;
+            color: var(--text-sub);
+            font-weight: 600;
+            font-size: 13px;
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        tbody td {
+            padding: 11px 14px;
+            border-bottom: 1px solid var(--border-soft);
+            vertical-align: middle;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background: rgba(236, 253, 245, 0.5);
+        }
+
+        .text-right { text-align: right; }
+        .text-center { text-align: center; }
+        .nowrap { white-space: nowrap; }
+        .fw-600 { font-weight: 600; }
+        .fw-700 { font-weight: 700; }
+
+        /* Compact Badges */
+        .rank-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 700;
+            background: var(--emerald-50);
+            color: var(--forest-800);
+        }
+
+        .rank-num.muted {
+            background: #F1F5F9;
+            color: var(--text-sub);
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            font-weight: 500;
+            padding: 2px 9px;
+            border-radius: 99px;
+            background: #F8FAFC;
+            border: 1px solid var(--border);
+            color: var(--text-sub);
+            white-space: nowrap;
+        }
+
+        .tag.green {
+            background: var(--emerald-50);
+            border-color: #A7F3D0;
+            color: var(--forest-800);
+        }
+
+        .tag.red {
+            background: var(--danger-bg);
+            border-color: var(--danger-border);
+            color: var(--danger);
+        }
+
+        .tag.warn {
+            background: var(--warn-bg);
+            border-color: var(--warn-border);
+            color: var(--warn);
+        }
+
+        .bar-track {
+            width: 96px;
+            height: 8px;
+            background: #E9F2EE;
+            border-radius: 99px;
+            overflow: hidden;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 99px;
+            background: linear-gradient(90deg, var(--forest-800), var(--emerald-500));
+        }
+
+        .bar-fill.muted {
+            background: #94A3B8;
+        }
+
+        /* Sub-filter pills */
+        .sub-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .sf-btn {
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 500;
+            padding: 7px 15px;
+            border-radius: 99px;
+            border: 1px solid var(--border);
+            background: #fff;
+            color: var(--text-sub);
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+
+        .sf-btn:hover {
+            background: var(--emerald-50);
+            border-color: #A7F3D0;
+            color: var(--forest-900);
+        }
+
+        .sf-btn.active {
+            background: var(--forest-800);
+            border-color: var(--forest-800);
+            color: #fff;
+            box-shadow: 0 3px 10px rgba(6, 95, 70, 0.22);
+        }
+
+        /* Fixed 3-slot action grid in Review Table */
+        .action-grid {
+            display: inline-grid;
+            grid-template-columns: 112px 118px 36px;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .act-btn {
+            height: 34px;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            border: 1px solid transparent;
+        }
+
+        .act-view {
+            width: 112px;
+            background: #fff;
+            color: var(--forest-800);
+            border-color: #A7F3D0;
+        }
+        .act-view:hover { background: var(--emerald-50); }
+
+        .act-main {
+            width: 118px;
+            background: var(--forest-800);
+            color: #fff;
+        }
+        .act-main:hover { background: var(--emerald-600); }
+
+        .act-dark {
+            width: 118px;
+            background: #334155;
+            color: #fff;
+        }
+        .act-dark:hover { background: #1E293B; }
+
+        .act-del {
+            width: 36px;
+            background: #fff;
+            color: #94A3B8;
+            border-color: var(--border);
+        }
+        .act-del:hover {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border-color: var(--danger-border);
+        }
+
+        /* SVG Chart Container */
+        .chart-box {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .chart-legend {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            margin-top: 12px;
+            font-size: 13px;
+            color: var(--text-sub);
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .legend-swatch {
+            width: 13px;
+            height: 13px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .legend-line {
+            width: 22px;
+            height: 0;
+            display: inline-block;
+        }
+
+        /* Summary Toolbar */
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 240px;
+            max-width: 380px;
+        }
+
+        .search-wrap svg {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94A3B8;
+            pointer-events: none;
+        }
+
+        .search-wrap .input {
+            padding-left: 38px;
+        }
+
+        /* Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(15, 23, 42, 0.48);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-card {
+            background: #fff;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 560px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+            animation: modalIn 0.18s ease-out;
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.97) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 22px;
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .modal-close {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            border: none;
+            background: #F1F5F9;
+            color: var(--text-sub);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover { background: #E2E8F0; color: var(--text-main); }
+
+        .modal-body {
+            padding: 20px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .modal-foot {
+            padding: 14px 22px;
+            border-top: 1px solid var(--border-soft);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+            background: #FAFDFB;
+            border-radius: 0 0 20px 20px;
+        }
+
+        /* Slide-Over Drawer (Modern Enterprise SaaS) */
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 110;
+            background: rgba(4, 47, 46, 0.36);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: flex-end;
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .drawer-panel {
+            width: 100%;
+            max-width: 600px;
+            height: 100vh;
+            background: #FFFFFF;
+            box-shadow: -12px 0 44px rgba(4, 47, 46, 0.16);
+            border-left: 1px solid rgba(6, 78, 59, 0.1);
+            display: flex;
+            flex-direction: column;
+            animation: slideInRight 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        .drawer-head {
+            padding: 22px 26px;
+            border-bottom: 1px solid var(--border-soft);
+            background: linear-gradient(180deg, #F6FBF8 0%, #FFFFFF 100%);
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .drawer-profile {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .emp-avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--forest-900), var(--emerald-500));
+            color: #FFFFFF;
+            font-size: 18px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 6px 16px rgba(6, 78, 59, 0.22);
+            letter-spacing: 0.02em;
+        }
+
+        .drawer-emp-name {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.25;
+        }
+
+        .drawer-emp-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .drawer-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 22px 26px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            background: #FAFDFB;
+        }
+
+        .drawer-foot {
+            padding: 16px 26px;
+            border-top: 1px solid var(--border-soft);
+            background: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        /* Summary Strip & Progress Bar in Drawer */
+        .stat-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .stat-tile {
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px 16px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stat-tile-label {
+            font-size: 12.5px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .stat-tile-val {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-top: 4px;
+            line-height: 1.2;
+        }
+
+        .stat-tile-val.green { color: var(--forest-900); }
+        .stat-tile-val.emerald { color: var(--emerald-600); }
+        .stat-tile-val.red { color: var(--danger); }
+
+        .progress-card {
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 15px 16px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .progress-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-sub);
+            margin-bottom: 10px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            border-radius: 99px;
+            background: #EDF2F0;
+            overflow: hidden;
+            display: flex;
+            gap: 2px;
+        }
+
+        .prog-seg-normal {
+            height: 100%;
+            background: var(--forest-800);
+            transition: width 0.3s ease;
+        }
+
+        .prog-seg-ot {
+            height: 100%;
+            background: var(--emerald-500);
+            transition: width 0.3s ease;
+        }
+
+        .prog-seg-over {
+            height: 100%;
+            background: #DC2626;
+            transition: width 0.3s ease;
+        }
+
+        .progress-scale {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-size: 11.5px;
+            color: var(--text-muted);
+        }
+
+        /* 3-Column Horizontal Timeline Card */
+        .section-heading {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-sub);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .timeline-card {
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px 18px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .timeline-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .time-box {
+            background: #F8FAF9;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 14px;
+            text-align: center;
+        }
+
+        .time-box.missing {
+            background: var(--danger-bg);
+            border: 1.5px dashed var(--danger-border);
+        }
+
+        .time-box-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .time-box.missing .time-box-label {
+            color: var(--danger);
+        }
+
+        .time-box-clock {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--forest-950);
+            margin-top: 3px;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .time-box.missing .time-box-clock {
+            font-size: 15px;
+            color: var(--danger);
+            margin-top: 6px;
+        }
+
+        .time-box-date {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        .timeline-connector {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            min-width: 112px;
+        }
+
+        .duration-pill {
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 99px;
+            background: var(--emerald-50);
+            color: var(--forest-800);
+            border: 1px solid #A7F3D0;
+            white-space: nowrap;
+        }
+
+        .duration-pill.danger {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border-color: var(--danger-border);
+        }
+
+        .connector-line {
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #CBD5E1, var(--emerald-500), #CBD5E1);
+            position: relative;
+        }
+
+        .connector-line::after {
+            content: '';
+            position: absolute;
+            right: -1px;
+            top: -3px;
+            width: 8px;
+            height: 8px;
+            border-top: 2px solid var(--emerald-600);
+            border-right: 2px solid var(--emerald-600);
+            transform: rotate(45deg);
+        }
+
+        /* Issue Banner & Inline Action Box in Drawer */
+        .issue-banner {
+            background: var(--danger-bg);
+            border: 1px solid var(--danger-border);
+            border-radius: 14px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            color: var(--danger);
+        }
+
+        .action-panel {
+            background: #FFFFFF;
+            border: 1px solid #A7F3D0;
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .info-box {
+            background: #F8FAF9;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 14px 16px;
+        }
+
+        .trip-item {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 13px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .upload-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .upload-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 6px;
+            padding: 16px 12px;
+            border-radius: 13px;
+            border: 1.5px dashed #A7F3D0;
+            background: var(--emerald-50);
+            color: var(--forest-800);
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+
+        .upload-box:hover {
+            background: var(--emerald-100);
+            border-color: var(--emerald-600);
+        }
+
+        .upload-box.alt {
+            background: #F8FAFC;
+            border-color: #CBD5E1;
+            color: var(--text-sub);
+        }
+
+        .upload-box.alt:hover {
+            background: #F1F5F9;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 36px 16px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1280px) {
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 1024px) {
+            .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+            .tabs-nav { grid-template-columns: repeat(2, 1fr); }
+            .col-3, .col-2 { grid-column: span 6; }
+            .col-1 { grid-column: span 12; }
+        }
+
+        @media (max-width: 640px) {
+            .kpi-grid { grid-template-columns: 1fr; }
+            .col-3, .col-2, .col-1 { grid-column: span 12; }
+            .upload-grid { grid-template-columns: 1fr; }
+            .stat-strip { grid-template-columns: 1fr; }
+            .timeline-grid { grid-template-columns: 1fr; }
+            .connector-line { display: none; }
+            .container { padding: 0 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- แถบหัวด้านบน -->
+    <header class="app-header">
+        <div class="container">
+            <div class="header-inner">
+                <div class="brand">
+                    <div class="brand-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <polyline points="12 7 12 12 15.5 14"></polyline>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="brand-title">ระบบติดตามชั่วโมงทำงานคลังสินค้า</h1>
+                        <div class="brand-meta">
+                            <span class="pill-live">
+                                <span class="pulse-dot"></span>
+                                <span id="dataSourceStatus">ข้อมูลจำลอง (9 คลัง · ธ.ค. 2026)</span>
+                            </span>
+                            <span id="hrStatusBadge" class="pill-muted">ข้อมูลตำแหน่ง: 0 รายชื่อ</span>
+                            <span id="dupCountBadge" class="pill-muted">ตัดแถวซ้ำ: 0 รายการ</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <button type="button" class="btn btn-primary" onclick="openDataModal()">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                            <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path>
+                        </svg>
+                        <span>ตั้งค่าและดึงข้อมูล</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- เนื้อหาหลัก -->
+    <main class="container">
+
+        <!-- กล่องแจ้งเตือน -->
+        <div id="alertBox" class="alert-bar hidden">
+            <span id="alertText"></span>
+            <button type="button" class="modal-close" onclick="hideAlert()" aria-label="ปิด">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+
+        <!-- แถบตัวกรองหลัก -->
+        <section class="card">
+            <div class="filter-grid">
+                <div class="col-3">
+                    <label class="field-label" for="filterStartDate">ตั้งแต่วันที่</label>
+                    <input id="filterStartDate" type="date" class="input" onchange="applyGlobalFilters()">
+                </div>
+                <div class="col-3">
+                    <label class="field-label" for="filterEndDate">ถึงวันที่</label>
+                    <input id="filterEndDate" type="date" class="input" onchange="applyGlobalFilters()">
+                </div>
+                <div class="col-3">
+                    <label class="field-label" for="filterDepot">คลังสินค้า</label>
+                    <select id="filterDepot" class="select" onchange="applyGlobalFilters()">
+                        <option value="ALL">ทุกคลัง (9 คลัง)</option>
+                    </select>
+                </div>
+                <div class="col-2">
+                    <label class="field-label" for="filterPosition">ตำแหน่ง</label>
+                    <select id="filterPosition" class="select" onchange="applyGlobalFilters()">
+                        <option value="ALL">ทุกตำแหน่ง</option>
+                    </select>
+                </div>
+                <div class="col-1">
+                    <button type="button" class="btn btn-soft" style="width:100%;" onclick="resetFilters()" title="ล้างตัวกรอง">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                            <path d="M3 3v5h5"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="filter-footer">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    <span>ช่วงวันที่แสดงผล:</span>
+                    <span id="dateRangeBadge" class="tag green tabular">-</span>
+                </div>
+                <span style="color:var(--text-muted);">รูปแบบวันที่: วัน/เดือน/ปี (dd/mm/yyyy)</span>
+            </div>
+        </section>
+
+        <!-- แถบเมนู 4 แท็บหลัก -->
+        <nav class="tabs-nav">
+            <button type="button" id="tab-overview" class="tab-btn active" onclick="switchTab('overview')">
+                <span class="tab-label">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>
+                    <span>แดชบอร์ดภาพรวม</span>
+                </span>
+            </button>
+
+            <button type="button" id="tab-review" class="tab-btn" onclick="switchTab('review')">
+                <span class="tab-label">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                    <span>คิวรอตรวจสอบ</span>
+                </span>
+                <span id="badgeReview" class="tab-badge danger tabular">0</span>
+            </button>
+
+            <button type="button" id="tab-summary" class="tab-btn" onclick="switchTab('summary')">
+                <span class="tab-label">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line><line x1="9" y1="9" x2="9" y2="21"></line></svg>
+                    <span>สรุปรายวัน</span>
+                </span>
+                <span id="badgeSummary" class="tab-badge tabular">0</span>
+            </button>
+
+            <button type="button" id="tab-history" class="tab-btn" onclick="switchTab('history')">
+                <span class="tab-label">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><polyline points="12 7 12 12 15 14"></polyline></svg>
+                    <span>ประวัติแก้ไข</span>
+                </span>
+                <span id="badgeHistory" class="tab-badge tabular">0</span>
+            </button>
+        </nav>
+
+        <!-- แท็บ 1: แดชบอร์ดภาพรวม -->
+        <section id="panel-overview" style="display:flex;flex-direction:column;gap:20px;">
+            <!-- การ์ด KPI 4 ใบ -->
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div>
+                        <div class="kpi-label">กำลังทำงาน (คน)</div>
+                        <div id="kpiWorking" class="kpi-value green tabular">0</div>
+                    </div>
+                    <div class="kpi-icon green">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    </div>
+                </div>
+
+                <div class="kpi-card clickable" onclick="switchTab('review')">
+                    <div>
+                        <div class="kpi-label">รอตรวจสอบ (รายการ)</div>
+                        <div id="kpiPending" class="kpi-value red tabular">0</div>
+                    </div>
+                    <div class="kpi-icon red">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <div>
+                        <div class="kpi-label">ชั่วโมงทำงานรวม (ชม.)</div>
+                        <div id="kpiTotalHours" class="kpi-value tabular">0.0</div>
+                    </div>
+                    <div class="kpi-icon slate">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 15"></polyline></svg>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <div>
+                        <div class="kpi-label">ชั่วโมงล่วงเวลารวม (ชม.)</div>
+                        <div id="kpiOvertime" class="kpi-value emerald tabular">0.0</div>
+                    </div>
+                    <div class="kpi-icon green">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ตารางคู่ 1: ชั่วโมงมากที่สุด / น้อยที่สุด 10 อันดับ -->
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title-wrap">
+                            <span class="dot dot-green"></span>
+                            <h2 class="card-title">ชั่วโมงมากที่สุด 10 อันดับ</h2>
+                        </div>
+                    </div>
+                    <div class="table-wrap borderless">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th style="width:42px;">#</th>
+                                    <th>พนักงาน</th>
+                                    <th class="text-right">สัดส่วน</th>
+                                    <th class="text-right">ชม.รวม</th>
+                                    <th class="text-right">เฉลี่ย/วัน</th>
+                                    <th class="text-right">วัน</th>
+                                </tr>
+                            </thead>
+                            <tbody id="top10Body"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title-wrap">
+                            <span class="dot dot-slate"></span>
+                            <h2 class="card-title">ชั่วโมงน้อยที่สุด 10 อันดับ</h2>
+                        </div>
+                    </div>
+                    <div class="table-wrap borderless">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th style="width:42px;">#</th>
+                                    <th>พนักงาน</th>
+                                    <th class="text-right">สัดส่วน</th>
+                                    <th class="text-right">ชม.รวม</th>
+                                    <th class="text-right">เฉลี่ย/วัน</th>
+                                    <th class="text-right">วัน</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bottom10Body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ตารางคู่ 2: โอทีรายสัปดาห์ / โอทีรายเดือน -->
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title-wrap">
+                            <span class="dot dot-red"></span>
+                            <h2 class="card-title">โอทีรายสัปดาห์ เป้า 36 ชม.</h2>
+                        </div>
+                        <span id="weeklyOtSubtitle" class="card-sub">10 อันดับสูงสุด · เกินแล้ว 0 คน</span>
+                    </div>
+                    <div class="table-wrap borderless">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th style="width:42px;">#</th>
+                                    <th>พนักงาน</th>
+                                    <th class="text-center">สถานะ</th>
+                                    <th class="text-center">สัปดาห์สูงสุด</th>
+                                    <th class="text-right">โอที (ชม.)</th>
+                                    <th class="text-right">เกินกี่ครั้ง</th>
+                                </tr>
+                            </thead>
+                            <tbody id="weeklyOtBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title-wrap">
+                            <span class="dot dot-red"></span>
+                            <h2 class="card-title">โอทีรายเดือน เป้า 104 ชม.</h2>
+                        </div>
+                        <span id="monthlyOtSubtitle" class="card-sub">10 อันดับสูงสุด · เกินแล้ว 0 คน · เสี่ยงเกิน 0 คน</span>
+                    </div>
+                    <div class="table-wrap borderless">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th style="width:42px;">#</th>
+                                    <th>พนักงาน</th>
+                                    <th class="text-center">สถานะ</th>
+                                    <th class="text-right">ปัจจุบัน</th>
+                                    <th class="text-right">คาดการณ์</th>
+                                    <th class="text-right">% ของเป้า</th>
+                                </tr>
+                            </thead>
+                            <tbody id="monthlyOtBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- กราฟแท่งซ้อนคู่ (SVG คมชัด) -->
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title-wrap">
+                            <span class="dot dot-green"></span>
+                            <h2 class="card-title">สิบล้อ จำนวนชั่วโมงทำงาน (เฉลี่ยต่อคนต่อวัน)</h2>
+                        </div>
+                    </div>
+                    <div id="tenWheelChartBox" class="chart-box"></div>
+                    <div class="chart-legend">
+                        <span class="legend-item"><span class="legend-line" style="border-top:2px dashed #B91C1C;"></span>เป้าหมาย (12 ชม.)</span>
+                        <span class="legend-item"><span class="legend-line" style="border-top:2px dotted #475569;"></span>ชั่วโมงปกติ (8 ชม.)</span>
+                        <span class="legend-item"><span class="legend-swatch" style="background:#10B981;"></span>โอทีหลังเลิกงาน</span>
+                        <span class="legend-item"><span class="legend-swatch" style="background:#4B635B;"></span>ชั่วโมงทำงานปกติ</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title-wrap">
+                            <span class="dot dot-green"></span>
+                            <h2 class="card-title">เทรลเลอร์ จำนวนชั่วโมงทำงาน (เฉลี่ยต่อคนต่อวัน)</h2>
+                        </div>
+                    </div>
+                    <div id="trailerChartBox" class="chart-box"></div>
+                    <div class="chart-legend">
+                        <span class="legend-item"><span class="legend-line" style="border-top:2px dashed #B91C1C;"></span>เป้าหมาย (12 ชม.)</span>
+                        <span class="legend-item"><span class="legend-line" style="border-top:2px dotted #475569;"></span>ชั่วโมงปกติ (8 ชม.)</span>
+                        <span class="legend-item"><span class="legend-swatch" style="background:#10B981;"></span>โอทีหลังเลิกงาน</span>
+                        <span class="legend-item"><span class="legend-swatch" style="background:#4B635B;"></span>ชั่วโมงทำงานปกติ</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- แท็บ 2: คิวรอตรวจสอบ -->
+        <section id="panel-review" class="hidden">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">คิวรายการรอตรวจสอบ</h2>
+                    <div class="sub-filters">
+                        <button type="button" class="sf-btn active" data-rf="ALL" onclick="setReviewFilter('ALL')">ทั้งหมด</button>
+                        <button type="button" class="sf-btn" data-rf="OVER_12H" onclick="setReviewFilter('OVER_12H')">เกิน 12 ชม.</button>
+                        <button type="button" class="sf-btn" data-rf="MISSING_OUT" onclick="setReviewFilter('MISSING_OUT')">ขาดเวลาออก</button>
+                        <button type="button" class="sf-btn" data-rf="MISSING_IN" onclick="setReviewFilter('MISSING_IN')">ขาดเวลาเข้า</button>
+                        <button type="button" class="sf-btn" data-rf="SHORT_TRIP" onclick="setReviewFilter('SHORT_TRIP')">เวลาสั้นผิดปกติ</button>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>วันที่</th>
+                                <th>พนักงาน</th>
+                                <th>ตำแหน่ง</th>
+                                <th>คลังสินค้า</th>
+                                <th>ประเภทปัญหา</th>
+                                <th class="text-right" style="width:300px;">จัดการ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reviewTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- แท็บ 3: สรุปรายวัน -->
+        <section id="panel-summary" class="hidden" style="display:flex;flex-direction:column;gap:18px;">
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div>
+                        <div class="kpi-label">เฉลี่ยต่อคน (ชม./คน)</div>
+                        <div id="sumAvgPerPerson" class="kpi-value green tabular">0.00</div>
+                        <div id="sumTotalPeople" class="kpi-sub">พนักงานทั้งหมด 0 คน</div>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div>
+                        <div class="kpi-label">เฉลี่ยต่อวัน (ชม./วัน)</div>
+                        <div id="sumAvgPerDay" class="kpi-value green tabular">0.00</div>
+                        <div id="sumAvgPerPersonDay" class="kpi-sub tabular">เฉลี่ย 0.00 ชม./คน/วัน · 0 วัน</div>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div>
+                        <div class="kpi-label">ชั่วโมงปกติรวม (ชม.)</div>
+                        <div id="sumTotalNormal" class="kpi-value tabular">0.00</div>
+                        <div id="sumTotalRows" class="kpi-sub">จากทั้งหมด 0 รายการ</div>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div>
+                        <div class="kpi-label">ชั่วโมงล่วงเวลารวม (ชม.)</div>
+                        <div id="sumTotalOvertime" class="kpi-value emerald tabular">0.00</div>
+                        <div id="sumGrandTotal" class="kpi-sub tabular">รวมชั่วโมงทำงาน 0.00 ชม.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="toolbar">
+                    <div class="search-wrap">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <input id="searchInput" type="text" class="input" placeholder="ค้นหาชื่อ หรือ รหัสพนักงาน..." oninput="renderSummaryTable()">
+                    </div>
+                    <div style="display:flex;align-items:center;gap:12px;">
+                        <span id="summaryRowCount" class="card-sub tabular">0 รายการ</span>
+                        <button type="button" class="btn btn-primary" onclick="exportSummaryCsv()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                            <span>ส่งออกไฟล์ตาราง</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>วันที่</th>
+                                <th>รหัสพนักงาน</th>
+                                <th>ชื่อ - นามสกุล</th>
+                                <th>ตำแหน่ง</th>
+                                <th>คลังสินค้า</th>
+                                <th class="text-center">จำนวนเที่ยว</th>
+                                <th class="text-right">ปกติ (ชม.)</th>
+                                <th class="text-right">ล่วงเวลา (ชม.)</th>
+                                <th class="text-right">รวม (ชม.)</th>
+                                <th class="text-center">สถานะ</th>
+                                <th class="text-right">รายละเอียด</th>
+                            </tr>
+                        </thead>
+                        <tbody id="summaryTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- แท็บ 4: ประวัติแก้ไข -->
+        <section id="panel-history" class="hidden">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">ประวัติการแก้ไข</h2>
+                    <span id="historyCountText" class="tag green tabular">0 รายการ</span>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>วันเวลาที่แก้ไข</th>
+                                <th>พนักงาน</th>
+                                <th>การดำเนินการ</th>
+                                <th>รายละเอียด</th>
+                                <th class="text-right">จัดการ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- หน้าต่างตั้งค่าและดึงข้อมูล -->
+    <div id="dataModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeDataModal()">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h3 class="modal-title">ตั้งค่าและดึงข้อมูล</h3>
+                <button type="button" class="modal-close" onclick="closeDataModal()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="info-box" style="display:flex;flex-direction:column;gap:12px;">
+                    <div class="fw-600" style="color:var(--forest-900);">ดึงข้อมูลออนไลน์จากตารางชีต (เชื่อมหน้า ข้อมูล HR อัตโนมัติ)</div>
+                    <div>
+                        <label class="field-label" for="sheetUrlInput">ลิงก์ไฟล์ตารางชีต</label>
+                        <input id="sheetUrlInput" type="text" class="input" value="https://docs.google.com/spreadsheets/d/1Y8PKvYIRZdgY9ZaSjWJBHwTPX6dc8KAYTIal5MkmEPI/edit?usp=sharing">
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end;">
+                        <div>
+                            <label class="field-label" for="sheetTabSelect">เลือกคลังที่ต้องการดึง</label>
+                            <select id="sheetTabSelect" class="select">
+                                <option value="ALL">โหลดทุกคลัง (9 คลัง)</option>
+                                <option value="ขอนแก่น">ขอนแก่น</option>
+                                <option value="ชุมพร">ชุมพร</option>
+                                <option value="นครสวรรค์">นครสวรรค์</option>
+                                <option value="ปักธงชัย">ปักธงชัย</option>
+                                <option value="พิษณุโลก" selected>พิษณุโลก</option>
+                                <option value="ลำปาง">ลำปาง</option>
+                                <option value="สุรินทร์">สุรินทร์</option>
+                                <option value="หนองแค">หนองแค</option>
+                                <option value="แม่กลอง">แม่กลอง</option>
+                            </select>
+                        </div>
+                        <button type="button" id="fetchOnlineBtn" class="btn btn-primary" onclick="fetchOnlineData()">ดึงข้อมูล</button>
+                    </div>
+                </div>
+
+                <div class="upload-grid">
+                    <label class="upload-box">
+                        <input type="file" id="csvLogInput" accept=".csv" multiple class="hidden" onchange="handleLogCsvUpload(event)">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                        <span class="fw-600" style="font-size:14px;">นำเข้าไฟล์เวลาเข้า-ออก</span>
+                        <span style="font-size:12px;">รองรับเลือกหลายไฟล์พร้อมกัน</span>
+                    </label>
+
+                    <label class="upload-box alt">
+                        <input type="file" id="csvHrInput" accept=".csv" class="hidden" onchange="handleHrCsvUpload(event)">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="19" y1="8" x2="19" y2="14"></line><line x1="22" y1="11" x2="16" y2="11"></line></svg>
+                        <span class="fw-600" style="font-size:14px;">นำเข้าไฟล์ข้อมูลตำแหน่ง</span>
+                        <span style="font-size:12px;">คอลัมน์ A รหัส, คอลัมน์ D ตำแหน่ง</span>
+                    </label>
+                </div>
+            </div>
+            <div class="modal-foot" style="justify-content:space-between;">
+                <button type="button" class="btn btn-soft" onclick="loadMockDataset()">กลับไปใช้ข้อมูลจำลอง</button>
+                <button type="button" class="btn btn-outline" onclick="closeDataModal()">ปิดหน้าต่าง</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- หน้าต่างดูรายละเอียดแบบ Slide-Over Drawer ด้านขวา -->
+    <div id="detailDrawer" class="drawer-backdrop hidden" onclick="if(event.target===this) closeDetailDrawer()">
+        <aside class="drawer-panel" role="dialog" aria-modal="true">
+            <div id="drawerHead" class="drawer-head"></div>
+            <div id="drawerBody" class="drawer-body"></div>
+            <div id="drawerFoot" class="drawer-foot">
+                <button type="button" class="btn btn-outline" onclick="closeDetailDrawer()">ปิดหน้าต่าง</button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- หน้าต่างเติมเวลาเข้า / ออก -->
+    <div id="fixTimeModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeFixModal()">
+        <div class="modal-card" style="max-width:460px;">
+            <div class="modal-head">
+                <h3 id="fixModalTitle" class="modal-title">เติมเวลาที่ขาด</h3>
+                <button type="button" class="modal-close" onclick="closeFixModal()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="fixModalInfo" class="info-box" style="font-size:14px;"></div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                    <div>
+                        <label class="field-label" for="fixDateInput">วันที่</label>
+                        <input id="fixDateInput" type="date" class="input">
+                    </div>
+                    <div>
+                        <label class="field-label" for="fixTimeInput">เวลา</label>
+                        <input id="fixTimeInput" type="time" step="1" class="input">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button type="button" class="btn btn-outline" onclick="closeFixModal()">ยกเลิก</button>
+                <button type="button" class="btn btn-primary" onclick="saveFixTime()">บันทึกเวลา</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. ค่าคงที่และตัวแปรสถานะหลัก
+        // ==========================================
+        const ALL_DEPOTS = ['ขอนแก่น', 'ชุมพร', 'นครสวรรค์', 'ปักธงชัย', 'พิษณุโลก', 'ลำปาง', 'สุรินทร์', 'หนองแค', 'แม่กลอง'];
+        const DEBOUNCE_MS = 5 * 60 * 1000;      // 5 นาที
+        const SHORT_TRIP_MS = 5 * 60 * 1000;    // สั้นกว่า 5 นาที = ผิดปกติ
+        const MAX_ACTIVE_MS = 18 * 3600 * 1000; // เกิน 18 ชม. ถือว่าค้าง (ขาดเวลาออก)
+
+        let rawLogs = [];
+        let hrMap = {};             // { empId: position }
+        let approvedOver12 = {};    // { dayKey: true }
+        let ignoredLogIds = {};     // { logId: true }
+        let manualLogs = [];        // รายการที่เติมเวลาด้วยมือ
+        let editHistory = [];       // ประวัติการแก้ไข
+
+        let processed = { summaries: [], exceptions: [], onDuty: [], dupCount: 0 };
+        let activeTab = 'overview';
+        let reviewFilter = 'ALL';
+        let fixContext = null;
+
+        // ==========================================
+        // 2. ฟังก์ชันช่วยเหลือด้านวันที่และข้อความ
+        // ==========================================
+        function pad2(n) { return String(n).padStart(2, '0'); }
+
+        function toISODate(d) {
+            return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+        }
+
+        function formatDDMMYYYY(iso) {
+            if (!iso || iso.length < 10) return '-';
+            const [y, m, d] = iso.slice(0, 10).split('-');
+            return `${d}/${m}/${y}`;
+        }
+
+        function formatTime(d) {
+            return `${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`;
+        }
+
+        function formatHM(hours) {
+            const totalMin = Math.round(hours * 60);
+            const h = Math.floor(totalMin / 60);
+            const m = totalMin % 60;
+            return `${h}:${pad2(m)}`;
+        }
+
+        function formatHoursThai(hours) {
+            const totalMin = Math.max(0, Math.round(hours * 60));
+            const h = Math.floor(totalMin / 60);
+            const m = totalMin % 60;
+            if (h === 0) return `${m} นาที`;
+            if (m === 0) return `${h} ชม.`;
+            return `${h} ชม. ${m} นาที`;
+        }
+
+        function getInitials(name) {
+            const clean = String(name || '').trim()
+                .replace(/^(นางสาว|นาย|นาง|คุณ)\s*/, '');
+            const parts = clean.split(/\s+/).filter(Boolean);
+            if (!parts.length) return 'พ';
+            if (parts.length === 1) return parts[0].slice(0, 2);
+            return (parts[0][0] || '') + (parts[1][0] || '');
+        }
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function escapeAttr(str) {
+            return String(str ?? '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+        }
+
+        function normalizeDepotName(raw) {
+            const s = String(raw || '').trim().replace(/^คลัง/, '');
+            return s || 'ไม่ระบุคลัง';
+        }
+
+        function getPosition(empId) {
+            return hrMap[String(empId || '').trim()] || 'ไม่ระบุตำแหน่ง';
+        }
+
+        function showAlert(msg, isError = false) {
+            const box = document.getElementById('alertBox');
+            const txt = document.getElementById('alertText');
+            txt.textContent = msg;
+            box.className = isError ? 'alert-bar error' : 'alert-bar';
+        }
+
+        window.hideAlert = function () {
+            document.getElementById('alertBox').classList.add('hidden');
+        };
+
+        // ==========================================
+        // 3. ข้อมูลจำลอง 9 คลัง (ธ.ค. 2026)
+        // ==========================================
+        function generateMockData() {
+            const now = new Date();
+            const Y = now.getFullYear();
+            const M = now.getMonth();
+            const today = Math.min(now.getDate(), 28);
+            const startDay = Math.max(1, today - 10);
+
+            hrMap = {};
+            const mockStaff = [
+                { id: '100101', name: 'นายประกัน พงษ์พันธ์', depot: 'พิษณุโลก', pos: 'สิบล้อ', baseH: 13.8 },
+                { id: '100102', name: 'นายยุทธนา สุริยะชัย', depot: 'ลำปาง', pos: 'สิบล้อ', baseH: 13.5 },
+                { id: '100103', name: 'นายพิพัฒน์ เพ็ญรส', depot: 'นครสวรรค์', pos: 'เทรลเลอร์', baseH: 14.2 },
+                { id: '100104', name: 'นายนิรันดร์ พันธ์ทะออ', depot: 'ขอนแก่น', pos: 'สิบล้อ', baseH: 13.9 },
+                { id: '100105', name: 'นายชยพล เสตะจันทน์', depot: 'ขอนแก่น', pos: 'เทรลเลอร์', baseH: 14.0 },
+                { id: '100106', name: 'นายวินัย ทองก้านเหลือง', depot: 'ขอนแก่น', pos: 'เทรลเลอร์', baseH: 13.6 },
+                { id: '100107', name: 'นายพงศกร ทรงวาจา', depot: 'สุรินทร์', pos: 'เทรลเลอร์', baseH: 12.8 },
+                { id: '100108', name: 'นายสัมภาษณ์ สุดตะคาน', depot: 'ขอนแก่น', pos: 'สิบล้อ', baseH: 13.4 },
+                { id: '100109', name: 'นายทวี สุกใส', depot: 'หนองแค', pos: 'เทรลเลอร์', baseH: 12.9 },
+                { id: '100110', name: 'นายวิชัย ศิราศุภากร', depot: 'นครสวรรค์', pos: 'เทรลเลอร์', baseH: 13.1 },
+                { id: '100111', name: 'นายเดชาธร หิตะเกษม', depot: 'ลำปาง', pos: 'สิบล้อ', baseH: 11.4 },
+                { id: '100112', name: 'นายประสงค์ ภูพานใหญ่', depot: 'ขอนแก่น', pos: 'สิบล้อ', baseH: 12.6 },
+                { id: '100113', name: 'นายอำนาจ อินเผือก', depot: 'ลำปาง', pos: 'เทรลเลอร์', baseH: 11.2 },
+                { id: '100114', name: 'นายบรรพต เรืองสุกใส', depot: 'พิษณุโลก', pos: 'เทรลเลอร์', baseH: 10.6 },
+                { id: '100115', name: 'นายสมศักดิ์ โหมดไทย', depot: 'พิษณุโลก', pos: 'สิบล้อ', baseH: 10.2 },
+                { id: '100116', name: 'นายทองอินทร์ ประสิทธิ์', depot: 'ปักธงชัย', pos: 'สิบล้อ', baseH: 11.8 },
+                { id: '100117', name: 'นายไพฑูรย์ ประเสริฐอุดมศักดิ์', depot: 'ปักธงชัย', pos: 'เทรลเลอร์', baseH: 11.5 },
+                { id: '100118', name: 'นายบดินทร์ธร มาลา', depot: 'แม่กลอง', pos: 'สิบล้อ', baseH: 9.8 },
+                { id: '100119', name: 'นายระหัสชัย ประดลชอบ', depot: 'แม่กลอง', pos: 'เทรลเลอร์', baseH: 9.5 },
+                { id: '100120', name: 'นายโสภณ คงนาสร', depot: 'ชุมพร', pos: 'สิบล้อ', baseH: 10.4 },
+                { id: '100121', name: 'นายสุรชัย แสงทอง', depot: 'ชุมพร', pos: 'เทรลเลอร์', baseH: 11.0 },
+                { id: '100122', name: 'นายอิสระ แสวงทรัพย์', depot: 'สุรินทร์', pos: 'สิบล้อ', baseH: 10.5 },
+                { id: '100123', name: 'นายพีระพล ไม้ส้มซ่า', depot: 'หนองแค', pos: 'สิบล้อ', baseH: 9.9 },
+                { id: '100124', name: 'นายรุ่งนาวี สีสัน', depot: 'ขอนแก่น', pos: 'เทรลเลอร์', baseH: 8.5 },
+                { id: '100125', name: 'นายณัฐกรณ์ บรรดาศักดิ์', depot: 'พิษณุโลก', pos: 'เทรลเลอร์', baseH: 8.8 }
+            ];
+
+            const logs = [];
+            let seq = 1;
+            const addLog = (emp, type, dObj) => {
+                logs.push({
+                    id: `MOCK_${seq++}`,
+                    empId: emp.id,
+                    empName: emp.name,
+                    depot: emp.depot,
+                    type,
+                    timestamp: dObj
+                });
+            };
+
+            mockStaff.forEach((emp, idx) => {
+                hrMap[emp.id] = emp.pos;
+                for (let d = startDay; d <= today; d++) {
+                    if ((idx + d) % 7 === 0) continue; // วันหยุด
+                    const inH = 5 + (idx % 3);
+                    const inM = (idx * 11 + d * 7) % 55;
+                    const inTime = new Date(Y, M, d, inH, inM, 12);
+
+                    // จำลอง 2 เที่ยวในบางวัน
+                    if ((idx + d) % 3 === 0) {
+                        const t1DurMin = Math.round((emp.baseH * 0.48) * 60);
+                        const t1Out = new Date(inTime.getTime() + t1DurMin * 60000);
+                        const t2In = new Date(t1Out.getTime() + 45 * 60000);
+                        const t2DurMin = Math.round((emp.baseH * 0.52) * 60);
+                        const t2Out = new Date(t2In.getTime() + t2DurMin * 60000);
+
+                        addLog(emp, 'In', inTime);
+                        addLog(emp, 'Out', t1Out);
+                        addLog(emp, 'In', t2In);
+                        addLog(emp, 'Out', t2Out);
+                    } else {
+                        const durMin = Math.round((emp.baseH + ((d % 3) - 1) * 0.6) * 60);
+                        const outTime = new Date(inTime.getTime() + durMin * 60000);
+                        addLog(emp, 'In', inTime);
+                        // จำลองกดซ้ำติดๆ กัน (Debounce)
+                        if (idx % 5 === 0 && d === today) {
+                            addLog(emp, 'In', new Date(inTime.getTime() + 12000));
+                        }
+                        addLog(emp, 'Out', outTime);
+                    }
+                }
+            });
+
+            // เคสพิเศษ: กำลังทำงานอยู่ตอนนี้ (On Duty)
+            const activeTime = new Date(now.getTime() - 3.5 * 3600000);
+            addLog(mockStaff[13], 'In', activeTime);
+            addLog(mockStaff[17], 'In', new Date(now.getTime() - 5.2 * 3600000));
+
+            // เคสพิเศษ: ขาดเวลาออก (Missing Out)
+            addLog(mockStaff[19], 'In', new Date(Y, M, Math.max(1, today - 1), 7, 30, 0));
+
+            // เคสพิเศษ: ขาดเวลาเข้า (Missing In)
+            addLog(mockStaff[23], 'Out', new Date(Y, M, today, 17, 15, 0));
+
+            // เคสพิเศษ: เวลาสั้นผิดปกติ (< 5 นาที)
+            const shortIn = new Date(Y, M, today, 8, 10, 0);
+            addLog(mockStaff[24], 'In', shortIn);
+            addLog(mockStaff[24], 'Out', new Date(shortIn.getTime() + 90000));
+
+            return logs;
+        }
+
+        // ==========================================
+        // 4. ตั้งค่าช่วงวันที่เริ่มต้น (วันที่ 1 - สิ้นเดือนปัจจุบัน)
+        // ==========================================
+        function setDefaultCurrentMonth() {
+            const now = new Date();
+            const firstDay = new Date(now.getFullYear(), now.getMonth(), 1);
+            const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+            document.getElementById('filterStartDate').value = toISODate(firstDay);
+            document.getElementById('filterEndDate').value = toISODate(lastDay);
+        }
+
+        // ==========================================
+        // 5. Pairing Engine (Strict Pairing ไม่เดา)
+        // ==========================================
+        function runPairingEngine() {
+            const activeLogs = [...rawLogs, ...manualLogs].filter(l => !ignoredLogIds[l.id]);
+            const groups = {};
+            activeLogs.forEach(l => {
+                const key = `${l.depot}||${l.empId}`;
+                if (!groups[key]) groups[key] = [];
+                groups[key].push(l);
+            });
+
+            let dupCount = 0;
+            const dayMap = {};
+            const exceptions = [];
+            const onDuty = [];
+            const nowMs = Date.now();
+
+            Object.values(groups).forEach(list => {
+                list.sort((a, b) => a.timestamp - b.timestamp);
+
+                // 5.1 Debounce ตัดแถวซ้ำภายใน 5 นาที
+                const clean = [];
+                for (const item of list) {
+                    const prev = clean[clean.length - 1];
+                    if (prev && prev.type === item.type && (item.timestamp - prev.timestamp) <= DEBOUNCE_MS) {
+                        dupCount++;
+                        if (item.type === 'Out') clean[clean.length - 1] = item; // Out ซ้ำยึดเวลาหลังสุด
+                        continue;
+                    }
+                    clean.push(item);
+                }
+
+                // 5.2 State Machine จับคู่ In -> Out
+                let openIn = null;
+                for (const item of clean) {
+                    const pos = getPosition(item.empId);
+                    if (item.type === 'In') {
+                        if (openIn) {
+                            // In ซ้อน In -> ขาดเวลาออก
+                            exceptions.push({
+                                excId: `EXC_MO_${openIn.id}`,
+                                type: 'MISSING_OUT',
+                                empId: openIn.empId,
+                                empName: openIn.empName,
+                                depot: openIn.depot,
+                                position: pos,
+                                startDate: toISODate(openIn.timestamp),
+                                inTime: openIn.timestamp,
+                                logId: openIn.id
+                            });
+                        }
+                        openIn = item;
+                    } else if (item.type === 'Out') {
+                        if (!openIn) {
+                            // Out ลอย -> ขาดเวลาเข้า
+                            exceptions.push({
+                                excId: `EXC_MI_${item.id}`,
+                                type: 'MISSING_IN',
+                                empId: item.empId,
+                                empName: item.empName,
+                                depot: item.depot,
+                                position: pos,
+                                startDate: toISODate(item.timestamp),
+                                outTime: item.timestamp,
+                                logId: item.id
+                            });
+                        } else {
+                            const diffMs = item.timestamp - openIn.timestamp;
+                            if (diffMs < SHORT_TRIP_MS) {
+                                // สั้นกว่า 5 นาที
+                                exceptions.push({
+                                    excId: `EXC_ST_${openIn.id}`,
+                                    type: 'SHORT_TRIP',
+                                    empId: openIn.empId,
+                                    empName: openIn.empName,
+                                    depot: openIn.depot,
+                                    position: pos,
+                                    startDate: toISODate(openIn.timestamp),
+                                    inTime: openIn.timestamp,
+                                    outTime: item.timestamp,
+                                    logId: openIn.id,
+                                    logId2: item.id
+                                });
+                            } else {
+                                // จับคู่สำเร็จ นับเข้าวันที่เริ่มกด In
+                                const startDate = toISODate(openIn.timestamp);
+                                const dayKey = `${openIn.depot}||${openIn.empId}||${startDate}`;
+                                if (!dayMap[dayKey]) {
+                                    dayMap[dayKey] = {
+                                        dayKey,
+                                        empId: openIn.empId,
+                                        empName: openIn.empName,
+                                        depot: openIn.depot,
+                                        position: pos,
+                                        startDate,
+                                        trips: [],
+                                        totalHours: 0,
+                                        normalHours: 0,
+                                        overtimeHours: 0,
+                                        status: 'APPROVED'
+                                    };
+                                }
+                                dayMap[dayKey].trips.push({
+                                    inTime: openIn.timestamp,
+                                    outTime: item.timestamp,
+                                    hours: diffMs / 3600000
+                                });
+                            }
+                            openIn = null;
+                        }
+                    }
+                }
+
+                // 5.3 ตรวจสอบ In ที่ยังเปิดค้างอยู่
+                if (openIn) {
+                    const pos = getPosition(openIn.empId);
+                    const elapsedMs = nowMs - openIn.timestamp.getTime();
+                    if (elapsedMs >= 0 && elapsedMs <= MAX_ACTIVE_MS) {
+                        onDuty.push({
+                            empId: openIn.empId,
+                            empName: openIn.empName,
+                            depot: openIn.depot,
+                            position: pos,
+                            startDate: toISODate(openIn.timestamp),
+                            inTime: openIn.timestamp,
+                            hours: elapsedMs / 3600000
+                        });
+                    } else {
+                        exceptions.push({
+                            excId: `EXC_MO_${openIn.id}`,
+                            type: 'MISSING_OUT',
+                            empId: openIn.empId,
+                            empName: openIn.empName,
+                            depot: openIn.depot,
+                            position: pos,
+                            startDate: toISODate(openIn.timestamp),
+                            inTime: openIn.timestamp,
+                            logId: openIn.id
+                        });
+                    }
+                }
+            });
+
+            // 5.4 สรุประดับวัน (ปกติ 8 ชม. + โอที + เช็กเกิน 12 ชม.)
+            const summaries = Object.values(dayMap).map(d => {
+                d.totalHours = d.trips.reduce((acc, t) => acc + t.hours, 0);
+                d.normalHours = Math.min(8, d.totalHours);
+                d.overtimeHours = Math.max(0, d.totalHours - 8);
+                if (d.totalHours > 12 && !approvedOver12[d.dayKey]) {
+                    d.status = 'OVER_12H';
+                    exceptions.push({
+                        excId: `EXC_O12_${d.dayKey}`,
+                        type: 'OVER_12H',
+                        dayKey: d.dayKey,
+                        empId: d.empId,
+                        empName: d.empName,
+                        depot: d.depot,
+                        position: d.position,
+                        startDate: d.startDate,
+                        totalHours: d.totalHours,
+                        trips: d.trips
+                    });
+                } else {
+                    d.status = 'APPROVED';
+                }
+                return d;
+            });
+
+            summaries.sort((a, b) => b.startDate.localeCompare(a.startDate) || a.empName.localeCompare(b.empName, 'th'));
+            exceptions.sort((a, b) => b.startDate.localeCompare(a.startDate) || a.empName.localeCompare(b.empName, 'th'));
+
+            processed = { summaries, exceptions, onDuty, dupCount };
+
+            document.getElementById('hrStatusBadge').textContent = `ข้อมูลตำแหน่ง: ${Object.keys(hrMap).length} รายชื่อ`;
+            document.getElementById('dupCountBadge').textContent = `ตัดแถวซ้ำ: ${dupCount} รายการ`;
+
+            populateFilterDropdowns();
+            renderAll();
+        }
+
+        // ==========================================
+        // 6. ตัวกรองหลัก (ช่วงวันที่, คลัง, ตำแหน่ง)
+        // ==========================================
+        function populateFilterDropdowns() {
+            const depotSel = document.getElementById('filterDepot');
+            const posSel = document.getElementById('filterPosition');
+            const prevDepot = depotSel.value;
+            const prevPos = posSel.value;
+
+            const depots = new Set(ALL_DEPOTS);
+            const positions = new Set();
+            [...processed.summaries, ...processed.exceptions, ...processed.onDuty].forEach(item => {
+                if (item.depot) depots.add(item.depot);
+                if (item.position) positions.add(item.position);
+            });
+
+            depotSel.innerHTML = `<option value="ALL">ทุกคลัง (${depots.size} คลัง)</option>` +
+                Array.from(depots).sort((a, b) => a.localeCompare(b, 'th'))
+                    .map(d => `<option value="${escapeAttr(d)}">คลัง${escapeHtml(d)}</option>`).join('');
+
+            posSel.innerHTML = `<option value="ALL">ทุกตำแหน่ง</option>` +
+                Array.from(positions).sort((a, b) => a.localeCompare(b, 'th'))
+                    .map(p => `<option value="${escapeAttr(p)}">${escapeHtml(p)}</option>`).join('');
+
+            if (Array.from(depotSel.options).some(o => o.value === prevDepot)) depotSel.value = prevDepot;
+            if (Array.from(posSel.options).some(o => o.value === prevPos)) posSel.value = prevPos;
+        }
+
+        function getFilteredData() {
+            const start = document.getElementById('filterStartDate').value;
+            const end = document.getElementById('filterEndDate').value;
+            const depot = document.getElementById('filterDepot').value;
+            const pos = document.getElementById('filterPosition').value;
+
+            const matchItem = (item) => {
+                if (start && item.startDate < start) return false;
+                if (end && item.startDate > end) return false;
+                if (depot !== 'ALL' && item.depot !== depot) return false;
+                if (pos !== 'ALL' && item.position !== pos) return false;
+                return true;
+            };
+
+            return {
+                summaries: processed.summaries.filter(matchItem),
+                exceptions: processed.exceptions.filter(matchItem),
+                onDuty: processed.onDuty.filter(item => {
+                    if (depot !== 'ALL' && item.depot !== depot) return false;
+                    if (pos !== 'ALL' && item.position !== pos) return false;
+                    return true;
+                })
+            };
+        }
+
+        window.applyGlobalFilters = function () {
+            const start = document.getElementById('filterStartDate').value;
+            const end = document.getElementById('filterEndDate').value;
+            const badge = document.getElementById('dateRangeBadge');
+            if (start && end) badge.textContent = `${formatDDMMYYYY(start)} - ${formatDDMMYYYY(end)}`;
+            else if (start) badge.textContent = `ตั้งแต่ ${formatDDMMYYYY(start)}`;
+            else if (end) badge.textContent = `ถึง ${formatDDMMYYYY(end)}`;
+            else badge.textContent = 'ทุกวันที่';
+            renderAll();
+        };
+
+        window.resetFilters = function () {
+            setDefaultCurrentMonth();
+            document.getElementById('filterDepot').value = 'ALL';
+            document.getElementById('filterPosition').value = 'ALL';
+            document.getElementById('searchInput').value = '';
+            applyGlobalFilters();
+        };
+
+        window.switchTab = function (tab) {
+            activeTab = tab;
+            ['overview', 'review', 'summary', 'history'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.toggle('active', t === tab);
+                document.getElementById(`panel-${t}`).classList.toggle('hidden', t !== tab);
+            });
+        };
+
+        window.setReviewFilter = function (rf) {
+            reviewFilter = rf;
+            document.querySelectorAll('.sf-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.rf === rf);
+            });
+            renderReviewTable();
+        };
+
+        // ==========================================
+        // 7. แสดงผลทุกส่วน (Render All)
+        // ==========================================
+        function renderAll() {
+            const start = document.getElementById('filterStartDate').value;
+            const end = document.getElementById('filterEndDate').value;
+            document.getElementById('dateRangeBadge').textContent = (start && end)
+                ? `${formatDDMMYYYY(start)} - ${formatDDMMYYYY(end)}`
+                : 'ทุกวันที่';
+
+            const filtered = getFilteredData();
+            document.getElementById('badgeReview').textContent = filtered.exceptions.length;
+            document.getElementById('badgeSummary').textContent = filtered.summaries.length;
+            document.getElementById('badgeHistory').textContent = editHistory.length;
+
+            renderOverview(filtered);
+            renderReviewTable();
+            renderSummaryTable();
+            renderHistoryTable();
+        }
+
+        // ==========================================
+        // 8. แท็บ 1: แดชบอร์ดภาพรวม + กราฟ SVG
+        // ==========================================
+        function renderOverview(filtered) {
+            const { summaries, exceptions, onDuty } = filtered;
+            const totalH = summaries.reduce((s, x) => s + x.totalHours, 0);
+            const totalOT = summaries.reduce((s, x) => s + x.overtimeHours, 0);
+
+            document.getElementById('kpiWorking').textContent = onDuty.length;
+            document.getElementById('kpiPending').textContent = exceptions.length;
+            document.getElementById('kpiTotalHours').textContent = totalH.toFixed(1);
+            document.getElementById('kpiOvertime').textContent = totalOT.toFixed(1);
+
+            // รวมยอดต่อคน
+            const empAgg = {};
+            summaries.forEach(d => {
+                const key = `${d.depot}||${d.empId}`;
+                if (!empAgg[key]) {
+                    empAgg[key] = {
+                        empId: d.empId, empName: d.empName, depot: d.depot, position: d.position,
+                        totalHours: 0, totalOT: 0, days: 0, weeks: {}
+                    };
+                }
+                empAgg[key].totalHours += d.totalHours;
+                empAgg[key].totalOT += d.overtimeHours;
+                empAgg[key].days += 1;
+
+                const dayNum = parseInt(d.startDate.slice(8, 10), 10) || 1;
+                const wkIdx = Math.ceil(dayNum / 7);
+                const wkStart = (wkIdx - 1) * 7 + 1;
+                const wkEnd = Math.min(31, wkIdx * 7);
+                const wkLabel = `${wkStart}-${wkEnd}`;
+                empAgg[key].weeks[wkLabel] = (empAgg[key].weeks[wkLabel] || 0) + d.overtimeHours;
+            });
+
+            const empList = Object.values(empAgg);
+            const maxH = Math.max(1, ...empList.map(e => e.totalHours));
+
+            // 10 อันดับมากที่สุด / น้อยที่สุด
+            const top10 = [...empList].sort((a, b) => b.totalHours - a.totalHours).slice(0, 10);
+            const bottom10 = [...empList].sort((a, b) => a.totalHours - b.totalHours).slice(0, 10);
+
+            const renderRankRows = (arr, muted) => {
+                if (!arr.length) return `<tr><td colspan="6" class="empty-state">ไม่มีข้อมูลในช่วงที่เลือก</td></tr>`;
+                return arr.map((e, i) => {
+                    const pct = Math.max(8, Math.round((e.totalHours / maxH) * 100));
+                    const avgDay = e.days ? e.totalHours / e.days : 0;
+                    return `
+                        <tr>
+                            <td><span class="rank-num ${muted ? 'muted' : ''} tabular">${i + 1}</span></td>
+                            <td>
+                                <div class="fw-600">${escapeHtml(e.empName)}</div>
+                                <div style="display:flex;gap:5px;margin-top:3px;flex-wrap:wrap;">
+                                    <span class="tag">คลัง${escapeHtml(e.depot)}</span>
+                                    <span class="tag green">${escapeHtml(e.position)}</span>
+                                </div>
+                            </td>
+                            <td class="text-right"><span class="bar-track"><span class="bar-fill ${muted ? 'muted' : ''}" style="width:${pct}%"></span></span></td>
+                            <td class="text-right fw-700 tabular">${formatHM(e.totalHours)}</td>
+                            <td class="text-right tabular" style="color:var(--text-sub);">${formatHM(avgDay)}</td>
+                            <td class="text-right tabular">${e.days}</td>
+                        </tr>`;
+                }).join('');
+            };
+
+            document.getElementById('top10Body').innerHTML = renderRankRows(top10, false);
+            document.getElementById('bottom10Body').innerHTML = renderRankRows(bottom10, true);
+
+            // โอทีรายสัปดาห์ เป้า 36 ชม.
+            const weeklyList = empList.map(e => {
+                let bestWk = '-', bestOt = 0, overCount = 0;
+                Object.entries(e.weeks).forEach(([wk, ot]) => {
+                    if (ot > bestOt) { bestOt = ot; bestWk = wk; }
+                    if (ot > 36) overCount++;
+                });
+                return { ...e, bestWk, bestOt, overCount };
+            }).sort((a, b) => b.bestOt - a.bestOt);
+
+            const weeklyOverUsers = weeklyList.filter(x => x.bestOt > 36).length;
+            document.getElementById('weeklyOtSubtitle').textContent = `10 อันดับสูงสุด · เกินแล้ว ${weeklyOverUsers} คน`;
+            document.getElementById('weeklyOtBody').innerHTML = weeklyList.slice(0, 10).length
+                ? weeklyList.slice(0, 10).map((e, i) => `
+                    <tr>
+                        <td><span class="rank-num muted tabular">${i + 1}</span></td>
+                        <td>
+                            <div class="fw-600">${escapeHtml(e.empName)}</div>
+                            <div style="display:flex;gap:5px;margin-top:3px;">
+                                <span class="tag">คลัง${escapeHtml(e.depot)}</span>
+                                <span class="tag green">${escapeHtml(e.position)}</span>
+                            </div>
+                        </td>
+                        <td class="text-center">${e.bestOt > 36 ? '<span class="tag red">เกินเป้า</span>' : '<span class="tag green">ปกติ</span>'}</td>
+                        <td class="text-center tabular">วันที่ ${e.bestWk}</td>
+                        <td class="text-right fw-700 tabular" style="color:${e.bestOt > 36 ? 'var(--danger)' : 'var(--text-main)'};">${e.bestOt.toFixed(1)}</td>
+                        <td class="text-right tabular">${e.overCount} สัปดาห์</td>
+                    </tr>`).join('')
+                : `<tr><td colspan="6" class="empty-state">ไม่มีข้อมูลโอทีรายสัปดาห์</td></tr>`;
+
+            // โอทีรายเดือน เป้า 104 ชม.
+            const monthlyList = empList.map(e => {
+                const proj = e.days ? (e.totalOT / e.days) * 26 : 0;
+                const pct = Math.round((proj / 104) * 100);
+                const status = e.totalOT > 104 ? 'เกินเป้า' : (proj > 104 ? 'เสี่ยงเกิน' : 'ปกติ');
+                return { ...e, proj, pct, status };
+            }).sort((a, b) => b.proj - a.proj);
+
+            const mOver = monthlyList.filter(x => x.status === 'เกินเป้า').length;
+            const mRisk = monthlyList.filter(x => x.status === 'เสี่ยงเกิน').length;
+            document.getElementById('monthlyOtSubtitle').textContent = `10 อันดับสูงสุด · เกินแล้ว ${mOver} คน · เสี่ยงเกิน ${mRisk} คน`;
+            document.getElementById('monthlyOtBody').innerHTML = monthlyList.slice(0, 10).length
+                ? monthlyList.slice(0, 10).map((e, i) => {
+                    const cls = e.status === 'เกินเป้า' ? 'red' : (e.status === 'เสี่ยงเกิน' ? 'warn' : 'green');
+                    return `
+                        <tr>
+                            <td><span class="rank-num muted tabular">${i + 1}</span></td>
+                            <td>
+                                <div class="fw-600">${escapeHtml(e.empName)}</div>
+                                <div style="display:flex;gap:5px;margin-top:3px;">
+                                    <span class="tag">คลัง${escapeHtml(e.depot)}</span>
+                                    <span class="tag green">${escapeHtml(e.position)}</span>
+                                </div>
+                            </td>
+                            <td class="text-center"><span class="tag ${cls}">${e.status}</span></td>
+                            <td class="text-right tabular">${e.totalOT.toFixed(1)}</td>
+                            <td class="text-right fw-700 tabular" style="color:${e.proj > 104 ? 'var(--danger)' : 'var(--text-main)'};">${e.proj.toFixed(1)}</td>
+                            <td class="text-right tabular">${e.pct}%</td>
+                        </tr>`;
+                }).join('')
+                : `<tr><td colspan="6" class="empty-state">ไม่มีข้อมูลโอทีรายเดือน</td></tr>`;
+
+            // กราฟแท่งซ้อน SVG สิบล้อ และ เทรลเลอร์
+            renderStackedChart('tenWheelChartBox', summaries, 'สิบล้อ');
+            renderStackedChart('trailerChartBox', summaries, 'เทรลเลอร์');
+        }
+
+        function renderStackedChart(containerId, summaries, posKeyword) {
+            const box = document.getElementById(containerId);
+            const data = ALL_DEPOTS.map(depot => {
+                const rows = summaries.filter(d => d.depot === depot && d.position.includes(posKeyword));
+                if (!rows.length) return { depot, normal: 0, ot: 0 };
+                const avgNorm = rows.reduce((s, r) => s + r.normalHours, 0) / rows.length;
+                const avgOt = rows.reduce((s, r) => s + r.overtimeHours, 0) / rows.length;
+                return { depot, normal: avgNorm, ot: avgOt };
+            });
+
+            const W = 740, H = 260;
+            const padL = 40, padR = 16, padT = 18, padB = 42;
+            const plotW = W - padL - padR;
+            const plotH = H - padT - padB;
+            const maxY = 18;
+            const yPos = (val) => padT + plotH - (Math.min(val, maxY) / maxY) * plotH;
+
+            let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;font-family:inherit;">`;
+
+            // เส้นกริดแกน Y
+            for (let y = 0; y <= maxY; y += 2) {
+                const py = yPos(y);
+                svg += `<line x1="${padL}" y1="${py}" x2="${W - padR}" y2="${py}" stroke="#EDF2F0" stroke-width="1"/>`;
+                svg += `<text x="${padL - 8}" y="${py + 4}" text-anchor="end" font-size="11" fill="#64748B">${y}</text>`;
+            }
+
+            // แท่งกราฟ 9 คลัง
+            const step = plotW / ALL_DEPOTS.length;
+            const barW = Math.min(38, step * 0.56);
+            data.forEach((d, idx) => {
+                const cx = padL + step * idx + step / 2;
+                const x = cx - barW / 2;
+                const y0 = yPos(0);
+                const yNorm = yPos(d.normal);
+                const hNorm = Math.max(0, y0 - yNorm);
+                const yTot = yPos(d.normal + d.ot);
+                const hOt = Math.max(0, yNorm - yTot);
+
+                if (hNorm > 0) {
+                    svg += `<rect x="${x}" y="${yNorm}" width="${barW}" height="${hNorm}" rx="4" fill="#4B635B"/>`;
+                    if (hNorm >= 16) {
+                        svg += `<text x="${cx}" y="${yNorm + hNorm / 2 + 4}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FFFFFF">${d.normal.toFixed(1)}</text>`;
+                    }
+                }
+                if (hOt > 0) {
+                    svg += `<rect x="${x}" y="${yTot}" width="${barW}" height="${hOt}" rx="4" fill="#10B981"/>`;
+                    if (hOt >= 15) {
+                        svg += `<text x="${cx}" y="${yTot + hOt / 2 + 4}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#FFFFFF">${d.ot.toFixed(1)}</text>`;
+                    }
+                }
+                svg += `<text x="${cx}" y="${H - 16}" text-anchor="middle" font-size="11.5" font-weight="500" fill="#334155">${escapeHtml(d.depot)}</text>`;
+            });
+
+            // เส้นประ 8 ชม. และ 12 ชม.
+            const y8 = yPos(8), y12 = yPos(12);
+            svg += `<line x1="${padL}" y1="${y8}" x2="${W - padR}" y2="${y8}" stroke="#475569" stroke-width="1.5" stroke-dasharray="3,3"/>`;
+            svg += `<line x1="${padL}" y1="${y12}" x2="${W - padR}" y2="${y12}" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="6,4"/>`;
+            svg += `</svg>`;
+
+            box.innerHTML = svg;
+        }
+
+        // ==========================================
+        // 9. แท็บ 2: คิวรอตรวจสอบ (จัดแนวปุ่ม 3 ช่องคงที่)
+        // ==========================================
+        function renderReviewTable() {
+            const { exceptions } = getFilteredData();
+            const list = reviewFilter === 'ALL' ? exceptions : exceptions.filter(e => e.type === reviewFilter);
+            const tbody = document.getElementById('reviewTableBody');
+
+            if (!list.length) {
+                tbody.innerHTML = `<tr><td colspan="6" class="empty-state">ไม่พบรายการรอตรวจสอบ</td></tr>`;
+                return;
+            }
+
+            const typeLabel = {
+                OVER_12H: 'เกิน 12 ชม.',
+                MISSING_OUT: 'ขาดเวลาออก',
+                MISSING_IN: 'ขาดเวลาเข้า',
+                SHORT_TRIP: 'เวลาสั้นผิดปกติ'
+            };
+
+            tbody.innerHTML = list.map(e => {
+                let mainBtn = '';
+                let delBtn = '';
+
+                if (e.type === 'OVER_12H') {
+                    mainBtn = `<button type="button" class="act-btn act-main" onclick="approveOver12('${escapeAttr(e.dayKey)}')">ยืนยันทำจริง</button>`;
+                    delBtn = `<span style="width:36px;display:inline-block;"></span>`;
+                } else if (e.type === 'MISSING_OUT' || e.type === 'MISSING_IN') {
+                    const mType = e.type === 'MISSING_OUT' ? 'OUT' : 'IN';
+                    mainBtn = `<button type="button" class="act-btn act-main" onclick="openFixModal('${escapeAttr(e.logId)}','${mType}')">${mType === 'OUT' ? 'เติมเวลาออก' : 'เติมเวลาเข้า'}</button>`;
+                    delBtn = `<button type="button" class="act-btn act-del" title="ยกเลิกรายการ" onclick="ignoreLog('${escapeAttr(e.logId)}')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg></button>`;
+                } else {
+                    mainBtn = `<button type="button" class="act-btn act-dark" onclick="ignoreLog('${escapeAttr(e.logId)}','${escapeAttr(e.logId2 || '')}')">ยกเลิกรายการ</button>`;
+                    delBtn = `<span style="width:36px;display:inline-block;"></span>`;
+                }
+
+                return `
+                    <tr>
+                        <td class="nowrap tabular fw-600">${formatDDMMYYYY(e.startDate)}</td>
+                        <td>
+                            <div class="fw-600">${escapeHtml(e.empName)}</div>
+                            <div class="tabular" style="font-size:12px;color:var(--text-muted);">${escapeHtml(e.empId)}</div>
+                        </td>
+                        <td><span class="tag green">${escapeHtml(e.position)}</span></td>
+                        <td>คลัง${escapeHtml(e.depot)}</td>
+                        <td><span class="tag red">${typeLabel[e.type]}</span></td>
+                        <td class="text-right">
+                            <div class="action-grid">
+                                <button type="button" class="act-btn act-view" onclick="openReviewDetail('${escapeAttr(e.excId)}')">ดูเพิ่มเติม</button>
+                                ${mainBtn}
+                                ${delBtn}
+                            </div>
+                        </td>
+                    </tr>`;
+            }).join('');
+        }
+
+        // ==========================================
+        // 10. แท็บ 3: สรุปรายวัน + การ์ดค่าเฉลี่ย
+        // ==========================================
+        window.renderSummaryTable = function () {
+            const { summaries } = getFilteredData();
+            const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+            const list = q
+                ? summaries.filter(d => d.empName.toLowerCase().includes(q) || d.empId.toLowerCase().includes(q))
+                : summaries;
+
+            const uniquePeople = new Set(list.map(d => `${d.depot}||${d.empId}`)).size;
+            const uniqueDays = new Set(list.map(d => d.startDate)).size;
+            const sumNorm = list.reduce((s, d) => s + d.normalHours, 0);
+            const sumOt = list.reduce((s, d) => s + d.overtimeHours, 0);
+            const sumTotal = sumNorm + sumOt;
+
+            document.getElementById('sumAvgPerPerson').textContent = (uniquePeople ? sumTotal / uniquePeople : 0).toFixed(2);
+            document.getElementById('sumTotalPeople').textContent = `พนักงานทั้งหมด ${uniquePeople} คน`;
+            document.getElementById('sumAvgPerDay').textContent = (uniqueDays ? sumTotal / uniqueDays : 0).toFixed(2);
+            document.getElementById('sumAvgPerPersonDay').textContent = `เฉลี่ย ${(list.length ? sumTotal / list.length : 0).toFixed(2)} ชม./คน/วัน · ${uniqueDays} วัน`;
+            document.getElementById('sumTotalNormal').textContent = sumNorm.toFixed(2);
+            document.getElementById('sumTotalRows').textContent = `จากทั้งหมด ${list.length} รายการ`;
+            document.getElementById('sumTotalOvertime').textContent = sumOt.toFixed(2);
+            document.getElementById('sumGrandTotal').textContent = `รวมชั่วโมงทำงาน ${sumTotal.toFixed(2)} ชม.`;
+            document.getElementById('summaryRowCount').textContent = `${list.length} รายการ`;
+
+            const tbody = document.getElementById('summaryTableBody');
+            if (!list.length) {
+                tbody.innerHTML = `<tr><td colspan="11" class="empty-state">ไม่พบข้อมูลสรุปรายวัน</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = list.map(d => `
+                <tr>
+                    <td class="nowrap tabular fw-600">${formatDDMMYYYY(d.startDate)}</td>
+                    <td class="tabular" style="color:var(--text-sub);">${escapeHtml(d.empId)}</td>
+                    <td class="fw-600">${escapeHtml(d.empName)}</td>
+                    <td><span class="tag green">${escapeHtml(d.position)}</span></td>
+                    <td>คลัง${escapeHtml(d.depot)}</td>
+                    <td class="text-center tabular"><span class="tag">${d.trips.length} เที่ยว</span></td>
+                    <td class="text-right tabular">${d.normalHours.toFixed(2)}</td>
+                    <td class="text-right tabular fw-600" style="color:var(--emerald-600);">${d.overtimeHours.toFixed(2)}</td>
+                    <td class="text-right tabular fw-700">${d.totalHours.toFixed(2)}</td>
+                    <td class="text-center">${d.status === 'APPROVED' ? '<span class="tag green">ปกติ</span>' : '<span class="tag red">รอตรวจสอบ</span>'}</td>
+                    <td class="text-right">
+                        <button type="button" class="act-btn act-view" onclick="openSummaryDetail('${escapeAttr(d.dayKey)}')">ดูเพิ่มเติม</button>
+                    </td>
+                </tr>`).join('');
+        };
+
+        // ==========================================
+        // 11. แท็บ 4: ประวัติแก้ไข (Audit Log)
+        // ==========================================
+        function addHistory(empName, action, detail, undoFn) {
+            const now = new Date();
+            editHistory.unshift({
+                id: `H_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+                timeText: `${formatDDMMYYYY(toISODate(now))} ${formatTime(now)}`,
+                empName,
+                action,
+                detail,
+                undoFn
+            });
+        }
+
+        function renderHistoryTable() {
+            document.getElementById('historyCountText').textContent = `${editHistory.length} รายการ`;
+            const tbody = document.getElementById('historyTableBody');
+            if (!editHistory.length) {
+                tbody.innerHTML = `<tr><td colspan="5" class="empty-state">ยังไม่มีประวัติการแก้ไข</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = editHistory.map(h => `
+                <tr>
+                    <td class="nowrap tabular">${h.timeText}</td>
+                    <td class="fw-600">${escapeHtml(h.empName)}</td>
+                    <td><span class="tag green">${escapeHtml(h.action)}</span></td>
+                    <td>${escapeHtml(h.detail)}</td>
+                    <td class="text-right">
+                        <button type="button" class="btn btn-outline" style="padding:6px 12px;font-size:13px;" onclick="undoHistory('${escapeAttr(h.id)}')">คืนค่าเดิม</button>
+                    </td>
+                </tr>`).join('');
+        }
+
+        window.undoHistory = function (histId) {
+            const idx = editHistory.findIndex(h => h.id === histId);
+            if (idx === -1) return;
+            const item = editHistory[idx];
+            if (typeof item.undoFn === 'function') item.undoFn();
+            editHistory.splice(idx, 1);
+            runPairingEngine();
+            showAlert('คืนค่าเดิมเรียบร้อยแล้ว');
+        };
+
+        // ==========================================
+        // 12. การจัดการคิวตรวจสอบและหน้าต่าง Slide-Over Drawer
+        // ==========================================
+        function buildDrawerHeaderHtml(empName, empId, depot, position, dateIso) {
+            return `
+                <div class="drawer-profile">
+                    <div class="emp-avatar">${escapeHtml(getInitials(empName))}</div>
+                    <div style="min-width:0;">
+                        <div class="drawer-emp-name">${escapeHtml(empName)}</div>
+                        <div class="drawer-emp-meta">
+                            <span class="tag tabular">รหัส ${escapeHtml(empId)}</span>
+                            <span class="tag">คลัง${escapeHtml(depot)}</span>
+                            <span class="tag green">${escapeHtml(position)}</span>
+                            <span class="tag tabular">${formatDDMMYYYY(dateIso)}</span>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="modal-close" onclick="closeDetailDrawer()" aria-label="ปิด">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>`;
+        }
+
+        function buildProgressHtml(totalHours, normalHours, overtimeHours) {
+            const maxScale = Math.max(12, totalHours);
+            const normPct = (normalHours / maxScale) * 100;
+            const otNormal = Math.min(4, overtimeHours);
+            const over12 = Math.max(0, totalHours - 12);
+            const otPct = (otNormal / maxScale) * 100;
+            const overPct = (over12 / maxScale) * 100;
+
+            return `
+                <div class="stat-strip">
+                    <div class="stat-tile">
+                        <div class="stat-tile-label">ชั่วโมงรวมทั้งหมด</div>
+                        <div class="stat-tile-val ${totalHours > 12 ? 'red' : 'green'} tabular">${formatHoursThai(totalHours)}</div>
+                    </div>
+                    <div class="stat-tile">
+                        <div class="stat-tile-label">ชั่วโมงปกติ (สูงสุด 8 ชม.)</div>
+                        <div class="stat-tile-val tabular">${normalHours.toFixed(2)} ชม.</div>
+                    </div>
+                    <div class="stat-tile">
+                        <div class="stat-tile-label">ชั่วโมงล่วงเวลา (โอที)</div>
+                        <div class="stat-tile-val emerald tabular">${overtimeHours.toFixed(2)} ชม.</div>
+                    </div>
+                </div>
+                <div class="progress-card">
+                    <div class="progress-head">
+                        <span>สัดส่วนชั่วโมงทำงานในวัน</span>
+                        <span class="tabular" style="color:${totalHours > 12 ? 'var(--danger)' : 'var(--forest-800)'};">${totalHours.toFixed(2)} / 12.00 ชม.</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="prog-seg-normal" style="width:${normPct.toFixed(1)}%"></div>
+                        <div class="prog-seg-ot" style="width:${otPct.toFixed(1)}%"></div>
+                        ${over12 > 0 ? `<div class="prog-seg-over" style="width:${overPct.toFixed(1)}%"></div>` : ''}
+                    </div>
+                    <div class="progress-scale tabular">
+                        <span>0 ชม.</span>
+                        <span>8 ชม. (ปกติ)</span>
+                        <span>12 ชม. (เพดานโอที)</span>
+                    </div>
+                </div>`;
+        }
+
+        function buildTripTimelineCard(trip, idx) {
+            return `
+                <div class="timeline-card">
+                    <div class="timeline-card-top">
+                        <span class="fw-700" style="color:var(--forest-900);font-size:14.5px;">เที่ยวที่ ${idx + 1}</span>
+                        <span class="tag green">จับคู่สมบูรณ์</span>
+                    </div>
+                    <div class="timeline-grid">
+                        <div class="time-box">
+                            <div class="time-box-label">เวลาเข้า</div>
+                            <div class="time-box-clock tabular">${formatTime(trip.inTime)}</div>
+                            <div class="time-box-date tabular">${formatDDMMYYYY(toISODate(trip.inTime))}</div>
+                        </div>
+                        <div class="timeline-connector">
+                            <span class="duration-pill tabular">${formatHoursThai(trip.hours)}</span>
+                            <div class="connector-line"></div>
+                        </div>
+                        <div class="time-box">
+                            <div class="time-box-label">เวลาออก</div>
+                            <div class="time-box-clock tabular">${formatTime(trip.outTime)}</div>
+                            <div class="time-box-date tabular">${formatDDMMYYYY(toISODate(trip.outTime))}</div>
+                        </div>
+                    </div>
+                </div>`;
+        }
+
+        window.approveOver12 = function (dayKey) {
+            const d = processed.summaries.find(x => x.dayKey === dayKey);
+            if (!d) return;
+            approvedOver12[dayKey] = true;
+            addHistory(d.empName, 'ยืนยันทำเกิน 12 ชม.', `วันที่ ${formatDDMMYYYY(d.startDate)} รวม ${d.totalHours.toFixed(2)} ชม.`, () => {
+                delete approvedOver12[dayKey];
+            });
+            closeDetailDrawer();
+            runPairingEngine();
+            showAlert(`ยืนยันรายการของ ${d.empName} เรียบร้อยแล้ว`);
+        };
+
+        window.ignoreLog = function (logId, logId2) {
+            const target = [...rawLogs, ...manualLogs].find(l => l.id === logId);
+            ignoredLogIds[logId] = true;
+            if (logId2) ignoredLogIds[logId2] = true;
+            addHistory(target ? target.empName : '-', 'ยกเลิกรายการ', `ยกเลิกข้อมูลเวลาวันที่ ${target ? formatDDMMYYYY(toISODate(target.timestamp)) : '-'}`, () => {
+                delete ignoredLogIds[logId];
+                if (logId2) delete ignoredLogIds[logId2];
+            });
+            closeDetailDrawer();
+            runPairingEngine();
+            showAlert('ยกเลิกรายการเรียบร้อยแล้ว');
+        };
+
+        window.openSummaryDetail = function (dayKey) {
+            const d = processed.summaries.find(x => x.dayKey === dayKey);
+            if (!d) return;
+
+            document.getElementById('drawerHead').innerHTML = buildDrawerHeaderHtml(d.empName, d.empId, d.depot, d.position, d.startDate);
+            document.getElementById('drawerBody').innerHTML = `
+                ${buildProgressHtml(d.totalHours, d.normalHours, d.overtimeHours)}
+                <div class="section-heading">
+                    <span>ไทม์ไลน์เที่ยวงาน</span>
+                    <span class="tag tabular">${d.trips.length} เที่ยว</span>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:12px;">
+                    ${d.trips.map((t, idx) => buildTripTimelineCard(t, idx)).join('')}
+                </div>`;
+            document.getElementById('drawerFoot').innerHTML = `<button type="button" class="btn btn-outline" onclick="closeDetailDrawer()">ปิดหน้าต่าง</button>`;
+            document.getElementById('detailDrawer').classList.remove('hidden');
+        };
+
+        window.openReviewDetail = function (excId) {
+            const e = processed.exceptions.find(x => x.excId === excId);
+            if (!e) return;
+
+            const issueTitles = {
+                OVER_12H: 'ชั่วโมงทำงานรวมเกิน 12 ชั่วโมงต่อวัน',
+                MISSING_OUT: 'พบเวลาเข้า แต่ไม่พบข้อมูลเวลาออก',
+                MISSING_IN: 'พบเวลาออก แต่ไม่พบข้อมูลเวลาเข้า',
+                SHORT_TRIP: 'ระยะเวลาระหว่างเข้าและออกสั้นผิดปกติ (น้อยกว่า 5 นาที)'
+            };
+
+            document.getElementById('drawerHead').innerHTML = buildDrawerHeaderHtml(e.empName, e.empId, e.depot, e.position, e.startDate);
+
+            let bodyHtml = `
+                <div class="issue-banner">
+                    <svg width="20" height="20" style="flex-shrink:0;margin-top:1px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                    <div>
+                        <div class="fw-700" style="font-size:14.5px;">${issueTitles[e.type]}</div>
+                        <div style="font-size:13px;margin-top:2px;opacity:0.9;">ระบบพักรายการนี้ไว้โดยไม่คาดเดาเวลา กรุณาตรวจสอบและดำเนินการด้านล่าง</div>
+                    </div>
+                </div>`;
+
+            if (e.type === 'OVER_12H') {
+                const normalH = Math.min(8, e.totalHours);
+                const otH = Math.max(0, e.totalHours - 8);
+                bodyHtml += buildProgressHtml(e.totalHours, normalH, otH);
+                bodyHtml += `<div class="section-heading"><span>ไทม์ไลน์เที่ยวงานที่พบ</span><span class="tag tabular">${e.trips.length} เที่ยว</span></div>`;
+                bodyHtml += `<div style="display:flex;flex-direction:column;gap:12px;">${e.trips.map((t, idx) => buildTripTimelineCard(t, idx)).join('')}</div>`;
+                bodyHtml += `
+                    <div class="action-panel">
+                        <div class="fw-700" style="color:var(--forest-900);">ดำเนินการตรวจสอบ</div>
+                        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                            <button type="button" class="btn btn-primary" style="flex:1;" onclick="approveOver12('${escapeAttr(e.dayKey)}')">ยืนยันว่าทำงานเกิน 12 ชม. จริง</button>
+                        </div>
+                    </div>`;
+            } else if (e.type === 'MISSING_OUT' || e.type === 'MISSING_IN') {
+                const isMissingOut = e.type === 'MISSING_OUT';
+                const inBox = isMissingOut
+                    ? `<div class="time-box"><div class="time-box-label">เวลาเข้า</div><div class="time-box-clock tabular">${formatTime(e.inTime)}</div><div class="time-box-date tabular">${formatDDMMYYYY(toISODate(e.inTime))}</div></div>`
+                    : `<div class="time-box missing"><div class="time-box-label">เวลาเข้า</div><div class="time-box-clock">ไม่พบข้อมูล</div><div class="time-box-date">กรุณาเติมเวลาด้านล่าง</div></div>`;
+                const outBox = !isMissingOut
+                    ? `<div class="time-box"><div class="time-box-label">เวลาออก</div><div class="time-box-clock tabular">${formatTime(e.outTime)}</div><div class="time-box-date tabular">${formatDDMMYYYY(toISODate(e.outTime))}</div></div>`
+                    : `<div class="time-box missing"><div class="time-box-label">เวลาออก</div><div class="time-box-clock">ไม่พบข้อมูล</div><div class="time-box-date">กรุณาเติมเวลาด้านล่าง</div></div>`;
+
+                bodyHtml += `
+                    <div class="timeline-card">
+                        <div class="timeline-card-top">
+                            <span class="fw-700" style="color:var(--forest-900);font-size:14.5px;">ข้อมูลเวลาที่บันทึกไว้</span>
+                            <span class="tag red">${isMissingOut ? 'ขาดเวลาออก' : 'ขาดเวลาเข้า'}</span>
+                        </div>
+                        <div class="timeline-grid">
+                            ${inBox}
+                            <div class="timeline-connector">
+                                <span class="duration-pill danger">รอเติมเวลา</span>
+                                <div class="connector-line"></div>
+                            </div>
+                            ${outBox}
+                        </div>
+                    </div>
+                    <div class="action-panel">
+                        <div class="fw-700" style="color:var(--forest-900);">${isMissingOut ? 'เติมเวลาออกที่ถูกต้อง' : 'เติมเวลาเข้าที่ถูกต้อง'}</div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                            <div>
+                                <label class="field-label" for="drawerFixDate">วันที่</label>
+                                <input id="drawerFixDate" type="date" class="input" value="${e.startDate}">
+                            </div>
+                            <div>
+                                <label class="field-label" for="drawerFixTime">เวลา</label>
+                                <input id="drawerFixTime" type="time" step="1" class="input" value="${isMissingOut ? '17:00:00' : '08:00:00'}">
+                            </div>
+                        </div>
+                        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;">
+                            <button type="button" class="btn btn-primary" style="flex:1;" onclick="saveDrawerFixTime('${escapeAttr(e.logId)}','${isMissingOut ? 'OUT' : 'IN'}')">บันทึกเวลาที่เติม</button>
+                            <button type="button" class="btn btn-danger-outline" onclick="ignoreLog('${escapeAttr(e.logId)}')">ยกเลิกรายการนี้</button>
+                        </div>
+                    </div>`;
+            } else {
+                const diffMin = Math.max(1, Math.round((e.outTime - e.inTime) / 60000));
+                bodyHtml += `
+                    <div class="timeline-card">
+                        <div class="timeline-card-top">
+                            <span class="fw-700" style="color:var(--forest-900);font-size:14.5px;">คู่เวลาที่สั้นผิดปกติ</span>
+                            <span class="tag red">เวลาสั้นผิดปกติ</span>
+                        </div>
+                        <div class="timeline-grid">
+                            <div class="time-box">
+                                <div class="time-box-label">เวลาเข้า</div>
+                                <div class="time-box-clock tabular">${formatTime(e.inTime)}</div>
+                                <div class="time-box-date tabular">${formatDDMMYYYY(toISODate(e.inTime))}</div>
+                            </div>
+                            <div class="timeline-connector">
+                                <span class="duration-pill danger tabular">${diffMin} นาที</span>
+                                <div class="connector-line"></div>
+                            </div>
+                            <div class="time-box">
+                                <div class="time-box-label">เวลาออก</div>
+                                <div class="time-box-clock tabular">${formatTime(e.outTime)}</div>
+                                <div class="time-box-date tabular">${formatDDMMYYYY(toISODate(e.outTime))}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="action-panel">
+                        <div class="fw-700" style="color:var(--forest-900);">ดำเนินการตรวจสอบ</div>
+                        <button type="button" class="btn btn-danger-outline" style="width:100%;" onclick="ignoreLog('${escapeAttr(e.logId)}','${escapeAttr(e.logId2 || '')}')">ยกเลิกรายการที่กดผิดนี้</button>
+                    </div>`;
+            }
+
+            document.getElementById('drawerBody').innerHTML = bodyHtml;
+            document.getElementById('drawerFoot').innerHTML = `<button type="button" class="btn btn-outline" onclick="closeDetailDrawer()">ปิดหน้าต่าง</button>`;
+            document.getElementById('detailDrawer').classList.remove('hidden');
+        };
+
+        window.saveDrawerFixTime = function (logId, missingType) {
+            const log = [...rawLogs, ...manualLogs].find(l => l.id === logId);
+            const dStr = document.getElementById('drawerFixDate')?.value;
+            const tStr = document.getElementById('drawerFixTime')?.value;
+            if (!log || !dStr || !tStr) return;
+
+            const [Y, M, D] = dStr.split('-').map(Number);
+            const [h, m, s = 0] = tStr.split(':').map(Number);
+            const newLog = {
+                id: `M_${Date.now()}`,
+                empId: log.empId,
+                empName: log.empName,
+                depot: log.depot,
+                type: missingType === 'OUT' ? 'Out' : 'In',
+                timestamp: new Date(Y, M - 1, D, h, m, s)
+            };
+            manualLogs.push(newLog);
+            addHistory(
+                newLog.empName,
+                missingType === 'OUT' ? 'เติมเวลาออก' : 'เติมเวลาเข้า',
+                `${formatDDMMYYYY(dStr)} ${tStr} น.`,
+                () => { manualLogs = manualLogs.filter(x => x.id !== newLog.id); }
+            );
+            closeDetailDrawer();
+            runPairingEngine();
+            showAlert('บันทึกเวลาเรียบร้อยแล้ว');
+        };
+
+        window.closeDetailDrawer = function () {
+            document.getElementById('detailDrawer').classList.add('hidden');
+        };
+        window.closeDetailModal = window.closeDetailDrawer;
+
+        window.openFixModal = function (logId, missingType) {
+            const log = [...rawLogs, ...manualLogs].find(l => l.id === logId);
+            if (!log) return;
+            fixContext = { log, missingType };
+            document.getElementById('fixModalTitle').textContent = missingType === 'OUT' ? 'เติมเวลาออก' : 'เติมเวลาเข้า';
+            document.getElementById('fixModalInfo').innerHTML = `
+                <div class="fw-600">${escapeHtml(log.empName)} (${escapeHtml(log.empId)})</div>
+                <div class="tabular" style="color:var(--text-sub);margin-top:4px;">
+                    ข้อมูลเดิม: ${log.type === 'In' ? 'เข้า' : 'ออก'} ${formatDDMMYYYY(toISODate(log.timestamp))} ${formatTime(log.timestamp)} น.
+                </div>`;
+            document.getElementById('fixDateInput').value = toISODate(log.timestamp);
+            document.getElementById('fixTimeInput').value = missingType === 'OUT' ? '17:00:00' : '08:00:00';
+            document.getElementById('fixTimeModal').classList.remove('hidden');
+        };
+
+        window.closeFixModal = function () {
+            document.getElementById('fixTimeModal').classList.add('hidden');
+            fixContext = null;
+        };
+
+        window.saveFixTime = function () {
+            if (!fixContext) return;
+            const dStr = document.getElementById('fixDateInput').value;
+            const tStr = document.getElementById('fixTimeInput').value;
+            if (!dStr || !tStr) return;
+
+            const [Y, M, D] = dStr.split('-').map(Number);
+            const [h, m, s = 0] = tStr.split(':').map(Number);
+            const newLog = {
+                id: `M_${Date.now()}`,
+                empId: fixContext.log.empId,
+                empName: fixContext.log.empName,
+                depot: fixContext.log.depot,
+                type: fixContext.missingType === 'OUT' ? 'Out' : 'In',
+                timestamp: new Date(Y, M - 1, D, h, m, s)
+            };
+            manualLogs.push(newLog);
+            addHistory(
+                newLog.empName,
+                fixContext.missingType === 'OUT' ? 'เติมเวลาออก' : 'เติมเวลาเข้า',
+                `${formatDDMMYYYY(dStr)} ${tStr} น.`,
+                () => { manualLogs = manualLogs.filter(x => x.id !== newLog.id); }
+            );
+            closeFixModal();
+            runPairingEngine();
+            showAlert('บันทึกเวลาเรียบร้อยแล้ว');
+        };
+
+        // ==========================================
+        // 13. นำเข้า / ดึงข้อมูลจาก Google Sheets และ CSV
+        // ==========================================
+        window.openDataModal = function () {
+            document.getElementById('dataModal').classList.remove('hidden');
+        };
+
+        window.closeDataModal = function () {
+            document.getElementById('dataModal').classList.add('hidden');
+        };
+
+        function parseCsvText(text) {
+            const rows = [];
+            let row = [], cell = '', inQuotes = false;
+            for (let i = 0; i < text.length; i++) {
+                const c = text[i], next = text[i + 1];
+                if (c === '"' && inQuotes && next === '"') { cell += '"'; i++; }
+                else if (c === '"') { inQuotes = !inQuotes; }
+                else if (c === ',' && !inQuotes) { row.push(cell.trim()); cell = ''; }
+                else if ((c === '\n' || c === '\r') && !inQuotes) {
+                    if (c === '\r' && next === '\n') i++;
+                    row.push(cell.trim());
+                    if (row.some(x => x !== '')) rows.push(row);
+                    row = []; cell = '';
+                } else { cell += c; }
+            }
+            if (cell !== '' || row.length) {
+                row.push(cell.trim());
+                if (row.some(x => x !== '')) rows.push(row);
+            }
+            return rows;
+        }
+
+        function parseDateTime(dateStr, timeStr) {
+            const ds = String(dateStr || '').trim();
+            const ts = String(timeStr || '').trim();
+            if (!ds || !ts) return null;
+            let Y, M, D;
+            if (ds.includes('/')) {
+                const p = ds.split('/').map(Number);
+                D = p[0]; M = p[1]; Y = p[2];
+                if (Y > 2400) Y -= 543;
+            } else if (ds.includes('-')) {
+                const p = ds.split('-').map(Number);
+                Y = p[0]; M = p[1]; D = p[2];
+            } else return null;
+            const tp = ts.split(':').map(Number);
+            if (!Y || !M || !D || isNaN(tp[0])) return null;
+            return new Date(Y, M - 1, D, tp[0], tp[1] || 0, tp[2] || 0);
+        }
+
+        function parseLogRows(rows, fallbackDepot) {
+            const out = [];
+            let headerIdx = rows.findIndex(r => r.some(c => c.toLowerCase().includes('check type')));
+            if (headerIdx === -1) headerIdx = 0;
+            for (let i = headerIdx + 1; i < rows.length; i++) {
+                const r = rows[i];
+                if (r.length < 8) continue;
+                const ts = parseDateTime(r[1], r[2]);
+                const typeRaw = String(r[3] || '').trim().toLowerCase();
+                const type = typeRaw === 'in' ? 'In' : (typeRaw === 'out' ? 'Out' : '');
+                if (!ts || !type) continue;
+                out.push({
+                    id: `CSV_${i}_${Math.random().toString(36).slice(2, 7)}`,
+                    empName: r[6] || 'ไม่ระบุชื่อ',
+                    empId: String(r[7] || '').trim(),
+                    depot: normalizeDepotName(r[8] || fallbackDepot),
+                    type,
+                    timestamp: ts
+                });
+            }
+            return out;
+        }
+
+        function parseHrRows(rows) {
+            let count = 0;
+            rows.forEach((r, idx) => {
+                if (idx === 0 && String(r[0]).includes('รหัส')) return;
+                const id = String(r[0] || '').trim();
+                const pos = String(r[3] || '').trim();
+                if (id && pos) {
+                    hrMap[id] = pos;
+                    count++;
+                }
+            });
+            return count;
+        }
+
+        window.fetchOnlineData = async function () {
+            const url = document.getElementById('sheetUrlInput').value.trim();
+            const match = url.match(/\/d\/([a-zA-Z0-9-_]+)/);
+            if (!match) {
+                showAlert('ลิงก์ไฟล์ตารางชีตไม่ถูกต้อง', true);
+                return;
+            }
+            const sheetId = match[1];
+            const selectedTab = document.getElementById('sheetTabSelect').value;
+            const btn = document.getElementById('fetchOnlineBtn');
+            btn.disabled = true;
+            btn.textContent = 'กำลังดึง...';
+
+            try {
+                // 1. ดึงหน้า ข้อมูล HR
+                try {
+                    const hrRes = await fetch(`https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent('ข้อมูล HR')}`);
+                    if (hrRes.ok) {
+                        hrMap = {};
+                        parseHrRows(parseCsvText(await hrRes.text()));
+                    }
+                } catch (_) {}
+
+                // 2. ดึงหน้าคลังสินค้า
+                const tabs = selectedTab === 'ALL' ? ALL_DEPOTS : [selectedTab];
+                let fetchedLogs = [];
+                for (const t of tabs) {
+                    const res = await fetch(`https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(t)}`);
+                    if (!res.ok) throw new Error('ไม่สามารถเชื่อมต่อไฟล์ได้');
+                    const txt = await res.text();
+                    if (txt.includes('<!DOCTYPE html>')) throw new Error('ไฟล์ยังไม่ได้เปิดสิทธิ์สาธารณะ');
+                    fetchedLogs = fetchedLogs.concat(parseLogRows(parseCsvText(txt), t));
+                }
+
+                if (!fetchedLogs.length) throw new Error('ไม่พบข้อมูลเวลาเข้า-ออกในแท็บที่เลือก');
+
+                rawLogs = fetchedLogs;
+                manualLogs = [];
+                approvedOver12 = {};
+                ignoredLogIds = {};
+                editHistory = [];
+
+                document.getElementById('dataSourceStatus').textContent = `ข้อมูลออนไลน์ (${selectedTab === 'ALL' ? 'ทุกคลัง' : 'คลัง' + selectedTab})`;
+                closeDataModal();
+                runPairingEngine();
+                showAlert(`ดึงข้อมูลสำเร็จทั้งหมด ${fetchedLogs.length.toLocaleString()} รายการ`);
+            } catch (err) {
+                showAlert(`ดึงข้อมูลออนไลน์ไม่สำเร็จ: ${err.message} (สามารถใช้ปุ่มนำเข้าไฟล์ CSV แทนได้)`, true);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'ดึงข้อมูล';
+            }
+        };
+
+        window.handleLogCsvUpload = async function (ev) {
+            const files = Array.from(ev.target.files || []);
+            if (!files.length) return;
+            let loaded = [];
+            for (const f of files) {
+                const text = await f.text();
+                loaded = loaded.concat(parseLogRows(parseCsvText(text), f.name.replace(/\.csv$/i, '')));
+            }
+            if (!loaded.length) {
+                showAlert('ไม่พบข้อมูลเวลาเข้า-ออกในไฟล์ที่เลือก', true);
+                return;
+            }
+            rawLogs = loaded;
+            manualLogs = [];
+            approvedOver12 = {};
+            ignoredLogIds = {};
+            editHistory = [];
+            document.getElementById('dataSourceStatus').textContent = `ไฟล์นำเข้า (${files.length} ไฟล์)`;
+            closeDataModal();
+            runPairingEngine();
+            showAlert(`นำเข้าข้อมูลสำเร็จ ${loaded.length.toLocaleString()} รายการ`);
+            ev.target.value = '';
+        };
+
+        window.handleHrCsvUpload = async function (ev) {
+            const file = ev.target.files && ev.target.files[0];
+            if (!file) return;
+            const text = await file.text();
+            hrMap = {};
+            const count = parseHrRows(parseCsvText(text));
+            closeDataModal();
+            runPairingEngine();
+            showAlert(`เชื่อมข้อมูลตำแหน่งสำเร็จ ${count} รายชื่อ`);
+            ev.target.value = '';
+        };
+
+        window.loadMockDataset = function () {
+            rawLogs = generateMockData();
+            manualLogs = [];
+            approvedOver12 = {};
+            ignoredLogIds = {};
+            editHistory = [];
+            document.getElementById('dataSourceStatus').textContent = 'ข้อมูลจำลอง (9 คลัง · ธ.ค. 2026)';
+            setDefaultCurrentMonth();
+            closeDataModal();
+            runPairingEngine();
+        };
+
+        window.exportSummaryCsv = function () {
+            const { summaries } = getFilteredData();
+            const header = ['วันที่', 'รหัสพนักงาน', 'ชื่อ-นามสกุล', 'ตำแหน่ง', 'คลังสินค้า', 'จำนวนเที่ยว', 'ปกติ(ชม.)', 'ล่วงเวลา(ชม.)', 'รวม(ชม.)', 'สถานะ'];
+            const lines = [header.join(',')].concat(summaries.map(d => [
+                formatDDMMYYYY(d.startDate),
+                d.empId,
+                `"${d.empName}"`,
+                `"${d.position}"`,
+                `"คลัง${d.depot}"`,
+                d.trips.length,
+                d.normalHours.toFixed(2),
+                d.overtimeHours.toFixed(2),
+                d.totalHours.toFixed(2),
+                d.status === 'APPROVED' ? 'ปกติ' : 'รอตรวจสอบ'
+            ].join(',')));
+
+            const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `สรุปชั่วโมงทำงาน_${toISODate(new Date())}.csv`;
+            a.click();
+        };
+
+        // ==========================================
+        // 14. เริ่มต้นระบบทันทีเมื่อโหลดหน้าเว็บ
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            setDefaultCurrentMonth();
+            rawLogs = generateMockData();
+            runPairingEngine();
+        });
+    </script>
+</body>
+</html>
