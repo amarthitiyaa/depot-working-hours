@@ -28,12 +28,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Prompt', sans-serif; }
-    body {
-      background: var(--bg-gradient);
-      color: var(--text-main);
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
+    body { background: var(--bg-gradient); color: var(--text-main); min-height: 100vh; overflow-x: hidden; }
 
     .glass {
       background: var(--glass-bg);
@@ -43,7 +38,6 @@
       box-shadow: var(--glass-shadow);
       border-radius: var(--radius);
     }
-
     .hidden { display: none !important; }
 
     .btn {
@@ -55,12 +49,11 @@
     .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
     .btn-outline { background: rgba(255,255,255,0.8); color: var(--text-main); border: 1px solid var(--glass-border); }
     .btn-outline:hover { background: #fff; border-color: var(--primary); }
+    .btn-alert-active { background: var(--danger); color: #fff; border: 1px solid var(--danger); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
     /* Auth Screen */
-    #auth-screen {
-      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
-    }
+    #auth-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
     .auth-card { width: 100%; max-width: 440px; padding: 40px 32px; text-align: center; }
     .logo-badge {
       width: 64px; height: 64px; border-radius: 18px; background: linear-gradient(135deg, #10b981, #047857);
@@ -102,7 +95,7 @@
       display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
       padding: 16px 20px; margin-bottom: 20px;
     }
-    .filter-group { display: flex; flex-direction: column; gap: 4px; min-width: 180px; }
+    .filter-group { display: flex; flex-direction: column; gap: 4px; min-width: 170px; }
     .filter-group label { font-size: 12px; font-weight: 500; color: var(--text-muted); }
     .filter-group select, .filter-group input {
       padding: 9px 12px; border-radius: 10px; border: 1px solid #d1d5db;
@@ -137,20 +130,21 @@
       margin-bottom: 16px; flex-wrap: wrap; gap: 10px;
     }
     .section-header h3 { font-size: 16px; font-weight: 600; }
-    .legend { display: flex; gap: 16px; font-size: 12px; color: var(--text-muted); }
-    .legend-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 6px; }
+    .legend { display: flex; gap: 14px; font-size: 12px; color: var(--text-muted); flex-wrap: wrap; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 5px; }
 
     .table-card { padding: 20px; overflow: hidden; }
     .table-wrapper { overflow-x: auto; padding-bottom: 8px; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 10px 8px; text-align: center; border-bottom: 1px solid rgba(0,0,0,0.06); }
+    th, td { padding: 8px 6px; text-align: center; border-bottom: 1px solid rgba(0,0,0,0.06); vertical-align: middle; }
     th { background: rgba(16, 185, 129, 0.08); color: var(--text-main); font-weight: 600; white-space: nowrap; }
     td.emp-col, th.emp-col { text-align: left; position: sticky; left: 0; background: #f4fbf7; z-index: 2; min-width: 210px; }
 
+    .cell-stack { display: flex; flex-direction: column; gap: 4px; align-items: center; }
     .cell-badge {
       display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
-      min-width: 44px; padding: 4px 6px; border-radius: 8px; cursor: pointer;
-      font-size: 11px; font-weight: 500; transition: transform 0.15s;
+      min-width: 48px; padding: 4px 6px; border-radius: 8px; cursor: pointer;
+      font-size: 11px; font-weight: 500; transition: transform 0.15s; white-space: nowrap;
     }
     .cell-badge:hover { transform: scale(1.08); box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
     .st-normal { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
@@ -164,21 +158,26 @@
       backdrop-filter: blur(4px); z-index: 50; display: flex; justify-content: flex-end;
     }
     .drawer {
-      width: 100%; max-width: 440px; height: 100%; background: #fff;
+      width: 100%; max-width: 460px; height: 100%; background: #fff;
       padding: 28px 24px; overflow-y: auto; box-shadow: -8px 0 32px rgba(0,0,0,0.12);
-      display: flex; flex-direction: column; gap: 18px;
+      display: flex; flex-direction: column; gap: 16px;
     }
     .drawer-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e5e7eb; padding-bottom: 14px; }
     .info-box { background: #f8fafc; border-radius: 12px; padding: 14px; font-size: 13px; display: flex; flex-direction: column; gap: 6px; }
-    .form-field { display: flex; flex-direction: column; gap: 6px; }
+    .logs-box {
+      background: #f1f5f9; border-radius: 10px; padding: 10px 12px; font-size: 12px;
+      font-family: monospace; color: #334155; max-height: 120px; overflow-y: auto;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-field { display: flex; flex-direction: column; gap: 5px; }
     .form-field label { font-size: 13px; font-weight: 500; }
     .form-field input, .form-field textarea {
-      padding: 10px 12px; border-radius: 10px; border: 1px solid #d1d5db; font-size: 14px;
+      padding: 9px 11px; border-radius: 10px; border: 1px solid #d1d5db; font-size: 14px;
     }
     .toast {
       position: fixed; bottom: 24px; right: 24px; padding: 14px 20px;
       border-radius: 12px; background: #064e3b; color: #fff; font-size: 14px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.2); z-index: 100; transition: all 0.3s;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2); z-index: 100;
     }
   </style>
 </head>
@@ -189,7 +188,7 @@
     <div class="glass auth-card">
       <div class="logo-badge">⏱</div>
       <h1>ระบบติดตามชั่วโมงทำงานคลังสินค้า</h1>
-      <p>เข้าสู่ระบบด้วยบัญชี Google ของบริษัทเพื่อตรวจสอบชั่วโมงทำงาน<br>ตามสิทธิ์คลังสินค้าที่คุณดูแล (Strict Pairing Engine)</p>
+      <p>เข้าสู่ระบบด้วยบัญชี Google ของบริษัทเพื่อตรวจสอบชั่วโมงทำงาน<br>ตามสิทธิ์คลังสินค้าที่คุณดูแล (Zero-Guessing Engine)</p>
 
       <button id="btn-login-google" class="btn btn-google">
         <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
@@ -208,7 +207,7 @@
         <div class="brand-icon">DW</div>
         <div class="brand-text">
           <h2>ระบบติดตามชั่วโมงทำงานคลังสินค้า</h2>
-          <span id="ui-sync-time">Strict Pairing • ปกติ 8 ชม. + OT สูงสุด 4 ชม. (เพดาน 12 ชม./วัน)</span>
+          <span id="ui-sync-time">Zero-Guessing • ปกติ 8 ชม. + OT สูงสุด 4 ชม. (เพดาน 12 ชม./วัน)</span>
         </div>
       </div>
       <div class="user-panel">
@@ -227,11 +226,12 @@
         <label>เดือน / ปี</label>
         <input type="month" id="filter-month" value="2026-08" />
       </div>
-      <div class="filter-group" style="flex: 1; min-width: 220px;">
+      <div class="filter-group" style="flex: 1; min-width: 200px;">
         <label>ค้นหารหัส / ชื่อพนักงาน / ตำแหน่ง</label>
         <input type="text" id="filter-search" placeholder="พิมพ์รหัสพนักงาน หรือชื่อ..." />
       </div>
-      <div style="margin-left: auto; display: flex; gap: 8px; align-self: flex-end;">
+      <div style="display: flex; gap: 8px; align-self: flex-end; flex-wrap: wrap;">
+        <button id="btn-only-alerts" class="btn btn-outline">เฉพาะรอตรวจสอบ</button>
         <button id="btn-refresh" class="btn btn-primary">รีเฟรชข้อมูลล่าสุด</button>
       </div>
     </section>
@@ -260,7 +260,7 @@
       <div class="glass kpi-card alert">
         <div class="kpi-label">รายการรอตรวจสอบ / แก้ไข</div>
         <div class="kpi-value" id="kpi-alerts">0</div>
-        <div class="kpi-sub" style="color: var(--danger);">เกิน 12 ชม. หรือขาดเวลาเข้า-ออก</div>
+        <div class="kpi-sub" style="color: var(--danger);">ขาดเข้า/ออก, ข้ามวันยาว, เกิน 12 ชม.</div>
       </div>
     </section>
 
@@ -277,8 +277,12 @@
 
     <section class="glass table-card">
       <div class="section-header">
-        <h3>ตารางลงเวลารายเดือน (คลิกที่ช่องเพื่อตรวจสอบ/บันทึกการแก้ไขลงฐานข้อมูล)</h3>
-        <span style="font-size: 12px; color: var(--text-muted);">* ขอบสีเขียวเข้ม = บันทึกยืนยันลง Firestore แล้ว</span>
+        <h3>ตารางลงเวลารายเดือน (คลิกที่ช่องเพื่อดู Raw Logs และยืนยัน/แก้ไข)</h3>
+        <div class="legend">
+          <span><span class="legend-dot" style="background: #fef3c7; border:1px solid #fcd34d;"></span>ขาดเข้า/ขาดออก</span>
+          <span><span class="legend-dot" style="background: #fee2e2; border:1px solid #fca5a5;"></span>ข้ามวันยาว / เกิน 12 ชม.</span>
+          <span><span class="legend-dot" style="background: #dcfce7; border:2px solid #22c55e;"></span>ยืนยันแล้ว</span>
+        </div>
       </div>
       <div class="table-wrapper">
         <table id="matrix-table">
@@ -302,18 +306,35 @@
 
       <div class="info-box" id="drawer-info"></div>
 
-      <form id="drawer-form" style="display: flex; flex-direction: column; gap: 14px;">
-        <div class="form-field">
-          <label>เวลาเข้างาน (In Time)</label>
-          <input type="time" id="edit-in" required />
+      <div>
+        <div style="font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px;">บันทึกการสแกนดิบจากเครื่อง (Raw Logs):</div>
+        <div class="logs-box" id="drawer-logs">-</div>
+      </div>
+
+      <form id="drawer-form" style="display: flex; flex-direction: column; gap: 12px;">
+        <div class="form-row">
+          <div class="form-field">
+            <label>วันที่เข้างาน</label>
+            <input type="date" id="edit-in-date" required />
+          </div>
+          <div class="form-field">
+            <label>เวลาเข้างาน (In)</label>
+            <input type="time" id="edit-in" required />
+          </div>
         </div>
-        <div class="form-field">
-          <label>เวลาออกงาน (Out Time) <small style="color:var(--text-muted)">(หากข้ามวันระบบจะคำนวณให้อัตโนมัติ)</small></label>
-          <input type="time" id="edit-out" required />
+        <div class="form-row">
+          <div class="form-field">
+            <label>วันที่ออกงาน</label>
+            <input type="date" id="edit-out-date" required />
+          </div>
+          <div class="form-field">
+            <label>เวลาออกงาน (Out)</label>
+            <input type="time" id="edit-out" required />
+          </div>
         </div>
         <div class="form-field">
           <label>หมายเหตุ / เหตุผลการยืนยันหรือแก้ไข</label>
-          <textarea id="edit-note" rows="3" placeholder="เช่น ยืนยันทำ OT เร่งด่วนส่งสินค้า หรือ ลืมสแกนออก..."></textarea>
+          <textarea id="edit-note" rows="3" placeholder="เช่น ยืนยันวิ่งงานข้ามวัน, ลืมสแกนออก..."></textarea>
         </div>
 
         <div id="drawer-readonly-msg" class="hidden" style="padding: 10px; background: var(--warning-soft); color: var(--warning); border-radius: 10px; font-size: 13px;">
@@ -359,29 +380,48 @@
     let attendanceData = [];
     let adjustmentsMap = {};
     let activeEditContext = null;
+    let onlyAlertsMode = false;
 
     const normalizeDepot = (name) => String(name || "").replace(/^คลัง/, "").trim();
 
-    function calculateStrictHours(inTime, outTime) {
-      if (!inTime || !outTime) {
-        return { total: 0, normal: 0, ot: 0, status: "missing", label: "ขาดเวลา" };
+    // คำนวณชั่วโมงแบบแม่นยำด้วยวันที่เข้า + วันที่ออก (รองรับงานข้ามวัน 24-48 ชม.)
+    function calculateStrictHours(inDate, inTime, outDate, outTime, flag) {
+      if (!inTime && outTime) {
+        return { total: 0, normal: 0, ot: 0, status: "missing", label: "ขาดเข้า", needsReview: true };
       }
-      const [inH, inM] = inTime.split(":").map(Number);
-      const [outH, outM] = outTime.split(":").map(Number);
-      let startMins = inH * 60 + inM;
-      let endMins = outH * 60 + outM;
-      if (endMins < startMins) endMins += 24 * 60;
+      if (inTime && !outTime) {
+        return { total: 0, normal: 0, ot: 0, status: "missing", label: "ขาดออก", needsReview: true };
+      }
+      if (!inTime || !outTime) {
+        return { total: 0, normal: 0, ot: 0, status: "missing", label: "ขาดเวลา", needsReview: true };
+      }
 
-      const rawHours = (endMins - startMins) / 60;
+      const start = new Date(`${inDate}T${inTime}:00`);
+      const effOutDate = outDate || inDate;
+      let end = new Date(`${effOutDate}T${outTime}:00`);
+      if (end < start && !outDate) end = new Date(end.getTime() + 24 * 3600000);
+
+      const rawHours = Math.max(0, (end - start) / 3600000);
       const cappedTotal = Math.min(rawHours, 12);
       const normal = Math.min(cappedTotal, 8);
       const ot = Math.max(0, cappedTotal - 8);
 
       let status = "normal";
-      if (rawHours > 12) status = "over";
-      else if (ot > 0) status = "ot";
+      let needsReview = false;
+      let label = `${rawHours.toFixed(1)}`;
 
-      return { total: rawHours, normal, ot, status, label: `${rawHours.toFixed(1)} ชม.` };
+      if (flag === "long_cross_day" || rawHours > 16) {
+        status = "over";
+        needsReview = true;
+        label = `ข้ามวัน`;
+      } else if (rawHours > 12) {
+        status = "over";
+        needsReview = true;
+      } else if (ot > 0) {
+        status = "ot";
+      }
+
+      return { total: rawHours, normal, ot, status, label, needsReview };
     }
 
     function showToast(msg) {
@@ -392,16 +432,14 @@
     }
 
     function setLoading(isLoading, text = "กำลังโหลดข้อมูลจาก Firestore...") {
-      const bar = document.getElementById("loading-bar");
       document.getElementById("loading-text").textContent = text;
-      bar.classList.toggle("hidden", !isLoading);
+      document.getElementById("loading-bar").classList.toggle("hidden", !isLoading);
     }
 
-    // 1. ระบบ Authentication
+    // 1. Auth
     document.getElementById("btn-login-google").addEventListener("click", async () => {
-      try {
-        await signInWithPopup(auth, provider);
-      } catch (err) {
+      try { await signInWithPopup(auth, provider); }
+      catch (err) {
         const errBox = document.getElementById("auth-error");
         errBox.textContent = `เข้าสู่ระบบไม่สำเร็จ: ${err.message}`;
         errBox.classList.remove("hidden");
@@ -419,12 +457,9 @@
       const btnLogoutDenied = document.getElementById("btn-logout-denied");
 
       if (!user) {
-        currentUser = null;
-        userRoleData = null;
-        authScreen.classList.remove("hidden");
-        appScreen.classList.add("hidden");
-        errBox.classList.add("hidden");
-        btnLogoutDenied.classList.add("hidden");
+        currentUser = null; userRoleData = null;
+        authScreen.classList.remove("hidden"); appScreen.classList.add("hidden");
+        errBox.classList.add("hidden"); btnLogoutDenied.classList.add("hidden");
         return;
       }
 
@@ -434,9 +469,8 @@
       try {
         const roleSnap = await getDoc(doc(db, "user_roles", emailKey));
         if (!roleSnap.exists()) {
-          errBox.innerHTML = `<b>ไม่มีสิทธิ์เข้าใช้งาน:</b> อีเมล <code>${emailKey}</code> ยังไม่ได้รับการอนุมัติในระบบ (<code>user_roles</code>)`;
-          errBox.classList.remove("hidden");
-          btnLogoutDenied.classList.remove("hidden");
+          errBox.innerHTML = `<b>ไม่มีสิทธิ์เข้าใช้งาน:</b> อีเมล <code>${emailKey}</code> ยังไม่ได้รับการอนุมัติในระบบ`;
+          errBox.classList.remove("hidden"); btnLogoutDenied.classList.remove("hidden");
           return;
         }
 
@@ -448,12 +482,10 @@
         populateDepotFilter();
         authScreen.classList.add("hidden");
         appScreen.classList.remove("hidden");
-
         await loadAllData();
       } catch (err) {
         errBox.innerHTML = `<b>เกิดข้อผิดพลาดในการอ่านสิทธิ์:</b> ${err.message}`;
-        errBox.classList.remove("hidden");
-        btnLogoutDenied.classList.remove("hidden");
+        errBox.classList.remove("hidden"); btnLogoutDenied.classList.remove("hidden");
       }
     });
 
@@ -461,9 +493,7 @@
       const select = document.getElementById("filter-depot");
       select.innerHTML = "";
       const allowed = userRoleData.depots || [];
-      const isAll = allowed.includes("ALL");
-
-      if (isAll) {
+      if (allowed.includes("ALL")) {
         select.innerHTML += `<option value="ALL">ทุกคลังสินค้า (${ALL_DEPOTS.length} คลัง)</option>`;
         ALL_DEPOTS.forEach(d => select.innerHTML += `<option value="${d}">${d}</option>`);
       } else {
@@ -474,17 +504,13 @@
       }
     }
 
-    // 2. โหลดข้อมูลจาก Firestore ล้วนๆ (เร็ว < 1 วินาที)
+    // 2. โหลดข้อมูลจาก Firestore
     async function loadAllData() {
       const selectedMonth = document.getElementById("filter-month").value;
       setLoading(true, `กำลังโหลดข้อมูลเดือน ${selectedMonth} จาก Firestore...`);
 
       try {
-        const snapQuery = query(
-          collection(db, "attendance_snapshots"),
-          where("month", "==", selectedMonth)
-        );
-
+        const snapQuery = query(collection(db, "attendance_snapshots"), where("month", "==", selectedMonth));
         const [attSnap, adjSnap] = await Promise.all([
           getDocs(snapQuery),
           getDocs(collection(db, "adjustments"))
@@ -496,18 +522,20 @@
           const d = docSnap.data();
           if (d.updated_at && d.updated_at > lastUpdated) lastUpdated = d.updated_at;
           if (d.records_json) {
-            attendanceData = attendanceData.concat(JSON.parse(d.records_json));
+            const parsed = JSON.parse(d.records_json);
+            parsed.forEach((rec, idx) => {
+              rec._uid = `${rec.empId}_${rec.date}_${idx}`;
+              attendanceData.push(rec);
+            });
           }
         });
 
         adjustmentsMap = {};
-        adjSnap.forEach(docSnap => {
-          adjustmentsMap[docSnap.id] = docSnap.data();
-        });
+        adjSnap.forEach(docSnap => { adjustmentsMap[docSnap.id] = docSnap.data(); });
 
         if (lastUpdated) {
           document.getElementById("ui-sync-time").textContent =
-            `ซิงก์ข้อมูลล่าสุด: ${lastUpdated} • ปกติ 8 ชม. + OT สูงสุด 4 ชม.`;
+            `ซิงก์ล่าสุด: ${lastUpdated} • Zero-Guessing (ไม่คาดเดา)`;
         }
 
         renderDashboard();
@@ -520,7 +548,7 @@
       }
     }
 
-    // 3. แสดงผล Dashboard
+    // 3. Render Dashboard
     function renderDashboard() {
       const selectedDepot = document.getElementById("filter-depot").value;
       const searchText = document.getElementById("filter-search").value.trim().toLowerCase();
@@ -542,13 +570,17 @@
       filtered.forEach(r => {
         const adjKey = `${r.empId}_${r.date}`;
         const adj = adjustmentsMap[adjKey];
+        const inDate = adj?.in_date || r.date;
+        const outDate = adj?.out_date || r.outDate || r.date;
         const inTime = adj ? adj.in_time : r.inTime;
         const outTime = adj ? adj.out_time : r.outTime;
-        const calc = calculateStrictHours(inTime, outTime);
+        const calc = calculateStrictHours(inDate, inTime, outDate, outTime, adj ? "ok" : r.flag);
+
+        const isPendingAlert = !adj && calc.needsReview;
+        if (isPendingAlert) alertCount++;
 
         totalNormal += calc.normal;
         totalOt += calc.ot;
-        if (!adj && (calc.status === "over" || calc.status === "missing")) alertCount++;
 
         const dayNum = parseInt(r.date.split("-")[2], 10);
         if (!dailyStats[dayNum]) dailyStats[dayNum] = { normal: 0, ot: 0 };
@@ -556,12 +588,16 @@
         dailyStats[dayNum].ot += calc.ot;
 
         if (!empMap[r.empId]) {
-          empMap[r.empId] = { empId: r.empId, name: r.name, position: r.position, depot: r.depot, days: {} };
+          empMap[r.empId] = { empId: r.empId, name: r.name, position: r.position, depot: r.depot, hasAlert: false, days: {} };
         }
-        empMap[r.empId].days[dayNum] = { ...r, inTime, outTime, calc, adj };
+        if (isPendingAlert) empMap[r.empId].hasAlert = true;
+        if (!empMap[r.empId].days[dayNum]) empMap[r.empId].days[dayNum] = [];
+        empMap[r.empId].days[dayNum].push({ ...r, inDate, outDate, inTime, outTime, calc, adj });
       });
 
-      const emps = Object.values(empMap).sort((a, b) => a.empId.localeCompare(b.empId));
+      let emps = Object.values(empMap).sort((a, b) => a.empId.localeCompare(b.empId));
+      if (onlyAlertsMode) emps = emps.filter(e => e.hasAlert);
+
       document.getElementById("kpi-emps").textContent = emps.length;
       document.getElementById("kpi-normal").textContent = totalNormal.toFixed(1);
       document.getElementById("kpi-ot").textContent = totalOt.toFixed(1);
@@ -605,53 +641,63 @@
       thead.innerHTML = headHtml;
 
       if (emps.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="32" style="padding: 32px; color: var(--text-muted);">ไม่พบข้อมูลในช่วงเดือนหรือคลังที่เลือก</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="32" style="padding: 32px; color: var(--text-muted);">ไม่พบข้อมูลตามเงื่อนไขที่เลือก</td></tr>`;
         return;
       }
 
       tbody.innerHTML = emps.map(emp => {
         let row = `<tr><td class="emp-col"><b>${emp.empId} ${emp.name}</b><br><small style="color:var(--text-muted)">${emp.position} • ${emp.depot}</small></td>`;
         for (let d = 1; d <= 31; d++) {
-          const rec = emp.days[d];
-          if (!rec) {
+          const recs = emp.days[d];
+          if (!recs || recs.length === 0) {
             row += `<td style="color:#d1d5db;">-</td>`;
           } else {
-            const cls = rec.adj ? "st-confirmed" : `st-${rec.calc.status}`;
-            const txt = rec.calc.status === "missing" ? "ขาด" : `${rec.calc.total.toFixed(1)}`;
-            row += `<td><div class="cell-badge ${cls}" data-emp="${emp.empId}" data-date="${rec.date}">${txt}</div></td>`;
+            const badges = recs.map(rec => {
+              const cls = rec.adj ? "st-confirmed" : `st-${rec.calc.status}`;
+              const txt = rec.adj ? `${rec.calc.total.toFixed(1)}` : rec.calc.label;
+              return `<div class="cell-badge ${cls}" data-uid="${rec._uid}" title="${rec.flagText || ''}">${txt}</div>`;
+            }).join("");
+            row += `<td><div class="cell-stack">${badges}</div></td>`;
           }
         }
         return row + `</tr>`;
       }).join("");
 
       tbody.querySelectorAll(".cell-badge").forEach(el => {
-        el.addEventListener("click", () => openDrawer(el.dataset.emp, el.dataset.date));
+        el.addEventListener("click", () => openDrawer(el.dataset.uid));
       });
     }
 
     // 4. Slide-Over Drawer
-    function openDrawer(empId, date) {
-      const raw = attendanceData.find(r => r.empId === empId && r.date === date);
+    function openDrawer(uid) {
+      const raw = attendanceData.find(r => r._uid === uid);
       if (!raw) return;
-      const adjKey = `${empId}_${date}`;
+      const adjKey = `${raw.empId}_${raw.date}`;
       const adj = adjustmentsMap[adjKey];
 
       activeEditContext = { ...raw, adjKey };
       document.getElementById("drawer-title").textContent = `${raw.empId} ${raw.name}`;
       document.getElementById("drawer-subtitle").textContent = `${raw.depot} • วันที่ ${raw.date}`;
 
+      const inDate = adj?.in_date || raw.date;
+      const outDate = adj?.out_date || raw.outDate || raw.date;
       const inVal = adj ? adj.in_time : raw.inTime;
       const outVal = adj ? adj.out_time : raw.outTime;
-      const calc = calculateStrictHours(inVal, outVal);
+      const calc = calculateStrictHours(inDate, inVal, outDate, outVal, adj ? "ok" : raw.flag);
 
       document.getElementById("drawer-info").innerHTML = `
         <div><b>ตำแหน่ง:</b> ${raw.position}</div>
-        <div><b>เวลาดิบจากเครื่อง:</b> เข้า ${raw.inTime || "-"} / ออก ${raw.outTime || "-"}</div>
+        ${raw.flagText ? `<div style="color:var(--danger);"><b>สถานะจากระบบ:</b> ${raw.flagText}</div>` : ""}
         <div><b>คำนวณปัจจุบัน:</b> รวม ${calc.total.toFixed(1)} ชม. (ปกติ ${calc.normal.toFixed(1)} + OT ${calc.ot.toFixed(1)})</div>
         ${adj ? `<div style="color:#15803d;"><b>ยืนยันแล้วโดย:</b> ${adj.updated_by}</div>` : ""}
       `;
 
+      const logs = raw.logs && raw.logs.length > 0 ? raw.logs : [`เข้า: ${raw.inTime || "-"} / ออก: ${raw.outTime || "-"}`];
+      document.getElementById("drawer-logs").innerHTML = logs.map(l => `<div>• ${l}</div>`).join("");
+
+      document.getElementById("edit-in-date").value = inDate;
       document.getElementById("edit-in").value = inVal || "";
+      document.getElementById("edit-out-date").value = outDate;
       document.getElementById("edit-out").value = outVal || "";
       document.getElementById("edit-note").value = adj ? (adj.note || "") : "";
 
@@ -670,15 +716,16 @@
       if (!activeEditContext || !userRoleData?.can_edit) return;
 
       const btn = document.getElementById("btn-save-adjustment");
-      btn.disabled = true;
-      btn.textContent = "กำลังบันทึก...";
+      btn.disabled = true; btn.textContent = "กำลังบันทึก...";
 
       try {
         const payload = {
           emp_id: activeEditContext.empId,
           date: activeEditContext.date,
           depot: activeEditContext.depot,
+          in_date: document.getElementById("edit-in-date").value,
           in_time: document.getElementById("edit-in").value,
+          out_date: document.getElementById("edit-out-date").value,
           out_time: document.getElementById("edit-out").value,
           note: document.getElementById("edit-note").value.trim(),
           updated_by: currentUser.email.toLowerCase(),
@@ -694,8 +741,7 @@
       } catch (err) {
         alert("บันทึกไม่สำเร็จ: " + err.message);
       } finally {
-        btn.disabled = false;
-        btn.textContent = "บันทึกและยืนยันลงฐานข้อมูล (Firestore)";
+        btn.disabled = false; btn.textContent = "บันทึกและยืนยันลงฐานข้อมูล (Firestore)";
       }
     });
 
@@ -704,6 +750,12 @@
     document.getElementById("filter-depot").addEventListener("change", renderDashboard);
     document.getElementById("filter-search").addEventListener("input", renderDashboard);
     document.getElementById("btn-refresh").addEventListener("click", loadAllData);
+    document.getElementById("btn-only-alerts").addEventListener("click", (e) => {
+      onlyAlertsMode = !onlyAlertsMode;
+      e.target.classList.toggle("btn-alert-active", onlyAlertsMode);
+      e.target.classList.toggle("btn-outline", !onlyAlertsMode);
+      renderDashboard();
+    });
   </script>
 </body>
 </html>
