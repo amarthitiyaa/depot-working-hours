@@ -81,16 +81,17 @@
 
     /* Segmented Tabs */
     .nav-tabs {
-      display: inline-flex; background: #f1f5f9; padding: 4px; border-radius: 14px; gap: 4px;
+      display: inline-flex; background: #f1f5f9; padding: 4px; border-radius: 14px; gap: 4px; flex-wrap: wrap;
     }
     .tab-btn {
-      height: 40px; padding: 0 18px; border-radius: 10px; border: none;
+      height: 40px; padding: 0 16px; border-radius: 10px; border: none;
       background: transparent; color: var(--text-muted); font-size: 15px; font-weight: 600;
       cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.16s;
     }
     .tab-btn:hover { color: var(--text); }
     .tab-btn.active { background: #fff; color: var(--primary-hover); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08); }
     .tab-badge { padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--danger); color: #fff; }
+    .tab-badge-green { padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--primary); color: #fff; }
 
     .user-panel { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .role-pill { padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--primary-soft); color: var(--primary-hover); }
@@ -135,7 +136,7 @@
     .legend { display: flex; gap: 14px; font-size: 13px; color: var(--text-muted); flex-wrap: wrap; }
     .legend-dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; margin-right: 5px; vertical-align: middle; }
 
-    /* Full-Width Matrix Table (No Horizontal Scroll on Desktop) */
+    /* Full-Width Matrix Table */
     .table-wrapper { width: 100%; overflow-x: auto; }
     #matrix-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
     @media (max-width: 1150px) { #matrix-table { min-width: 1150px; } }
@@ -163,7 +164,7 @@
     .st-missing { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
     .st-confirmed { background: #dcfce7; color: #15803d; border: 2px solid #22c55e; }
 
-    /* Verification Page */
+    /* Verification & History Pages */
     .signoff-card { padding: 20px 24px; margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
     .progress-bar-bg { width: 100%; max-width: 420px; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 8px; }
     .progress-bar-fill { height: 100%; background: var(--primary); transition: width 0.3s ease; }
@@ -176,10 +177,10 @@
     .pill-btn { height: 36px; padding: 0 15px; border-radius: 999px; border: 1.5px solid var(--border); background: #fff; color: var(--text-muted); font-size: 14px; font-weight: 500; cursor: pointer; }
     .pill-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
 
-    .verify-table { width: 100%; border-collapse: collapse; font-size: 15px; }
-    .verify-table th, .verify-table td { text-align: left; padding: 12px 10px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
-    .verify-table th { background: #f8fafc; color: var(--text-muted); font-size: 13px; font-weight: 600; }
-    .verify-table tbody tr:hover td { background: #f8fafc; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    .data-table th, .data-table td { text-align: left; padding: 12px 10px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+    .data-table th { background: #f8fafc; color: var(--text-muted); font-size: 13px; font-weight: 600; white-space: nowrap; }
+    .data-table tbody tr:hover td { background: #f8fafc; }
     .flag-tag { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; }
 
     /* Drawer */
@@ -229,6 +230,10 @@
           ✅ รอตรวจสอบ
           <span id="tab-alert-badge" class="tab-badge hidden">0</span>
         </button>
+        <button class="tab-btn" data-tab="history">
+          📜 ประวัติการยืนยัน
+          <span id="tab-history-badge" class="tab-badge-green hidden">0</span>
+        </button>
       </div>
 
       <div class="user-panel">
@@ -249,8 +254,8 @@
         <input type="month" id="filter-month" value="2026-08" />
       </div>
       <div class="filter-group" style="flex: 1; min-width: 220px;">
-        <label>ค้นหาพนักงาน</label>
-        <input type="text" id="filter-search" placeholder="รหัส หรือ ชื่อ..." />
+        <label>ค้นหาพนักงาน / ผู้ยืนยัน</label>
+        <input type="text" id="filter-search" placeholder="รหัส, ชื่อ หรือ อีเมล..." />
       </div>
       <button id="btn-refresh" class="btn btn-primary">รีเฟรช</button>
     </section>
@@ -321,7 +326,7 @@
         </div>
 
         <div class="pill-filters" id="verify-pills">
-          <button class="pill-btn active" data-vfilter="pending">ทั้งหมด</button>
+          <button class="pill-btn active" data-vfilter="pending">ค้างตรวจ</button>
           <button class="pill-btn" data-vfilter="missing_in">ขาดเข้า</button>
           <button class="pill-btn" data-vfilter="missing_out">ขาดออก</button>
           <button class="pill-btn" data-vfilter="long_cross_day">ข้ามวัน</button>
@@ -330,7 +335,7 @@
         </div>
 
         <div class="table-wrapper">
-          <table class="verify-table">
+          <table class="data-table">
             <thead>
               <tr>
                 <th>วันที่</th>
@@ -343,6 +348,57 @@
               </tr>
             </thead>
             <tbody id="verify-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 3: ประวัติการยืนยัน -->
+    <div id="view-history" class="hidden">
+      <!-- ส่วนที่ 1: ประวัติการยืนยันปิดยอดประจำเดือนของคลัง -->
+      <section class="card section-card">
+        <div class="section-header">
+          <h3>ประวัติการยืนยันปิดยอดประจำเดือน</h3>
+          <span id="history-depot-count" style="font-size: 15px; font-weight: 600; color: var(--primary);">-</span>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>วัน-เวลาที่ยืนยัน</th>
+                <th>คลังสินค้า</th>
+                <th>เดือน</th>
+                <th>ผู้ยืนยัน</th>
+                <th>ค้างตรวจตอนยืนยัน</th>
+                <th>สถานะ</th>
+              </tr>
+            </thead>
+            <tbody id="history-depot-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ส่วนที่ 2: ประวัติการแก้ไข/ยืนยันรายบุคคล -->
+      <section class="card section-card">
+        <div class="section-header">
+          <h3>ประวัติการยืนยันเวลาทำงาน (รายบุคคล)</h3>
+          <span id="history-adj-count" style="font-size: 15px; font-weight: 600; color: var(--text-muted);">-</span>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>วัน-เวลาที่บันทึก</th>
+                <th>วันที่ทำงาน</th>
+                <th>พนักงาน</th>
+                <th>คลัง</th>
+                <th>เวลาที่ยืนยัน</th>
+                <th>หมายเหตุ</th>
+                <th>ผู้ยืนยัน</th>
+                <th style="text-align:center;">จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="history-adj-tbody"></tbody>
           </table>
         </div>
       </section>
@@ -442,7 +498,6 @@
 
     const normalizeDepot = (name) => String(name || "").replace(/^คลัง/, "").trim();
 
-    // ฟังก์ชันแปลงวันที่เป็น dd/mm/yyyy
     function formatDateDMY(isoDate) {
       if (!isoDate) return "-";
       const parts = String(isoDate).split(" ")[0].split("-");
@@ -461,6 +516,28 @@
       if (!isoMonth) return "-";
       const [y, m] = String(isoMonth).split("-");
       return m && y ? `${m}/${y}` : isoMonth;
+    }
+
+    function formatNowDMY() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, "0");
+      return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function formatFirestoreTime(ts, fallbackText) {
+      if (fallbackText) return fallbackText;
+      if (ts && typeof ts.toDate === "function") {
+        const d = ts.toDate();
+        const pad = n => String(n).padStart(2, "0");
+        return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      }
+      return "-";
+    }
+
+    function getTimestampMillis(ts) {
+      if (ts && typeof ts.toMillis === "function") return ts.toMillis();
+      if (typeof ts === "number") return ts;
+      return 0;
     }
 
     function calculateStrictHours(inDate, inTime, outDate, outTime, flag) {
@@ -503,6 +580,7 @@
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
       document.getElementById("view-dashboard").classList.toggle("hidden", tabName !== "dashboard");
       document.getElementById("view-verify").classList.toggle("hidden", tabName !== "verify");
+      document.getElementById("view-history").classList.toggle("hidden", tabName !== "history");
       renderAll();
     }
 
@@ -649,12 +727,13 @@
       const records = getFilteredRecords();
       const pendingCount = records.filter(r => r.isPending).length;
 
-      const badge = document.getElementById("tab-alert-badge");
-      badge.textContent = pendingCount;
-      badge.classList.toggle("hidden", pendingCount === 0);
+      const alertBadge = document.getElementById("tab-alert-badge");
+      alertBadge.textContent = pendingCount;
+      alertBadge.classList.toggle("hidden", pendingCount === 0);
 
       renderDashboard(records, pendingCount);
       renderVerificationPage(records);
+      renderHistoryPage();
     }
 
     // 3. Dashboard
@@ -686,7 +765,6 @@
       renderMatrixTable(emps);
     }
 
-    // Responsive Full-Width SVG Chart (ไม่เกิด Scrollbar แนวนอน)
     function renderSvgChart(dailyStats) {
       const container = document.getElementById("svg-chart-container");
       const maxVal = Math.max(12, ...Object.values(dailyStats).map(d => d.normal + d.ot));
@@ -795,7 +873,7 @@
               ตรวจแล้ว <b>${confirmedItems.length}/${allIssues.length}</b> (${donePct}%) • ค้าง <b style="color:var(--danger);">${pendingItems.length}</b>
             </div>
             <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${donePct}%;"></div></div>
-            ${conf ? `<div style="margin-top:8px; font-size:14px; color:#15803d; font-weight:600;">✓ ยืนยันแล้ว โดย ${conf.confirmed_by}</div>` : ''}
+            ${conf ? `<div style="margin-top:8px; font-size:14px; color:#15803d; font-weight:600;">✓ ยืนยันแล้ว โดย ${conf.confirmed_by} (${conf.confirmed_at_text || ''})</div>` : ''}
           </div>
           <button id="btn-confirm-depot" class="btn btn-primary" style="height:48px; padding:0 22px;" ${!canEdit ? 'disabled' : ''}>
             ${conf ? 'อัปเดตการยืนยัน' : '✓ ยืนยันยอดเดือนนี้'}
@@ -843,6 +921,100 @@
       tbody.querySelectorAll(".btn-open-verify").forEach(btn => btn.addEventListener("click", () => openDrawer(btn.dataset.uid)));
     }
 
+    // 5. History Page (ประวัติการยืนยันทั้งหมด)
+    function renderHistoryPage() {
+      const selectedMonth = document.getElementById("filter-month").value;
+      const selectedDepot = document.getElementById("filter-depot").value;
+      const searchText = document.getElementById("filter-search").value.trim().toLowerCase();
+      const allowedDepots = (userRoleData.depots || []).map(normalizeDepot);
+      const isAllAllowed = (userRoleData.depots || []).includes("ALL");
+
+      // Map สำหรับดึงชื่อพนักงานและ uid จาก attendanceData
+      const empInfoMap = {};
+      const recordUidMap = {};
+      attendanceData.forEach(r => {
+        empInfoMap[r.empId] = { name: r.name, position: r.position };
+        recordUidMap[`${r.empId}_${r.date}`] = r._uid;
+      });
+
+      // 1) ประวัติการยืนยันปิดยอดประจำเดือน (รายคลัง)
+      const depotLogs = Object.values(confirmationsMap).filter(c => {
+        const normD = normalizeDepot(c.depot);
+        if (!isAllAllowed && !allowedDepots.includes(normD)) return false;
+        if (selectedDepot !== "ALL" && normD !== normalizeDepot(selectedDepot)) return false;
+        if (searchText && !`${c.depot} ${c.confirmed_by}`.toLowerCase().includes(searchText)) return false;
+        return true;
+      }).sort((a, b) => getTimestampMillis(b.confirmed_at) - getTimestampMillis(a.confirmed_at));
+
+      document.getElementById("history-depot-count").textContent = `${depotLogs.length} คลัง`;
+      const depotTbody = document.getElementById("history-depot-tbody");
+      if (depotLogs.length === 0) {
+        depotTbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:28px; color:var(--text-muted);">ยังไม่มีประวัติการยืนยันปิดยอดในเดือน ${formatMonthMY(selectedMonth)}</td></tr>`;
+      } else {
+        depotTbody.innerHTML = depotLogs.map(c => `
+          <tr>
+            <td style="white-space:nowrap;"><b>${formatFirestoreTime(c.confirmed_at, c.confirmed_at_text)}</b></td>
+            <td><b>${c.depot}</b></td>
+            <td>${formatMonthMY(c.month)}</td>
+            <td>${c.confirmed_by || "-"}</td>
+            <td>${c.pending_count_at_confirm ?? 0} รายการ</td>
+            <td><span class="flag-tag st-confirmed">✓ ยืนยันแล้ว</span></td>
+          </tr>
+        `).join("");
+      }
+
+      // 2) ประวัติการยืนยันรายบุคคล (Adjustments)
+      const adjLogs = Object.entries(adjustmentsMap).map(([id, a]) => {
+        const empInfo = empInfoMap[a.emp_id] || {};
+        return {
+          id, ...a,
+          empName: a.emp_name || empInfo.name || "",
+          position: a.position || empInfo.position || "",
+          uid: recordUidMap[id] || ""
+        };
+      }).filter(a => {
+        if (!String(a.date || "").startsWith(selectedMonth)) return false;
+        const normD = normalizeDepot(a.depot);
+        if (!isAllAllowed && !allowedDepots.includes(normD)) return false;
+        if (selectedDepot !== "ALL" && normD !== normalizeDepot(selectedDepot)) return false;
+        if (searchText && !`${a.emp_id} ${a.empName} ${a.depot} ${a.updated_by} ${a.note || ""}`.toLowerCase().includes(searchText)) return false;
+        return true;
+      }).sort((a, b) => getTimestampMillis(b.updated_at) - getTimestampMillis(a.updated_at));
+
+      const historyBadge = document.getElementById("tab-history-badge");
+      historyBadge.textContent = adjLogs.length;
+      historyBadge.classList.toggle("hidden", adjLogs.length === 0);
+
+      document.getElementById("history-adj-count").textContent = `${adjLogs.length} รายการ`;
+      const adjTbody = document.getElementById("history-adj-tbody");
+      if (adjLogs.length === 0) {
+        adjTbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:32px; color:var(--text-muted);">ยังไม่มีประวัติการยืนยันรายบุคคลในเดือน ${formatMonthMY(selectedMonth)}</td></tr>`;
+      } else {
+        adjTbody.innerHTML = adjLogs.map(a => {
+          const calc = calculateStrictHours(a.in_date || a.date, a.in_time, a.out_date || a.date, a.out_time, "ok");
+          const crossNote = (a.out_date && a.in_date && a.out_date !== a.in_date) ? ` (+ข้ามวัน)` : "";
+          return `
+            <tr>
+              <td style="white-space:nowrap; font-size:13px; color:var(--text-muted);">${formatFirestoreTime(a.updated_at, a.updated_at_text)}</td>
+              <td style="white-space:nowrap;"><b>${formatDateDMY(a.date)}</b></td>
+              <td><b>${a.emp_id} ${a.empName}</b>${a.position ? `<br><small style="color:var(--text-muted);">${a.position}</small>` : ""}</td>
+              <td style="white-space:nowrap;">${a.depot || "-"}</td>
+              <td style="white-space:nowrap;"><b>${a.in_time} – ${a.out_time}</b>${crossNote}<br><small style="color:var(--primary); font-weight:600;">${calc.total.toFixed(1)} ชม.</small></td>
+              <td style="font-size:14px;">${a.note || "-"}</td>
+              <td style="font-size:13px; color:var(--text-muted);">${a.updated_by || "-"}</td>
+              <td style="text-align:center;">
+                ${a.uid ? `<button class="btn btn-outline btn-sm btn-open-history" data-uid="${a.uid}">แก้</button>` : `<span style="color:#cbd5e1;">-</span>`}
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        adjTbody.querySelectorAll(".btn-open-history").forEach(btn => {
+          btn.addEventListener("click", () => openDrawer(btn.dataset.uid));
+        });
+      }
+    }
+
     async function handleDepotConfirm(month, depotName, pendingCount) {
       if (pendingCount > 0 && !confirm(`ยังมีรายการค้าง ${pendingCount} รายการ ยืนยันเลยหรือไม่?`)) return;
 
@@ -851,8 +1023,7 @@
 
       try {
         const confKey = `${month}_${normalizeDepot(depotName)}`;
-        const now = new Date();
-        const dmyNow = `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+        const dmyNow = formatNowDMY();
         const payload = {
           month, depot: depotName, status: "confirmed",
           pending_count_at_confirm: pendingCount,
@@ -861,7 +1032,7 @@
           confirmed_at: serverTimestamp()
         };
         await setDoc(doc(db, "depot_confirmations", confKey), payload);
-        confirmationsMap[confKey] = payload;
+        confirmationsMap[confKey] = { ...payload, confirmed_at: Date.now() };
         renderAll();
         showToast(`ยืนยัน ${depotName} เรียบร้อย`);
       } catch (err) {
@@ -879,7 +1050,7 @@
       });
     });
 
-    // 5. Drawer
+    // 6. Drawer
     function openDrawer(uid) {
       const raw = attendanceData.find(r => r._uid === uid);
       if (!raw) return;
@@ -930,8 +1101,11 @@
       btn.disabled = true; btn.textContent = "กำลังบันทึก...";
 
       try {
+        const dmyNow = formatNowDMY();
         const payload = {
           emp_id: activeEditContext.empId,
+          emp_name: activeEditContext.name || "",
+          position: activeEditContext.position || "",
           date: activeEditContext.date,
           depot: activeEditContext.depot,
           in_date: document.getElementById("edit-in-date").value,
@@ -940,11 +1114,12 @@
           out_time: document.getElementById("edit-out").value,
           note: document.getElementById("edit-note").value.trim(),
           updated_by: currentUser.email.toLowerCase(),
+          updated_at_text: dmyNow,
           updated_at: serverTimestamp()
         };
 
         await setDoc(doc(db, "adjustments", activeEditContext.adjKey), payload);
-        adjustmentsMap[activeEditContext.adjKey] = payload;
+        adjustmentsMap[activeEditContext.adjKey] = { ...payload, updated_at: Date.now() };
 
         document.getElementById("drawer-backdrop").classList.add("hidden");
         renderAll();
