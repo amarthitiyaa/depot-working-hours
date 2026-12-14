@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ชั่วโมงทำงานคลังสินค้า</title>
+  <title>DepotHours</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -21,122 +21,117 @@
       --amber-soft: #fffbeb;
       --rose: #f43f5e;
       --rose-soft: #fff1f2;
-      --purple: #8b5cf6;
       --text: #1e293b;
       --text-muted: #64748b;
-      --radius-lg: 22px;
-      --radius-md: 14px;
-      --shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+      --radius: 20px;
+      --shadow: 0 8px 28px rgba(15, 23, 42, 0.04);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Prompt', sans-serif; }
     body { background: var(--bg); color: var(--text); font-size: 15px; min-height: 100vh; }
     .hidden { display: none !important; }
 
-    .card {
-      background: var(--surface);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(255,255,255,0.8);
-    }
+    .card { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid rgba(255,255,255,0.9); }
 
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       height: 44px; padding: 0 18px; border-radius: 14px; border: none; cursor: pointer;
-      font-size: 14px; font-weight: 600; transition: all 0.18s ease; white-space: nowrap;
+      font-size: 15px; font-weight: 600; transition: all 0.16s ease; white-space: nowrap;
     }
-    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 6px 16px rgba(59, 130, 246, 0.25); }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 6px 16px rgba(59, 130, 246, 0.22); }
     .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+    .btn-green { background: var(--green); color: #fff; box-shadow: 0 6px 16px rgba(16, 185, 129, 0.22); }
+    .btn-green:hover { background: #059669; transform: translateY(-1px); }
     .btn-outline { background: #fff; color: var(--text); border: 1.5px solid #e2e8f0; }
     .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
     .btn-sm { height: 34px; padding: 0 12px; font-size: 13px; border-radius: 10px; }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 
-    /* Auth Screen */
+    /* Auth */
     #auth-screen {
       min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
-      background: radial-gradient(circle at top left, #e0f2fe 0%, #f4f7fe 50%, #ecfdf5 100%);
+      background: radial-gradient(circle at top left, #e0f2fe 0%, #f4f7fe 55%, #ecfdf5 100%);
     }
-    .auth-card { width: 100%; max-width: 420px; padding: 44px 32px; text-align: center; }
+    .auth-card { width: 100%; max-width: 400px; padding: 44px 32px; text-align: center; }
     .logo-mark {
-      width: 58px; height: 58px; border-radius: 18px;
+      width: 60px; height: 60px; border-radius: 18px;
       background: linear-gradient(135deg, #38bdf8, #3b82f6, #10b981);
       color: #fff; display: flex; align-items: center; justify-content: center;
-      font-size: 26px; font-weight: 700; margin: 0 auto 18px;
-      box-shadow: 0 12px 24px rgba(59, 130, 246, 0.28);
+      font-size: 24px; font-weight: 700; margin: 0 auto 18px;
+      box-shadow: 0 12px 24px rgba(59, 130, 246, 0.25);
     }
     .auth-card h1 { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
     .auth-card p { font-size: 14px; color: var(--text-muted); margin-bottom: 28px; }
-    .btn-google { width: 100%; height: 50px; font-size: 15px; background: #fff; border: 1.5px solid #e2e8f0; color: var(--text); }
+    .btn-google { width: 100%; height: 50px; background: #fff; border: 1.5px solid #e2e8f0; color: var(--text); }
     .btn-google:hover { background: #f8fafc; border-color: var(--primary); }
 
-    /* App Layout (Sidebar + Main) */
-    #app-screen { display: flex; min-height: 100vh; padding: 16px; gap: 20px; }
+    /* Layout */
+    #app-screen { display: flex; min-height: 100vh; padding: 16px; gap: 18px; }
 
-    /* Left Sidebar */
+    /* Sidebar */
     .sidebar {
-      width: 230px; flex-shrink: 0; background: #fff; border-radius: 24px;
-      box-shadow: var(--shadow); padding: 24px 16px;
+      width: 215px; flex-shrink: 0; background: #fff; border-radius: 24px;
+      box-shadow: var(--shadow); padding: 22px 14px;
       display: flex; flex-direction: column; justify-content: space-between;
       position: sticky; top: 16px; height: calc(100vh - 32px);
     }
-    .side-brand { display: flex; align-items: center; gap: 12px; padding: 0 10px 24px; }
+    .side-brand { display: flex; align-items: center; gap: 10px; padding: 0 8px 22px; }
     .side-logo {
-      width: 38px; height: 38px; border-radius: 12px;
+      width: 36px; height: 36px; border-radius: 12px;
       background: linear-gradient(135deg, #38bdf8, #3b82f6, #10b981);
-      color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px;
+      color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px;
     }
-    .side-brand h2 { font-size: 19px; font-weight: 700; color: var(--text); }
+    .side-brand h2 { font-size: 18px; font-weight: 700; }
 
     .side-nav { display: flex; flex-direction: column; gap: 6px; }
     .nav-item {
       display: flex; align-items: center; justify-content: space-between;
       padding: 12px 14px; border-radius: 14px; border: none; background: transparent;
-      color: var(--text-muted); font-size: 15px; font-weight: 500; cursor: pointer;
-      transition: all 0.16s; text-align: left; width: 100%;
+      color: var(--text-muted); font-size: 15px; font-weight: 500; cursor: pointer; transition: all 0.15s; width: 100%;
     }
     .nav-item:hover { background: #f8fafc; color: var(--text); }
     .nav-item.active { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
     .nav-left { display: flex; align-items: center; gap: 10px; }
     .nav-badge { padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--rose); color: #fff; }
     .nav-badge-green { padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--green); color: #fff; }
+    .side-footer { padding: 12px 8px 0; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-muted); }
 
-    .side-footer { padding: 14px 10px 0; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-muted); }
+    /* Main */
+    .main-area { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
 
-    /* Main Content */
-    .main-area { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
-
-    /* Top Search & Profile Bar */
-    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    /* Topbar */
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .search-pill {
       display: flex; align-items: center; gap: 10px; background: #fff;
-      padding: 0 18px; height: 46px; border-radius: 999px; box-shadow: var(--shadow);
-      width: 100%; max-width: 420px;
+      padding: 0 16px; height: 44px; border-radius: 999px; box-shadow: var(--shadow);
+      flex: 1; min-width: 200px; max-width: 360px;
     }
     .search-pill input { border: none; outline: none; width: 100%; font-size: 14px; color: var(--text); background: transparent; }
 
-    .top-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .user-chip {
-      display: flex; align-items: center; gap: 10px; background: #fff;
-      padding: 6px 14px 6px 8px; border-radius: 999px; box-shadow: var(--shadow);
-    }
-    .avatar {
-      width: 34px; height: 34px; border-radius: 50%; background: var(--primary-soft);
-      color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;
-    }
-
-    /* Greeting & Filters Row */
-    .hero-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
-    .hero-text h1 { font-size: 24px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-    .hero-text p { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
-
-    .filter-pills { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .top-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .pill-input {
-      height: 42px; padding: 0 16px; border-radius: 999px; border: 1px solid #e2e8f0;
-      background: #fff; font-size: 14px; font-weight: 500; color: var(--text);
+      height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #e2e8f0;
+      background: #fff; font-size: 14px; font-weight: 600; color: var(--text);
       outline: none; box-shadow: var(--shadow); cursor: pointer;
     }
-    .pill-input:focus { border-color: var(--primary); }
+    .user-chip {
+      display: flex; align-items: center; gap: 8px; background: #fff;
+      padding: 5px 12px 5px 6px; border-radius: 999px; box-shadow: var(--shadow);
+    }
+    .avatar {
+      width: 32px; height: 32px; border-radius: 50%; background: var(--primary-soft);
+      color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px;
+    }
+
+    /* Action Banner */
+    .action-banner {
+      padding: 16px 22px; border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+    .banner-warn { background: linear-gradient(135deg, #fff1f2 0%, #fffbeb 100%); border: 1px solid #fecdd3; }
+    .banner-ok { background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%); border: 1px solid #a7f3d0; }
+    .banner-title { font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
 
     /* Loading */
     .loading-bar {
@@ -146,62 +141,44 @@
     .spinner { width: 18px; height: 18px; border: 3px solid rgba(59,130,246,0.25); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* 4 Pastel KPI Cards */
-    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    /* KPI Cards */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
     .kpi-card {
-      padding: 20px; border-radius: var(--radius-lg); box-shadow: var(--shadow);
-      display: flex; flex-direction: column; gap: 12px; position: relative; transition: transform 0.16s;
+      padding: 18px 20px; border-radius: var(--radius); box-shadow: var(--shadow);
+      display: flex; align-items: center; gap: 14px; transition: transform 0.15s;
     }
     .kpi-card:hover { transform: translateY(-2px); }
-    .kpi-blue { background: linear-gradient(135deg, #eff6ff 0%, #ffffff 75%); }
-    .kpi-green { background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 75%); }
-    .kpi-amber { background: linear-gradient(135deg, #fffbeb 0%, #ffffff 75%); }
-    .kpi-rose { background: linear-gradient(135deg, #fff1f2 0%, #ffffff 75%); cursor: pointer; }
+    .kpi-blue { background: linear-gradient(135deg, #eff6ff 0%, #fff 80%); }
+    .kpi-green { background: linear-gradient(135deg, #ecfdf5 0%, #fff 80%); }
+    .kpi-amber { background: linear-gradient(135deg, #fffbeb 0%, #fff 80%); }
+    .kpi-rose { background: linear-gradient(135deg, #fff1f2 0%, #fff 80%); cursor: pointer; }
+    .kpi-icon { width: 48px; height: 48px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+    .kpi-blue .kpi-icon { background: #dbeafe; }
+    .kpi-green .kpi-icon { background: #d1fae5; }
+    .kpi-amber .kpi-icon { background: #fef3c7; }
+    .kpi-rose .kpi-icon { background: #ffe4e6; }
+    .kpi-label { font-size: 13px; color: var(--text-muted); font-weight: 500; }
+    .kpi-value { font-size: 30px; font-weight: 700; line-height: 1.15; }
+    .kpi-rose .kpi-value { color: var(--rose); }
 
-    .kpi-top { display: flex; justify-content: space-between; align-items: center; }
-    .kpi-icon {
-      width: 42px; height: 42px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 20px;
-    }
-    .kpi-blue .kpi-icon { background: #dbeafe; color: #2563eb; }
-    .kpi-green .kpi-icon { background: #d1fae5; color: #059669; }
-    .kpi-amber .kpi-icon { background: #fef3c7; color: #d97706; }
-    .kpi-rose .kpi-icon { background: #ffe4e6; color: #e11d48; }
-
-    .kpi-label { font-size: 14px; color: var(--text-muted); font-weight: 500; }
-    .kpi-value { font-size: 32px; font-weight: 700; color: var(--text); line-height: 1.1; }
-    .kpi-tag {
-      display: inline-flex; align-items: center; gap: 4px; width: fit-content;
-      padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
-    }
-    .kpi-blue .kpi-tag { background: #dbeafe; color: #1d4ed8; }
-    .kpi-green .kpi-tag { background: #d1fae5; color: #047857; }
-    .kpi-amber .kpi-tag { background: #fef3c7; color: #b45309; }
-    .kpi-rose .kpi-tag { background: #ffe4e6; color: #be123c; }
-
-    /* Dashboard 2-Column Grid */
-    .dash-grid { display: grid; grid-template-columns: 2.1fr 1fr; gap: 18px; align-items: start; }
-    .dash-col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
-
-    .section-card { padding: 22px; }
-    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
+    /* Dashboard Grid */
+    .dash-grid { display: grid; grid-template-columns: 2.1fr 1fr; gap: 16px; align-items: start; }
+    .dash-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    .section-card { padding: 20px; }
+    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
     .section-header h3 { font-size: 17px; font-weight: 700; }
     .section-link { font-size: 13px; font-weight: 600; color: var(--primary); cursor: pointer; background: none; border: none; }
 
-    /* Donut Legend */
-    .donut-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; }
-    .donut-legend { width: 100%; display: flex; flex-direction: column; gap: 10px; }
-    .donut-row { display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+    /* Donut & Activity */
+    .donut-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .donut-legend { width: 100%; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+    .donut-row { display: flex; justify-content: space-between; align-items: center; }
     .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 8px; }
 
-    /* Recent Activity List */
-    .activity-list { display: flex; flex-direction: column; gap: 12px; }
-    .activity-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; }
-    .act-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .act-icon {
-      width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center; font-size: 16px;
-      background: var(--green-soft); color: var(--green);
-    }
+    .activity-list { display: flex; flex-direction: column; gap: 10px; }
+    .activity-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 0; }
+    .act-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .act-icon { width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: var(--green-soft); color: var(--green); font-weight: 700; }
     .act-title { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .act-sub { font-size: 12px; color: var(--text-muted); }
     .act-val { font-size: 14px; font-weight: 700; color: var(--green); white-space: nowrap; }
@@ -213,20 +190,21 @@
     .data-table th { color: var(--text-muted); font-size: 13px; font-weight: 600; white-space: nowrap; }
     .data-table tbody tr:hover td { background: #f8fafc; }
 
-    /* Full-Width Matrix Table */
+    /* Matrix Table (31 days + 2 summary cols) */
     #matrix-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
-    @media (max-width: 1200px) { #matrix-table { min-width: 1100px; } }
+    @media (max-width: 1250px) { #matrix-table { min-width: 1200px; } }
     #matrix-table th, #matrix-table td { padding: 6px 2px; text-align: center; border-bottom: 1px solid var(--border); }
     #matrix-table th { color: var(--text-muted); font-size: 12px; font-weight: 600; background: #f8fafc; }
     #matrix-table th.emp-col, #matrix-table td.emp-col {
-      width: 200px; text-align: left; padding: 8px 10px; border-right: 1px solid var(--border);
+      width: 185px; text-align: left; padding: 8px 10px; border-right: 1px solid var(--border);
       overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
+    #matrix-table th.sum-col, #matrix-table td.sum-col { width: 52px; font-weight: 700; background: #f8fafc; border-left: 1px solid var(--border); font-size: 12px; }
 
     .cell-stack { display: flex; flex-direction: column; gap: 3px; align-items: center; }
     .cell-badge {
       display: flex; align-items: center; justify-content: center;
-      width: 100%; max-width: 42px; height: 28px; border-radius: 8px;
+      width: 100%; max-width: 40px; height: 27px; border-radius: 7px;
       cursor: pointer; font-size: 11px; font-weight: 600; transition: transform 0.12s;
     }
     .cell-badge:hover { transform: scale(1.12); box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
@@ -235,36 +213,41 @@
     .st-over { background: #fff1f2; color: #e11d48; }
     .st-missing { background: #fffbeb; color: #d97706; }
     .st-confirmed { background: #dcfce7; color: #15803d; border: 1.5px solid #22c55e; }
-
     .flag-tag { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
 
-    /* Verification Sign-off */
-    .signoff-card { padding: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
-    .progress-bar-bg { width: 100%; max-width: 380px; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    /* Sign-off & Pills */
+    .signoff-card { padding: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+    .progress-bar-bg { width: 100%; max-width: 340px; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 8px; }
     .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #10b981); transition: width 0.3s; }
-    .depot-status-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; width: 100%; }
+    .depot-status-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 10px; width: 100%; }
     .depot-status-item { padding: 12px 14px; border-radius: 14px; background: #f8fafc; border: 1px solid var(--border); font-size: 13px; }
     .depot-status-item.done { background: var(--green-soft); border-color: #a7f3d0; }
 
     .pill-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-    .pill-btn { height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid #e2e8f0; background: #fff; color: var(--text-muted); font-size: 13px; font-weight: 500; cursor: pointer; }
+    .pill-btn { height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #e2e8f0; background: #fff; color: var(--text-muted); font-size: 13px; font-weight: 600; cursor: pointer; }
     .pill-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
 
     /* Drawer */
     .drawer-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.3); backdrop-filter: blur(4px); z-index: 50; display: flex; justify-content: flex-end; }
-    .drawer { width: 100%; max-width: 440px; height: 100%; background: #fff; padding: 26px; overflow-y: auto; box-shadow: -12px 0 36px rgba(0,0,0,0.12); display: flex; flex-direction: column; gap: 16px; }
-    .drawer-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
-    .info-box { background: #f8fafc; border-radius: 14px; padding: 14px; font-size: 14px; display: flex; flex-direction: column; gap: 6px; }
-    .logs-box { background: #f1f5f9; border-radius: 12px; padding: 10px 14px; font-size: 13px; font-family: monospace; color: #334155; max-height: 130px; overflow-y: auto; line-height: 1.6; }
+    .drawer { width: 100%; max-width: 440px; height: 100%; background: #fff; padding: 24px; overflow-y: auto; box-shadow: -12px 0 36px rgba(0,0,0,0.12); display: flex; flex-direction: column; gap: 14px; }
+    .drawer-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+    .live-calc {
+      display: flex; justify-content: space-around; align-items: center;
+      background: var(--primary-soft); border-radius: 14px; padding: 12px; text-align: center;
+    }
+    .live-calc div span { font-size: 12px; color: var(--text-muted); display: block; }
+    .live-calc div b { font-size: 20px; color: var(--text); }
+    .logs-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; font-size: 13px; font-family: monospace; color: #334155; max-height: 115px; overflow-y: auto; line-height: 1.6; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .form-field { display: flex; flex-direction: column; gap: 5px; }
+    .form-field { display: flex; flex-direction: column; gap: 4px; }
     .form-field label { font-size: 13px; font-weight: 600; color: var(--text-muted); }
-    .form-field input, .form-field textarea { padding: 10px 12px; border-radius: 12px; border: 1.5px solid #e2e8f0; font-size: 14px; color: var(--text); }
+    .form-field input, .form-field textarea { padding: 10px 12px; border-radius: 12px; border: 1.5px solid #e2e8f0; font-size: 15px; color: var(--text); }
+    .drawer-actions { display: flex; gap: 10px; margin-top: 4px; }
     .toast { position: fixed; bottom: 24px; right: 24px; padding: 12px 20px; border-radius: 14px; background: #1e293b; color: #fff; font-size: 14px; font-weight: 500; box-shadow: 0 10px 28px rgba(0,0,0,0.2); z-index: 100; }
 
     @media (max-width: 1024px) {
       #app-screen { flex-direction: column; }
-      .sidebar { width: 100%; height: auto; position: static; padding: 14px; }
+      .sidebar { width: 100%; height: auto; position: static; padding: 12px; }
       .side-nav { flex-direction: row; overflow-x: auto; }
       .nav-item { width: auto; white-space: nowrap; }
       .side-footer { display: none; }
@@ -275,24 +258,23 @@
 </head>
 <body>
 
-  <!-- 1. หน้าเข้าสู่ระบบ -->
+  <!-- 1. เข้าสู่ระบบ -->
   <div id="auth-screen">
     <div class="card auth-card">
       <div class="logo-mark">DW</div>
-      <h1>ชั่วโมงทำงานคลังสินค้า</h1>
-      <p>เข้าสู่ระบบด้วยบัญชี Google ของบริษัท</p>
+      <h1>DepotHours</h1>
+      <p>ระบบชั่วโมงทำงานคลังสินค้า</p>
       <button id="btn-login-google" class="btn btn-google">
         <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
         เข้าสู่ระบบด้วย Google
       </button>
-      <div id="auth-error" class="hidden" style="margin-top: 16px; padding: 12px; border-radius: 12px; background: var(--rose-soft); color: var(--rose); font-size: 13px; text-align: left;"></div>
+      <div id="auth-error" class="hidden" style="margin-top: 14px; padding: 12px; border-radius: 12px; background: var(--rose-soft); color: var(--rose); font-size: 13px;"></div>
       <button id="btn-logout-denied" class="btn btn-outline hidden" style="margin-top: 10px; width: 100%;">เปลี่ยนบัญชี</button>
     </div>
   </div>
 
-  <!-- 2. หน้าหลัก (Sidebar + Main) -->
+  <!-- 2. หน้าหลัก -->
   <div id="app-screen" class="hidden">
-    <!-- Sidebar ซ้าย -->
     <aside class="sidebar">
       <div>
         <div class="side-brand">
@@ -300,149 +282,88 @@
           <h2>DepotHours</h2>
         </div>
         <nav class="side-nav">
-          <button class="nav-item active" data-tab="dashboard">
-            <span class="nav-left"><span>🏠</span> ภาพรวม</span>
-          </button>
-          <button class="nav-item" data-tab="matrix">
-            <span class="nav-left"><span>📅</span> ตารางรายเดือน</span>
-          </button>
+          <button class="nav-item active" data-tab="dashboard"><span class="nav-left"><span>🏠</span> ภาพรวม</span></button>
           <button class="nav-item" data-tab="verify">
-            <span class="nav-left"><span>✅</span> รอตรวจสอบ</span>
+            <span class="nav-left"><span>✅</span> ตรวจงาน</span>
             <span id="tab-alert-badge" class="nav-badge hidden">0</span>
           </button>
+          <button class="nav-item" data-tab="matrix"><span class="nav-left"><span>📅</span> ตารางเดือน</span></button>
           <button class="nav-item" data-tab="history">
-            <span class="nav-left"><span>📜</span> ประวัติการยืนยัน</span>
+            <span class="nav-left"><span>📜</span> ประวัติ</span>
             <span id="tab-history-badge" class="nav-badge-green hidden">0</span>
           </button>
         </nav>
       </div>
-      <div class="side-footer">
-        <div id="ui-sync-time">อัปเดตล่าสุด: -</div>
-      </div>
+      <div class="side-footer" id="ui-sync-time">อัปเดต: -</div>
     </aside>
 
-    <!-- พื้นที่เนื้อหาหลัก -->
     <main class="main-area">
-      <!-- Top Bar -->
+      <!-- Top Controls -->
       <header class="topbar">
         <div class="search-pill">
           <span>🔍</span>
-          <input type="text" id="filter-search" placeholder="ค้นหารหัสพนักงาน, ชื่อ, คลัง..." />
+          <input type="text" id="filter-search" placeholder="ค้นหารหัส, ชื่อ..." />
         </div>
-        <div class="top-right">
+        <div class="top-controls">
+          <select id="filter-depot" class="pill-input"></select>
+          <input type="month" id="filter-month" class="pill-input" value="2026-08" />
+          <button id="btn-refresh" class="btn btn-primary" style="height:44px; border-radius:999px;">รีเฟรช</button>
           <div class="user-chip">
             <div class="avatar" id="ui-avatar">U</div>
-            <div style="line-height:1.2;">
-              <div id="ui-user-email" style="font-size:13px; font-weight:600;">-</div>
-              <div id="ui-role-badge" style="font-size:11px; color:var(--primary); font-weight:600;">ADMIN</div>
+            <div style="line-height:1.15;">
+              <div id="ui-user-email" style="font-size:12px; font-weight:600;">-</div>
+              <div id="ui-role-badge" style="font-size:11px; color:var(--primary); font-weight:700;">ADMIN</div>
             </div>
           </div>
           <button id="btn-logout" class="btn btn-outline btn-sm">ออก</button>
         </div>
       </header>
 
-      <!-- Greeting & Filters -->
-      <section class="hero-row">
-        <div class="hero-text">
-          <h1>☀️ ภาพรวมชั่วโมงทำงาน</h1>
-          <p>ติดตามชั่วโมงปกติ OT และยืนยันข้อมูลประจำเดือน</p>
-        </div>
-        <div class="filter-pills">
-          <select id="filter-depot" class="pill-input"></select>
-          <input type="month" id="filter-month" class="pill-input" value="2026-08" />
-          <button id="btn-refresh" class="btn btn-primary" style="height:42px; border-radius:999px;">รีเฟรช</button>
-        </div>
-      </section>
-
       <div id="loading-bar" class="loading-bar hidden">
         <div class="spinner"></div>
-        <span id="loading-text">กำลังโหลดข้อมูล...</span>
+        <span id="loading-text">กำลังโหลด...</span>
       </div>
 
-      <!-- ================= TAB 1: ภาพรวม (Finora Style) ================= -->
-      <div id="view-dashboard" style="display:flex; flex-direction:column; gap:18px;">
-        <!-- 4 Pastel KPI Cards -->
+      <!-- TAB 1: ภาพรวม -->
+      <div id="view-dashboard" style="display:flex; flex-direction:column; gap:16px;">
+        <!-- Guided Action Banner -->
+        <div id="action-banner" class="action-banner banner-ok"></div>
+
+        <!-- 4 Pastel KPI -->
         <section class="kpi-grid">
-          <div class="kpi-card kpi-blue">
-            <div class="kpi-top"><div class="kpi-icon">👥</div><span style="color:#94a3b8;">›</span></div>
-            <div>
-              <div class="kpi-label">พนักงานทั้งหมด</div>
-              <div class="kpi-value" id="kpi-emps">0</div>
-            </div>
-            <span class="kpi-tag">เชื่อมข้อมูล HR</span>
-          </div>
-
-          <div class="kpi-card kpi-green">
-            <div class="kpi-top"><div class="kpi-icon">⏱️</div><span style="color:#94a3b8;">›</span></div>
-            <div>
-              <div class="kpi-label">ชั่วโมงปกติรวม</div>
-              <div class="kpi-value" id="kpi-normal">0.0</div>
-            </div>
-            <span class="kpi-tag">≤ 8 ชม./วัน</span>
-          </div>
-
-          <div class="kpi-card kpi-amber">
-            <div class="kpi-top"><div class="kpi-icon">⚡</div><span style="color:#94a3b8;">›</span></div>
-            <div>
-              <div class="kpi-label">ชั่วโมง OT รวม</div>
-              <div class="kpi-value" id="kpi-ot">0.0</div>
-            </div>
-            <span class="kpi-tag">สูงสุด 4 ชม./วัน</span>
-          </div>
-
-          <div class="kpi-card kpi-rose" id="kpi-alert-card">
-            <div class="kpi-top"><div class="kpi-icon">⚠️</div><span style="color:#e11d48;">›</span></div>
-            <div>
-              <div class="kpi-label">รายการรอตรวจสอบ</div>
-              <div class="kpi-value" id="kpi-alerts">0</div>
-            </div>
-            <span class="kpi-tag">คลิกเพื่อตรวจสอบ</span>
-          </div>
+          <div class="kpi-card kpi-blue"><div class="kpi-icon">👥</div><div><div class="kpi-label">พนักงาน</div><div class="kpi-value" id="kpi-emps">0</div></div></div>
+          <div class="kpi-card kpi-green"><div class="kpi-icon">⏱️</div><div><div class="kpi-label">ปกติ (ชม.)</div><div class="kpi-value" id="kpi-normal">0</div></div></div>
+          <div class="kpi-card kpi-amber"><div class="kpi-icon">⚡</div><div><div class="kpi-label">OT (ชม.)</div><div class="kpi-value" id="kpi-ot">0</div></div></div>
+          <div class="kpi-card kpi-rose" id="kpi-alert-card"><div class="kpi-icon">⚠️</div><div><div class="kpi-label">ค้างตรวจ</div><div class="kpi-value" id="kpi-alerts">0</div></div></div>
         </section>
 
-        <!-- 2-Column Main Grid -->
         <section class="dash-grid">
-          <!-- ซ้าย: กราฟ + รายการค้างตรวจล่าสุด -->
           <div class="dash-col">
             <div class="card section-card">
               <div class="section-header">
-                <div>
-                  <h3>สรุปชั่วโมงทำงานรายวัน</h3>
-                  <span style="font-size:12px; color:var(--text-muted);">เปรียบเทียบชั่วโมงปกติ (เขียว) และ OT (ฟ้า)</span>
-                </div>
-                <button class="section-link" id="link-to-matrix">ดูตารางรายเดือน →</button>
+                <h3>ชั่วโมงรายวัน</h3>
+                <button class="section-link" id="link-to-matrix">ดูตารางเดือน →</button>
               </div>
               <div id="svg-chart-container" style="width:100%;"></div>
             </div>
 
             <div class="card section-card">
               <div class="section-header">
-                <h3>รายการรอตรวจสอบล่าสุด</h3>
+                <h3>ค้างตรวจล่าสุด</h3>
                 <button class="section-link" id="link-to-verify">ดูทั้งหมด →</button>
               </div>
               <div class="table-wrapper">
                 <table class="data-table">
-                  <thead>
-                    <tr>
-                      <th>วันที่</th>
-                      <th>พนักงาน</th>
-                      <th>คลัง</th>
-                      <th>สถานะ</th>
-                      <th style="text-align:center;">จัดการ</th>
-                    </tr>
-                  </thead>
+                  <thead><tr><th>วันที่</th><th>พนักงาน</th><th>คลัง</th><th>สถานะ</th><th style="text-align:center;">ตรวจ</th></tr></thead>
                   <tbody id="dash-pending-tbody"></tbody>
                 </table>
               </div>
             </div>
           </div>
 
-          <!-- ขวา: กราฟโดนัท + ประวัติยืนยันล่าสุด -->
           <div class="dash-col">
             <div class="card section-card">
-              <div class="section-header">
-                <h3>สัดส่วนชั่วโมงทำงาน</h3>
-              </div>
+              <div class="section-header"><h3>สัดส่วนชั่วโมง</h3></div>
               <div class="donut-wrap" id="donut-container"></div>
             </div>
 
@@ -457,16 +378,44 @@
         </section>
       </div>
 
-      <!-- ================= TAB 2: ตารางรายเดือน (เต็มจอ) ================= -->
+      <!-- TAB 2: ตรวจงาน & ยืนยัน -->
+      <div id="view-verify" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
+        <section class="card signoff-card" id="signoff-container"></section>
+
+        <section class="card section-card">
+          <div class="section-header">
+            <h3>รายการตรวจ</h3>
+            <span id="verify-summary-text" style="font-size:14px; font-weight:600; color:var(--text-muted);">-</span>
+          </div>
+
+          <div class="pill-filters" id="verify-pills">
+            <button class="pill-btn active" data-vfilter="pending">ค้างตรวจ</button>
+            <button class="pill-btn" data-vfilter="missing_in">ลืมเข้า</button>
+            <button class="pill-btn" data-vfilter="missing_out">ลืมออก</button>
+            <button class="pill-btn" data-vfilter="long_cross_day">ข้ามวัน</button>
+            <button class="pill-btn" data-vfilter="over_12">&gt;12 ชม.</button>
+            <button class="pill-btn" data-vfilter="confirmed">ยืนยันแล้ว</button>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead><tr><th>วันที่</th><th>พนักงาน</th><th>คลัง</th><th>สถานะ</th><th>เวลาจากเครื่อง</th><th>ยืนยันแล้ว</th><th style="text-align:center;">จัดการ</th></tr></thead>
+              <tbody id="verify-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- TAB 3: ตารางเดือน -->
       <div id="view-matrix" class="hidden">
         <section class="card section-card">
           <div class="section-header">
-            <h3>ตารางลงเวลารายเดือน</h3>
-            <div style="display:flex; gap:14px; font-size:13px; color:var(--text-muted); flex-wrap:wrap;">
+            <h3>ตารางรายเดือน</h3>
+            <div style="display:flex; gap:12px; font-size:13px; color:var(--text-muted); flex-wrap:wrap;">
               <span><span class="dot" style="background:#10b981;"></span>ปกติ</span>
               <span><span class="dot" style="background:#3b82f6;"></span>OT</span>
-              <span><span class="dot" style="background:#f59e0b;"></span>ขาดเวลา</span>
-              <span><span class="dot" style="background:#f43f5e;"></span>ข้ามวัน / >12 ชม.</span>
+              <span><span class="dot" style="background:#f59e0b;"></span>ลืมสแกน</span>
+              <span><span class="dot" style="background:#f43f5e;"></span>ข้ามวัน / &gt;12 ชม.</span>
               <span><span class="dot" style="background:#22c55e;"></span>ยืนยันแล้ว</span>
             </div>
           </div>
@@ -479,63 +428,16 @@
         </section>
       </div>
 
-      <!-- ================= TAB 3: รอตรวจสอบ & ยืนยัน ================= -->
-      <div id="view-verify" class="hidden" style="display:flex; flex-direction:column; gap:18px;">
-        <section class="card signoff-card" id="signoff-container"></section>
-
+      <!-- TAB 4: ประวัติ -->
+      <div id="view-history" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
         <section class="card section-card">
           <div class="section-header">
-            <h3>คิวรายการตรวจสอบ</h3>
-            <span id="verify-summary-text" style="font-size:14px; font-weight:600; color:var(--text-muted);">-</span>
-          </div>
-
-          <div class="pill-filters" id="verify-pills">
-            <button class="pill-btn active" data-vfilter="pending">ค้างตรวจ</button>
-            <button class="pill-btn" data-vfilter="missing_in">ขาดเข้า</button>
-            <button class="pill-btn" data-vfilter="missing_out">ขาดออก</button>
-            <button class="pill-btn" data-vfilter="long_cross_day">ข้ามวัน</button>
-            <button class="pill-btn" data-vfilter="over_12">เกิน 12 ชม.</button>
-            <button class="pill-btn" data-vfilter="confirmed">ยืนยันแล้ว</button>
-          </div>
-
-          <div class="table-wrapper">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>วันที่</th>
-                  <th>พนักงาน</th>
-                  <th>คลัง</th>
-                  <th>สถานะ</th>
-                  <th>เวลาสแกน</th>
-                  <th>ยืนยันแล้ว</th>
-                  <th style="text-align:center;">จัดการ</th>
-                </tr>
-              </thead>
-              <tbody id="verify-tbody"></tbody>
-            </table>
-          </div>
-        </section>
-      </div>
-
-      <!-- ================= TAB 4: ประวัติการยืนยัน ================= -->
-      <div id="view-history" class="hidden" style="display:flex; flex-direction:column; gap:18px;">
-        <section class="card section-card">
-          <div class="section-header">
-            <h3>ประวัติการยืนยันปิดยอดประจำเดือน</h3>
-            <span id="history-depot-count" style="font-size:14px; font-weight:600; color:var(--green);">-</span>
+            <h3>ปิดยอดประจำเดือน</h3>
+            <span id="history-depot-count" style="font-size:14px; font-weight:700; color:var(--green);">-</span>
           </div>
           <div class="table-wrapper">
             <table class="data-table">
-              <thead>
-                <tr>
-                  <th>วัน-เวลาที่ยืนยัน</th>
-                  <th>คลังสินค้า</th>
-                  <th>เดือน</th>
-                  <th>ผู้ยืนยัน</th>
-                  <th>ค้างตรวจตอนยืนยัน</th>
-                  <th>สถานะ</th>
-                </tr>
-              </thead>
+              <thead><tr><th>วัน-เวลา</th><th>คลัง</th><th>เดือน</th><th>ผู้ยืนยัน</th><th>สถานะ</th></tr></thead>
               <tbody id="history-depot-tbody"></tbody>
             </table>
           </div>
@@ -543,23 +445,12 @@
 
         <section class="card section-card">
           <div class="section-header">
-            <h3>ประวัติการยืนยันรายบุคคล</h3>
+            <h3>ประวัติรายบุคคล</h3>
             <span id="history-adj-count" style="font-size:14px; font-weight:600; color:var(--text-muted);">-</span>
           </div>
           <div class="table-wrapper">
             <table class="data-table">
-              <thead>
-                <tr>
-                  <th>วัน-เวลาที่บันทึก</th>
-                  <th>วันที่ทำงาน</th>
-                  <th>พนักงาน</th>
-                  <th>คลัง</th>
-                  <th>เวลาที่ยืนยัน</th>
-                  <th>หมายเหตุ</th>
-                  <th>ผู้ยืนยัน</th>
-                  <th style="text-align:center;">จัดการ</th>
-                </tr>
-              </thead>
+              <thead><tr><th>บันทึกเมื่อ</th><th>วันที่</th><th>พนักงาน</th><th>คลัง</th><th>เวลาที่ยืนยัน</th><th>หมายเหตุ</th><th>ผู้ยืนยัน</th><th style="text-align:center;">แก้</th></tr></thead>
               <tbody id="history-adj-tbody"></tbody>
             </table>
           </div>
@@ -568,64 +459,60 @@
     </main>
   </div>
 
-  <!-- 3. Slide-Over Drawer -->
+  <!-- 3. Smart Drawer -->
   <div id="drawer-backdrop" class="drawer-backdrop hidden">
     <div class="drawer">
       <div class="drawer-header">
         <div>
-          <h3 id="drawer-title" style="font-size: 18px; font-weight: 700;">รายละเอียด</h3>
+          <h3 id="drawer-title" style="font-size: 18px; font-weight: 700;">-</h3>
           <span id="drawer-subtitle" style="font-size: 13px; color: var(--text-muted);">-</span>
         </div>
         <button id="btn-close-drawer" class="btn btn-outline btn-sm">✕</button>
       </div>
 
-      <div class="info-box" id="drawer-info"></div>
+      <!-- Live Preview Hours -->
+      <div class="live-calc">
+        <div><span>รวม</span><b id="live-total">0.0 ชม.</b></div>
+        <div><span>ปกติ</span><b id="live-normal" style="color:var(--green);">0.0</b></div>
+        <div><span>OT</span><b id="live-ot" style="color:var(--primary);">0.0</b></div>
+      </div>
+
+      <div id="drawer-flag-box" class="hidden" style="padding:10px 12px; border-radius:12px; background:var(--rose-soft); color:var(--rose); font-size:13px; font-weight:600;"></div>
 
       <div>
-        <div style="font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 5px;">เวลาสแกนดิบ:</div>
+        <div style="font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px;">เวลาจากเครื่อง:</div>
         <div class="logs-box" id="drawer-logs">-</div>
       </div>
 
       <form id="drawer-form" style="display: flex; flex-direction: column; gap: 12px;">
         <div class="form-row">
-          <div class="form-field">
-            <label>วันที่เข้า</label>
-            <input type="date" id="edit-in-date" required />
-          </div>
-          <div class="form-field">
-            <label>เวลาเข้า (In)</label>
-            <input type="time" id="edit-in" required />
-          </div>
+          <div class="form-field"><label>วันที่เข้า</label><input type="date" id="edit-in-date" required /></div>
+          <div class="form-field"><label>เวลาเข้า</label><input type="time" id="edit-in" required /></div>
         </div>
         <div class="form-row">
-          <div class="form-field">
-            <label>วันที่ออก</label>
-            <input type="date" id="edit-out-date" required />
-          </div>
-          <div class="form-field">
-            <label>เวลาออก (Out)</label>
-            <input type="time" id="edit-out" required />
-          </div>
+          <div class="form-field"><label>วันที่ออก</label><input type="date" id="edit-out-date" required /></div>
+          <div class="form-field"><label>เวลาออก</label><input type="time" id="edit-out" required /></div>
         </div>
         <div class="form-field">
           <label>หมายเหตุ</label>
-          <textarea id="edit-note" rows="2" placeholder="ระบุเหตุผลสั้นๆ..."></textarea>
+          <textarea id="edit-note" rows="2" placeholder="ระบุสั้นๆ (ถ้ามี)..."></textarea>
         </div>
 
         <div id="drawer-readonly-msg" class="hidden" style="padding: 10px; background: var(--amber-soft); color: var(--amber); border-radius: 10px; font-size: 13px; font-weight: 600;">
-          สิทธิ์ดูอย่างเดียว (แก้ไขไม่ได้)
+          สิทธิ์ดูอย่างเดียว
         </div>
 
-        <button type="submit" id="btn-save-adjustment" class="btn btn-primary" style="height: 48px; font-size: 15px;">
-          บันทึกและยืนยัน
-        </button>
+        <div class="drawer-actions">
+          <button type="submit" id="btn-save-adjustment" class="btn btn-primary" style="flex:1;">บันทึก</button>
+          <button type="button" id="btn-save-next" class="btn btn-green" style="flex:1;">บันทึก + ถัดไป →</button>
+        </div>
       </form>
     </div>
   </div>
 
   <div id="toast" class="toast hidden"></div>
 
-  <!-- Firebase SDK (Modular v10) -->
+  <!-- Firebase SDK -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -650,235 +537,174 @@
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
 
-    let currentUser = null;
-    let userRoleData = null;
-    let attendanceData = [];
-    let adjustmentsMap = {};
-    let confirmationsMap = {};
-    let activeEditContext = null;
-    let verifyFilter = "pending";
+    let currentUser = null, userRoleData = null;
+    let attendanceData = [], adjustmentsMap = {}, confirmationsMap = {};
+    let activeEditContext = null, currentPendingList = [], verifyFilter = "pending";
 
     const normalizeDepot = (name) => String(name || "").replace(/^คลัง/, "").trim();
-
-    function formatDateDMY(isoDate) {
-      if (!isoDate) return "-";
-      const parts = String(isoDate).split(" ")[0].split("-");
-      return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : isoDate;
-    }
-
-    function formatDateTimeDMY(isoDateTime) {
-      if (!isoDateTime) return "-";
-      const [dPart, tPart] = String(isoDateTime).split(" ");
-      return tPart ? `${formatDateDMY(dPart)} ${tPart.slice(0, 5)}` : formatDateDMY(dPart);
-    }
-
-    function formatMonthMY(isoMonth) {
-      if (!isoMonth) return "-";
-      const [y, m] = String(isoMonth).split("-");
-      return m && y ? `${m}/${y}` : isoMonth;
-    }
-
-    function formatNowDMY() {
-      const d = new Date();
-      const pad = n => String(n).padStart(2, "0");
-      return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
-    }
-
-    function formatFirestoreTime(ts, fallbackText) {
-      if (fallbackText) return fallbackText;
-      if (ts && typeof ts.toDate === "function") {
-        const d = ts.toDate();
-        const pad = n => String(n).padStart(2, "0");
-        return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    const formatDateDMY = (iso) => {
+      if (!iso) return "-";
+      const p = String(iso).split(" ")[0].split("-");
+      return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : iso;
+    };
+    const formatDateTimeDMY = (iso) => {
+      if (!iso) return "-";
+      const [d, t] = String(iso).split(" ");
+      return t ? `${formatDateDMY(d)} ${t.slice(0, 5)}` : formatDateDMY(d);
+    };
+    const formatMonthMY = (m) => { const [y, mm] = String(m || "").split("-"); return mm && y ? `${mm}/${y}` : m; };
+    const formatNowDMY = () => {
+      const d = new Date(), p = n => String(n).padStart(2, "0");
+      return `${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;
+    };
+    const formatFirestoreTime = (ts, fb) => {
+      if (fb) return fb;
+      if (ts?.toDate) {
+        const d = ts.toDate(), p = n => String(n).padStart(2, "0");
+        return `${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;
       }
       return "-";
-    }
-
-    function getTimestampMillis(ts) {
-      if (ts && typeof ts.toMillis === "function") return ts.toMillis();
-      return typeof ts === "number" ? ts : 0;
-    }
+    };
+    const getMillis = (ts) => ts?.toMillis ? ts.toMillis() : (typeof ts === "number" ? ts : 0);
 
     function calculateStrictHours(inDate, inTime, outDate, outTime, flag) {
-      if (!inTime && outTime) return { total: 0, normal: 0, ot: 0, status: "missing", label: "ขาดเข้า", issueType: "missing_in", needsReview: true };
-      if (inTime && !outTime) return { total: 0, normal: 0, ot: 0, status: "missing", label: "ขาดออก", issueType: "missing_out", needsReview: true };
+      if (!inTime && outTime) return { total: 0, normal: 0, ot: 0, status: "missing", label: "ลืมเข้า", issueType: "missing_in", needsReview: true };
+      if (inTime && !outTime) return { total: 0, normal: 0, ot: 0, status: "missing", label: "ลืมออก", issueType: "missing_out", needsReview: true };
       if (!inTime || !outTime) return { total: 0, normal: 0, ot: 0, status: "missing", label: "ขาดเวลา", issueType: "missing_out", needsReview: true };
 
       const start = new Date(`${inDate}T${inTime}:00`);
-      const effOutDate = outDate || inDate;
-      let end = new Date(`${effOutDate}T${outTime}:00`);
+      const effOut = outDate || inDate;
+      let end = new Date(`${effOut}T${outTime}:00`);
       if (end < start && !outDate) end = new Date(end.getTime() + 24 * 3600000);
 
       const rawHours = Math.max(0, (end - start) / 3600000);
-      const cappedTotal = Math.min(rawHours, 12);
-      const normal = Math.min(cappedTotal, 8);
-      const ot = Math.max(0, cappedTotal - 8);
+      const capped = Math.min(rawHours, 12);
+      const normal = Math.min(capped, 8);
+      const ot = Math.max(0, capped - 8);
 
       let status = "normal", needsReview = false, label = `${rawHours.toFixed(1)}`, issueType = "ok";
       if (flag === "long_cross_day" || rawHours > 16) { status = "over"; needsReview = true; label = "ข้ามวัน"; issueType = "long_cross_day"; }
       else if (rawHours > 12) { status = "over"; needsReview = true; issueType = "over_12"; }
-      else if (ot > 0) { status = "ot"; }
+      else if (ot > 0) status = "ot";
 
       return { total: rawHours, normal, ot, status, label, issueType, needsReview };
     }
 
     function showToast(msg) {
       const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.remove("hidden");
-      setTimeout(() => el.classList.add("hidden"), 2800);
+      el.textContent = msg; el.classList.remove("hidden");
+      setTimeout(() => el.classList.add("hidden"), 2500);
     }
 
-    function setLoading(isLoading, text = "กำลังโหลดข้อมูล...") {
+    function setLoading(on, text = "กำลังโหลด...") {
       document.getElementById("loading-text").textContent = text;
-      document.getElementById("loading-bar").classList.toggle("hidden", !isLoading);
+      document.getElementById("loading-bar").classList.toggle("hidden", !on);
     }
 
     function switchTab(tabName) {
       document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
-      ["dashboard", "matrix", "verify", "history"].forEach(t => {
-        document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tabName);
-      });
+      ["dashboard", "verify", "matrix", "history"].forEach(t => document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tabName));
       renderAll();
     }
 
-    document.querySelectorAll(".nav-item").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+    document.querySelectorAll(".nav-item").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
     document.getElementById("kpi-alert-card").addEventListener("click", () => switchTab("verify"));
     document.getElementById("link-to-matrix").addEventListener("click", () => switchTab("matrix"));
     document.getElementById("link-to-verify").addEventListener("click", () => switchTab("verify"));
     document.getElementById("link-to-history").addEventListener("click", () => switchTab("history"));
 
-    // 1. Auth
+    // Auth
     document.getElementById("btn-login-google").addEventListener("click", async () => {
       try { await signInWithPopup(auth, provider); }
       catch (err) {
-        const errBox = document.getElementById("auth-error");
-        errBox.textContent = `เข้าสู่ระบบไม่สำเร็จ: ${err.message}`;
-        errBox.classList.remove("hidden");
+        const box = document.getElementById("auth-error");
+        box.textContent = err.message; box.classList.remove("hidden");
       }
     });
-
-    const handleLogout = () => signOut(auth);
-    document.getElementById("btn-logout").addEventListener("click", handleLogout);
-    document.getElementById("btn-logout-denied").addEventListener("click", handleLogout);
+    const doLogout = () => signOut(auth);
+    document.getElementById("btn-logout").addEventListener("click", doLogout);
+    document.getElementById("btn-logout-denied").addEventListener("click", doLogout);
 
     onAuthStateChanged(auth, async (user) => {
-      const authScreen = document.getElementById("auth-screen");
-      const appScreen = document.getElementById("app-screen");
-      const errBox = document.getElementById("auth-error");
-      const btnLogoutDenied = document.getElementById("btn-logout-denied");
-
+      const authScr = document.getElementById("auth-screen"), appScr = document.getElementById("app-screen");
+      const errBox = document.getElementById("auth-error"), btnDen = document.getElementById("btn-logout-denied");
       if (!user) {
         currentUser = null; userRoleData = null;
-        authScreen.classList.remove("hidden"); appScreen.classList.add("hidden");
-        errBox.classList.add("hidden"); btnLogoutDenied.classList.add("hidden");
+        authScr.classList.remove("hidden"); appScr.classList.add("hidden");
+        errBox.classList.add("hidden"); btnDen.classList.add("hidden");
         return;
       }
-
       currentUser = user;
-      const emailKey = user.email.toLowerCase();
-
+      const email = user.email.toLowerCase();
       try {
-        const roleSnap = await getDoc(doc(db, "user_roles", emailKey));
+        const roleSnap = await getDoc(doc(db, "user_roles", email));
         if (!roleSnap.exists()) {
-          errBox.innerHTML = `<b>ไม่มีสิทธิ์ใช้งาน:</b> ${emailKey}`;
-          errBox.classList.remove("hidden"); btnLogoutDenied.classList.remove("hidden");
+          errBox.innerHTML = `ไม่มีสิทธิ์: ${email}`; errBox.classList.remove("hidden"); btnDen.classList.remove("hidden");
           return;
         }
-
         userRoleData = roleSnap.data();
-        document.getElementById("ui-user-email").textContent = emailKey;
-        document.getElementById("ui-avatar").textContent = emailKey.charAt(0).toUpperCase();
+        document.getElementById("ui-user-email").textContent = email;
+        document.getElementById("ui-avatar").textContent = email[0].toUpperCase();
         document.getElementById("ui-role-badge").textContent = (userRoleData.role || "USER").toUpperCase();
-
         populateDepotFilter();
-        authScreen.classList.add("hidden");
-        appScreen.classList.remove("hidden");
+        authScr.classList.add("hidden"); appScr.classList.remove("hidden");
         await loadAllData();
       } catch (err) {
-        errBox.innerHTML = `<b>ผิดพลาด:</b> ${err.message}`;
-        errBox.classList.remove("hidden"); btnLogoutDenied.classList.remove("hidden");
+        errBox.innerHTML = err.message; errBox.classList.remove("hidden"); btnDen.classList.remove("hidden");
       }
     });
 
     function populateDepotFilter() {
-      const select = document.getElementById("filter-depot");
-      select.innerHTML = "";
+      const sel = document.getElementById("filter-depot");
+      sel.innerHTML = "";
       const allowed = userRoleData.depots || [];
       if (allowed.includes("ALL")) {
-        select.innerHTML += `<option value="ALL">ทุกคลัง (9 คลัง)</option>`;
-        ALL_DEPOTS.forEach(d => select.innerHTML += `<option value="${d}">${d}</option>`);
+        sel.innerHTML += `<option value="ALL">ทุกคลัง (9)</option>`;
+        ALL_DEPOTS.forEach(d => sel.innerHTML += `<option value="${d}">${d}</option>`);
       } else {
-        allowed.forEach(d => {
-          const label = d.startsWith("คลัง") ? d : `คลัง${d}`;
-          select.innerHTML += `<option value="${label}">${label}</option>`;
-        });
+        allowed.forEach(d => { const l = d.startsWith("คลัง") ? d : `คลัง${d}`; sel.innerHTML += `<option value="${l}">${l}</option>`; });
       }
     }
 
-    // 2. Load Data
     async function loadAllData() {
-      const selectedMonth = document.getElementById("filter-month").value;
-      setLoading(true, `กำลังโหลดข้อมูลเดือน ${formatMonthMY(selectedMonth)}...`);
-
+      const m = document.getElementById("filter-month").value;
+      setLoading(true, `กำลังโหลด ${formatMonthMY(m)}...`);
       try {
-        const snapQuery = query(collection(db, "attendance_snapshots"), where("month", "==", selectedMonth));
-        const confQuery = query(collection(db, "depot_confirmations"), where("month", "==", selectedMonth));
-
         const [attSnap, adjSnap, confSnap] = await Promise.all([
-          getDocs(snapQuery),
+          getDocs(query(collection(db, "attendance_snapshots"), where("month", "==", m))),
           getDocs(collection(db, "adjustments")),
-          getDocs(confQuery).catch(() => ({ forEach: () => {} }))
+          getDocs(query(collection(db, "depot_confirmations"), where("month", "==", m))).catch(() => ({ forEach: () => {} }))
         ]);
-
-        attendanceData = [];
-        let lastUpdated = "";
-        attSnap.forEach(docSnap => {
-          const d = docSnap.data();
-          if (d.updated_at && d.updated_at > lastUpdated) lastUpdated = d.updated_at;
-          if (d.records_json) {
-            const parsed = JSON.parse(d.records_json);
-            parsed.forEach((rec, idx) => { rec._uid = `${rec.empId}_${rec.date}_${idx}`; attendanceData.push(rec); });
-          }
+        attendanceData = []; let lastUp = "";
+        attSnap.forEach(d => {
+          const data = d.data();
+          if (data.updated_at && data.updated_at > lastUp) lastUp = data.updated_at;
+          if (data.records_json) JSON.parse(data.records_json).forEach((rec, i) => { rec._uid = `${rec.empId}_${rec.date}_${i}`; attendanceData.push(rec); });
         });
-
-        adjustmentsMap = {};
-        adjSnap.forEach(docSnap => { adjustmentsMap[docSnap.id] = docSnap.data(); });
-
-        confirmationsMap = {};
-        confSnap.forEach(docSnap => { confirmationsMap[docSnap.id] = docSnap.data(); });
-
-        if (lastUpdated) document.getElementById("ui-sync-time").textContent = `อัปเดต: ${formatDateTimeDMY(lastUpdated)}`;
-
+        adjustmentsMap = {}; adjSnap.forEach(d => adjustmentsMap[d.id] = d.data());
+        confirmationsMap = {}; confSnap.forEach(d => confirmationsMap[d.id] = d.data());
+        if (lastUp) document.getElementById("ui-sync-time").textContent = `อัปเดต: ${formatDateTimeDMY(lastUp)}`;
         renderAll();
-        showToast(`โหลดสำเร็จ (${attendanceData.length} รายการ)`);
-      } catch (err) {
-        console.error(err);
-        showToast("โหลดไม่สำเร็จ: " + err.message);
-      } finally {
-        setLoading(false);
-      }
+      } catch (err) { showToast("โหลดไม่สำเร็จ: " + err.message); }
+      finally { setLoading(false); }
     }
 
     function getFilteredRecords() {
-      const selectedDepot = document.getElementById("filter-depot").value;
-      const searchText = document.getElementById("filter-search").value.trim().toLowerCase();
-      const allowedDepots = (userRoleData.depots || []).map(normalizeDepot);
-      const isAllAllowed = (userRoleData.depots || []).includes("ALL");
+      const selDepot = document.getElementById("filter-depot").value;
+      const q = document.getElementById("filter-search").value.trim().toLowerCase();
+      const allowed = (userRoleData.depots || []).map(normalizeDepot);
+      const isAll = (userRoleData.depots || []).includes("ALL");
 
       return attendanceData.filter(r => {
-        const normRowDepot = normalizeDepot(r.depot);
-        if (!isAllAllowed && !allowedDepots.includes(normRowDepot)) return false;
-        if (selectedDepot !== "ALL" && normRowDepot !== normalizeDepot(selectedDepot)) return false;
-        if (searchText && !`${r.empId} ${r.name} ${r.position} ${r.depot}`.toLowerCase().includes(searchText)) return false;
+        const normD = normalizeDepot(r.depot);
+        if (!isAll && !allowed.includes(normD)) return false;
+        if (selDepot !== "ALL" && normD !== normalizeDepot(selDepot)) return false;
+        if (q && !`${r.empId} ${r.name} ${r.position} ${r.depot}`.toLowerCase().includes(q)) return false;
         return true;
       }).map(r => {
-        const adjKey = `${r.empId}_${r.date}`;
-        const adj = adjustmentsMap[adjKey];
-        const inDate = adj?.in_date || r.date;
-        const outDate = adj?.out_date || r.outDate || r.date;
-        const inTime = adj ? adj.in_time : r.inTime;
-        const outTime = adj ? adj.out_time : r.outTime;
+        const adj = adjustmentsMap[`${r.empId}_${r.date}`];
+        const inDate = adj?.in_date || r.date, outDate = adj?.out_date || r.outDate || r.date;
+        const inTime = adj ? adj.in_time : r.inTime, outTime = adj ? adj.out_time : r.outTime;
         const calc = calculateStrictHours(inDate, inTime, outDate, outTime, adj ? "ok" : r.flag);
         const origCalc = calculateStrictHours(r.date, r.inTime, r.outDate || r.date, r.outTime, r.flag);
         return { ...r, inDate, outDate, inTime, outTime, calc, origCalc, adj, isPending: !adj && calc.needsReview };
@@ -887,106 +713,114 @@
 
     function renderAll() {
       const records = getFilteredRecords();
-      const pendingItems = records.filter(r => r.isPending);
+      currentPendingList = records.filter(r => r.isPending).sort((a, b) => a.date.localeCompare(b.date) || a.empId.localeCompare(b.empId));
 
       const alertBadge = document.getElementById("tab-alert-badge");
-      alertBadge.textContent = pendingItems.length;
-      alertBadge.classList.toggle("hidden", pendingItems.length === 0);
+      alertBadge.textContent = currentPendingList.length;
+      alertBadge.classList.toggle("hidden", currentPendingList.length === 0);
 
-      renderDashboard(records, pendingItems);
+      renderActionBanner();
+      renderDashboard(records);
       renderVerificationPage(records);
       renderHistoryPage();
     }
 
-    // 3. Dashboard + Matrix
-    function renderDashboard(records, pendingItems) {
-      const empMap = {};
+    function renderActionBanner() {
+      const banner = document.getElementById("action-banner");
+      const depot = document.getElementById("filter-depot").value;
+      const month = document.getElementById("filter-month").value;
+      const depotLabel = depot === "ALL" ? "ทุกคลัง" : depot;
+
+      if (currentPendingList.length > 0) {
+        banner.className = "action-banner banner-warn";
+        banner.innerHTML = `
+          <div class="banner-title">⚠️ ${depotLabel} (${formatMonthMY(month)}) ค้างตรวจ ${currentPendingList.length} รายการ</div>
+          <button class="btn btn-primary" id="btn-banner-start">เริ่มตรวจเลย →</button>
+        `;
+        document.getElementById("btn-banner-start").addEventListener("click", () => openDrawer(currentPendingList[0]._uid));
+      } else {
+        banner.className = "action-banner banner-ok";
+        const conf = depot !== "ALL" ? confirmationsMap[`${month}_${normalizeDepot(depot)}`] : null;
+        banner.innerHTML = `
+          <div class="banner-title">🎉 ${depotLabel} (${formatMonthMY(month)}) ตรวจครบแล้ว${conf ? ' • ยืนยันปิดยอดแล้ว' : ''}</div>
+          ${depot !== "ALL" && !conf && userRoleData?.can_edit ? `<button class="btn btn-green" id="btn-banner-confirm">✓ ยืนยันปิดยอด</button>` : ''}
+        `;
+        const b = document.getElementById("btn-banner-confirm");
+        if (b) b.addEventListener("click", () => handleDepotConfirm(month, depot, 0));
+      }
+    }
+
+    function renderDashboard(records) {
+      const empMap = {}, dailyStats = {};
       let totalNormal = 0, totalOt = 0;
-      const dailyStats = {};
 
       records.forEach(r => {
-        totalNormal += r.calc.normal;
-        totalOt += r.calc.ot;
-        const dayNum = parseInt(r.date.split("-")[2], 10);
-        if (!dailyStats[dayNum]) dailyStats[dayNum] = { normal: 0, ot: 0 };
-        dailyStats[dayNum].normal += r.calc.normal;
-        dailyStats[dayNum].ot += r.calc.ot;
+        totalNormal += r.calc.normal; totalOt += r.calc.ot;
+        const d = parseInt(r.date.split("-")[2], 10);
+        if (!dailyStats[d]) dailyStats[d] = { normal: 0, ot: 0 };
+        dailyStats[d].normal += r.calc.normal; dailyStats[d].ot += r.calc.ot;
 
-        if (!empMap[r.empId]) empMap[r.empId] = { empId: r.empId, name: r.name, position: r.position, depot: r.depot, days: {} };
-        if (!empMap[r.empId].days[dayNum]) empMap[r.empId].days[dayNum] = [];
-        empMap[r.empId].days[dayNum].push(r);
+        if (!empMap[r.empId]) empMap[r.empId] = { empId: r.empId, name: r.name, depot: r.depot, sumNorm: 0, sumOt: 0, days: {} };
+        empMap[r.empId].sumNorm += r.calc.normal;
+        empMap[r.empId].sumOt += r.calc.ot;
+        if (!empMap[r.empId].days[d]) empMap[r.empId].days[d] = [];
+        empMap[r.empId].days[d].push(r);
       });
 
       const emps = Object.values(empMap).sort((a, b) => a.empId.localeCompare(b.empId));
       document.getElementById("kpi-emps").textContent = emps.length.toLocaleString();
       document.getElementById("kpi-normal").textContent = totalNormal.toLocaleString(undefined, { maximumFractionDigits: 1 });
       document.getElementById("kpi-ot").textContent = totalOt.toLocaleString(undefined, { maximumFractionDigits: 1 });
-      document.getElementById("kpi-alerts").textContent = pendingItems.length.toLocaleString();
+      document.getElementById("kpi-alerts").textContent = currentPendingList.length.toLocaleString();
 
       renderSvgChart(dailyStats);
-      renderDonutChart(totalNormal, totalOt, pendingItems.length);
-      renderDashPendingTable(pendingItems);
+      renderDonutChart(totalNormal, totalOt, currentPendingList.length);
+      renderDashPendingTable();
       renderMatrixTable(emps);
     }
 
     function renderSvgChart(dailyStats) {
-      const container = document.getElementById("svg-chart-container");
       const maxVal = Math.max(12, ...Object.values(dailyStats).map(d => d.normal + d.ot));
-      const viewW = 900, height = 190, padB = 26;
-      const colW = viewW / 31;
-      const barW = colW * 0.52;
-
+      const viewW = 860, height = 175, padB = 24, colW = viewW / 31, barW = colW * 0.54;
       let bars = "";
       for (let d = 1; d <= 31; d++) {
         const st = dailyStats[d] || { normal: 0, ot: 0 };
         const x = (d - 1) * colW + (colW - barW) / 2;
-        const hNorm = (st.normal / maxVal) * (height - padB - 14);
-        const hOt = (st.ot / maxVal) * (height - padB - 14);
-        const yNorm = height - padB - hNorm;
-        const yOt = yNorm - hOt;
-
+        const hN = (st.normal / maxVal) * (height - padB - 10), hO = (st.ot / maxVal) * (height - padB - 10);
+        const yN = height - padB - hN, yO = yN - hO;
         bars += `
-          <rect x="${x}" y="${yNorm}" width="${barW}" height="${hNorm}" rx="4" fill="#10b981"><title>วันที่ ${d}: ปกติ ${st.normal.toFixed(1)} ชม.</title></rect>
-          <rect x="${x}" y="${yOt}" width="${barW}" height="${hOt}" rx="4" fill="#3b82f6"><title>วันที่ ${d}: OT ${st.ot.toFixed(1)} ชม.</title></rect>
-          <text x="${x + barW/2}" y="${height - 6}" text-anchor="middle" font-size="11" fill="#94a3b8">${String(d).padStart(2,'0')}</text>
+          <rect x="${x}" y="${yN}" width="${barW}" height="${hN}" rx="4" fill="#10b981"><title>วันที่ ${d}: ปกติ ${st.normal.toFixed(1)} ชม.</title></rect>
+          <rect x="${x}" y="${yO}" width="${barW}" height="${hO}" rx="4" fill="#3b82f6"><title>วันที่ ${d}: OT ${st.ot.toFixed(1)} ชม.</title></rect>
+          <text x="${x + barW/2}" y="${height - 5}" text-anchor="middle" font-size="11" fill="#94a3b8">${String(d).padStart(2,'0')}</text>
         `;
       }
-      container.innerHTML = `<svg width="100%" height="${height}" viewBox="0 0 ${viewW} ${height}" preserveAspectRatio="none" style="display:block;">${bars}</svg>`;
+      document.getElementById("svg-chart-container").innerHTML = `<svg width="100%" height="${height}" viewBox="0 0 ${viewW} ${height}" preserveAspectRatio="none" style="display:block;">${bars}</svg>`;
     }
 
     function renderDonutChart(normal, ot, pending) {
       const total = normal + ot;
-      const normPct = total > 0 ? Math.round((normal / total) * 100) : 0;
-      const otPct = total > 0 ? 100 - normPct : 0;
-      const r = 56, c = 2 * Math.PI * r;
-      const normDash = (normPct / 100) * c;
-      const otDash = (otPct / 100) * c;
-
+      const nPct = total > 0 ? Math.round((normal / total) * 100) : 0, oPct = total > 0 ? 100 - nPct : 0;
+      const r = 52, c = 2 * Math.PI * r, nDash = (nPct / 100) * c, oDash = (oPct / 100) * c;
       document.getElementById("donut-container").innerHTML = `
-        <svg width="150" height="150" viewBox="0 0 150 150">
-          <circle cx="75" cy="75" r="${r}" fill="none" stroke="#f1f5f9" stroke-width="18"></circle>
-          <circle cx="75" cy="75" r="${r}" fill="none" stroke="#10b981" stroke-width="18"
-            stroke-dasharray="${normDash} ${c}" transform="rotate(-90 75 75)"></circle>
-          <circle cx="75" cy="75" r="${r}" fill="none" stroke="#3b82f6" stroke-width="18"
-            stroke-dasharray="${otDash} ${c}" stroke-dashoffset="-${normDash}" transform="rotate(-90 75 75)"></circle>
-          <text x="75" y="72" text-anchor="middle" font-size="18" font-weight="700" fill="#1e293b">${total.toLocaleString(undefined,{maximumFractionDigits:0})}</text>
-          <text x="75" y="90" text-anchor="middle" font-size="11" fill="#64748b">ชั่วโมงรวม</text>
+        <svg width="140" height="140" viewBox="0 0 140 140">
+          <circle cx="70" cy="70" r="${r}" fill="none" stroke="#f1f5f9" stroke-width="16"></circle>
+          <circle cx="70" cy="70" r="${r}" fill="none" stroke="#10b981" stroke-width="16" stroke-dasharray="${nDash} ${c}" transform="rotate(-90 70 70)"></circle>
+          <circle cx="70" cy="70" r="${r}" fill="none" stroke="#3b82f6" stroke-width="16" stroke-dasharray="${oDash} ${c}" stroke-dashoffset="-${nDash}" transform="rotate(-90 70 70)"></circle>
+          <text x="70" y="68" text-anchor="middle" font-size="17" font-weight="700" fill="#1e293b">${total.toLocaleString(undefined,{maximumFractionDigits:0})}</text>
+          <text x="70" y="84" text-anchor="middle" font-size="11" fill="#64748b">ชม. รวม</text>
         </svg>
         <div class="donut-legend">
-          <div class="donut-row"><span><span class="dot" style="background:#10b981;"></span>เวลาปกติ</span><b>${normPct}% (${normal.toFixed(1)} ชม.)</b></div>
-          <div class="donut-row"><span><span class="dot" style="background:#3b82f6;"></span>ล่วงเวลา (OT)</span><b>${otPct}% (${ot.toFixed(1)} ชม.)</b></div>
-          <div class="donut-row"><span><span class="dot" style="background:#f43f5e;"></span>รอตรวจสอบ</span><b style="color:var(--rose);">${pending} รายการ</b></div>
+          <div class="donut-row"><span><span class="dot" style="background:#10b981;"></span>ปกติ</span><b>${nPct}%</b></div>
+          <div class="donut-row"><span><span class="dot" style="background:#3b82f6;"></span>OT</span><b>${oPct}%</b></div>
+          <div class="donut-row"><span><span class="dot" style="background:#f43f5e;"></span>ค้างตรวจ</span><b style="color:var(--rose);">${pending}</b></div>
         </div>
       `;
     }
 
-    function renderDashPendingTable(pendingItems) {
+    function renderDashPendingTable() {
       const tbody = document.getElementById("dash-pending-tbody");
-      const top5 = pendingItems.slice(0, 5);
-      if (top5.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:24px; color:var(--text-muted);">🎉 ไม่มีรายการค้างตรวจ</td></tr>`;
-        return;
-      }
+      const top5 = currentPendingList.slice(0, 5);
+      if (!top5.length) { tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:24px; color:var(--text-muted);">🎉 ไม่มีรายการค้าง</td></tr>`; return; }
       tbody.innerHTML = top5.map(r => `
         <tr>
           <td style="white-space:nowrap;"><b>${formatDateDMY(r.date)}</b></td>
@@ -994,297 +828,236 @@
           <td>${r.depot}</td>
           <td><span class="flag-tag st-${r.calc.status}">${r.calc.label}</span></td>
           <td style="text-align:center;"><button class="btn btn-outline btn-sm btn-open-dash" data-uid="${r._uid}">ตรวจ</button></td>
-        </tr>
-      `).join("");
+        </tr>`).join("");
       tbody.querySelectorAll(".btn-open-dash").forEach(b => b.addEventListener("click", () => openDrawer(b.dataset.uid)));
     }
 
     function renderMatrixTable(emps) {
-      const thead = document.getElementById("matrix-head");
-      const tbody = document.getElementById("matrix-body");
-      let headHtml = `<tr><th class="emp-col">พนักงาน</th>`;
-      for (let d = 1; d <= 31; d++) headHtml += `<th>${String(d).padStart(2, '0')}</th>`;
-      thead.innerHTML = headHtml + `</tr>`;
+      const thead = document.getElementById("matrix-head"), tbody = document.getElementById("matrix-body");
+      let head = `<tr><th class="emp-col">พนักงาน</th>`;
+      for (let d = 1; d <= 31; d++) head += `<th>${String(d).padStart(2, '0')}</th>`;
+      thead.innerHTML = head + `<th class="sum-col">ปกติ</th><th class="sum-col">OT</th></tr>`;
 
-      if (emps.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="32" style="padding: 36px; color: var(--text-muted);">ไม่พบข้อมูล</td></tr>`;
-        return;
-      }
-
+      if (!emps.length) { tbody.innerHTML = `<tr><td colspan="34" style="padding:32px; color:var(--text-muted);">ไม่พบข้อมูล</td></tr>`; return; }
       tbody.innerHTML = emps.map(emp => {
         let row = `<tr><td class="emp-col" title="${emp.empId} ${emp.name}"><b>${emp.empId} ${emp.name}</b><br><small style="color:var(--text-muted);">${emp.depot}</small></td>`;
         for (let d = 1; d <= 31; d++) {
           const recs = emp.days[d];
-          if (!recs || recs.length === 0) row += `<td style="color:#cbd5e1; font-size:12px;">-</td>`;
+          if (!recs?.length) row += `<td style="color:#cbd5e1; font-size:11px;">-</td>`;
           else {
-            const badges = recs.map(rec => {
+            row += `<td><div class="cell-stack">${recs.map(rec => {
               const cls = rec.adj ? "st-confirmed" : `st-${rec.calc.status}`;
               const txt = rec.adj ? `${rec.calc.total.toFixed(1)}` : rec.calc.label;
               return `<div class="cell-badge ${cls}" data-uid="${rec._uid}">${txt}</div>`;
-            }).join("");
-            row += `<td><div class="cell-stack">${badges}</div></td>`;
+            }).join("")}</div></td>`;
           }
         }
-        return row + `</tr>`;
+        return row + `<td class="sum-col" style="color:var(--green);">${emp.sumNorm.toFixed(0)}</td><td class="sum-col" style="color:var(--primary);">${emp.sumOt.toFixed(0)}</td></tr>`;
       }).join("");
-
       tbody.querySelectorAll(".cell-badge").forEach(el => el.addEventListener("click", () => openDrawer(el.dataset.uid)));
     }
 
-    // 4. Verification Page
     function renderVerificationPage(records) {
-      const selectedDepot = document.getElementById("filter-depot").value;
-      const selectedMonth = document.getElementById("filter-month").value;
-      const displayMonth = formatMonthMY(selectedMonth);
+      const selDepot = document.getElementById("filter-depot").value, m = document.getElementById("filter-month").value;
       const signoffEl = document.getElementById("signoff-container");
-
       const allIssues = records.filter(r => r.origCalc.needsReview || r.adj);
-      const pendingItems = records.filter(r => r.isPending);
       const confirmedItems = records.filter(r => r.adj);
       const donePct = allIssues.length === 0 ? 100 : Math.round((confirmedItems.length / allIssues.length) * 100);
 
-      if (selectedDepot === "ALL") {
-        const cardsHtml = ALL_DEPOTS.map(depotName => {
-          const conf = confirmationsMap[`${selectedMonth}_${normalizeDepot(depotName)}`];
-          return `
-            <div class="depot-status-item ${conf ? 'done' : ''}">
-              <div style="display:flex; justify-content:space-between;"><b>${depotName}</b><span style="color:${conf ? '#059669' : '#d97706'}; font-weight:700;">${conf ? '✓ ยืนยันแล้ว' : 'รอยืนยัน'}</span></div>
-              <div style="color:var(--text-muted); font-size:12px; margin-top:2px;">${conf ? conf.confirmed_by : '-'}</div>
-            </div>
-          `;
-        }).join("");
-
+      if (selDepot === "ALL") {
         signoffEl.innerHTML = `
           <div style="width:100%;">
-            <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
-              <h3 style="font-size:16px;">สถานะยืนยันเดือน ${displayMonth}</h3>
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+              <h3 style="font-size:16px;">สถานะปิดยอด ${formatMonthMY(m)}</h3>
               <span style="font-weight:700; color:var(--green);">${Object.keys(confirmationsMap).length} / ${ALL_DEPOTS.length} คลัง</span>
             </div>
-            <div class="depot-status-grid">${cardsHtml}</div>
-          </div>
-        `;
+            <div class="depot-status-grid">${ALL_DEPOTS.map(d => {
+              const c = confirmationsMap[`${m}_${normalizeDepot(d)}`];
+              return `<div class="depot-status-item ${c ? 'done' : ''}"><div style="display:flex; justify-content:space-between;"><b>${d}</b><span style="color:${c ? '#059669' : '#d97706'}; font-weight:700;">${c ? '✓ แล้ว' : 'รอ'}</span></div><div style="color:var(--text-muted); font-size:12px;">${c ? c.confirmed_by : '-'}</div></div>`;
+            }).join("")}</div>
+          </div>`;
       } else {
-        const conf = confirmationsMap[`${selectedMonth}_${normalizeDepot(selectedDepot)}`];
-        const canEdit = Boolean(userRoleData?.can_edit);
+        const c = confirmationsMap[`${m}_${normalizeDepot(selDepot)}`], canEdit = Boolean(userRoleData?.can_edit);
         signoffEl.innerHTML = `
-          <div style="flex:1; min-width:260px;">
-            <h3 style="font-size:18px;">${selectedDepot} (${displayMonth})</h3>
-            <div style="font-size:14px; color:var(--text-muted); margin-top:2px;">ตรวจแล้ว <b>${confirmedItems.length}/${allIssues.length}</b> (${donePct}%) • ค้าง <b style="color:var(--rose);">${pendingItems.length}</b></div>
+          <div style="flex:1; min-width:240px;">
+            <h3 style="font-size:17px;">${selDepot} (${formatMonthMY(m)})</h3>
+            <div style="font-size:14px; color:var(--text-muted);">ตรวจแล้ว <b>${confirmedItems.length}/${allIssues.length}</b> (${donePct}%) • ค้าง <b style="color:var(--rose);">${currentPendingList.length}</b></div>
             <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${donePct}%;"></div></div>
-            ${conf ? `<div style="margin-top:8px; font-size:13px; color:#059669; font-weight:600;">✓ ยืนยันแล้ว โดย ${conf.confirmed_by} (${conf.confirmed_at_text || ''})</div>` : ''}
+            ${c ? `<div style="margin-top:6px; font-size:13px; color:#059669; font-weight:600;">✓ ยืนยันแล้ว โดย ${c.confirmed_by}</div>` : ''}
           </div>
-          <button id="btn-confirm-depot" class="btn btn-primary" ${!canEdit ? 'disabled' : ''}>${conf ? 'อัปเดตการยืนยัน' : '✓ ยืนยันยอดเดือนนี้'}</button>
-        `;
-        const btnConf = document.getElementById("btn-confirm-depot");
-        if (btnConf && canEdit) btnConf.addEventListener("click", () => handleDepotConfirm(selectedMonth, selectedDepot, pendingItems.length));
+          <button id="btn-confirm-depot" class="btn btn-green" ${!canEdit ? 'disabled' : ''}>${c ? 'อัปเดตปิดยอด' : '✓ ยืนยันปิดยอด'}</button>`;
+        const b = document.getElementById("btn-confirm-depot");
+        if (b && canEdit) b.addEventListener("click", () => handleDepotConfirm(m, selDepot, currentPendingList.length));
       }
 
-      let list = verifyFilter === "pending" ? pendingItems : verifyFilter === "confirmed" ? confirmedItems : pendingItems.filter(r => r.calc.issueType === verifyFilter);
-      list.sort((a, b) => a.date.localeCompare(b.date) || a.empId.localeCompare(b.empId));
+      let list = verifyFilter === "pending" ? currentPendingList : verifyFilter === "confirmed" ? confirmedItems : currentPendingList.filter(r => r.calc.issueType === verifyFilter);
       document.getElementById("verify-summary-text").textContent = `${list.length} รายการ`;
-
       const tbody = document.getElementById("verify-tbody");
-      if (list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:32px; color:var(--text-muted);">🎉 ไม่มีรายการค้าง</td></tr>`;
-        return;
-      }
+      if (!list.length) { tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:32px; color:var(--text-muted);">🎉 ไม่มีรายการค้าง</td></tr>`; return; }
 
-      tbody.innerHTML = list.map(r => {
-        const tagClass = r.adj ? "st-confirmed" : `st-${r.calc.status}`;
-        const tagText = r.adj ? "ยืนยันแล้ว" : r.calc.label;
-        const confirmedText = r.adj ? `<b>${r.adj.in_time} – ${r.adj.out_time}</b> (${r.calc.total.toFixed(1)} ชม.)` : `<span style="color:#94a3b8;">-</span>`;
-        return `
-          <tr>
-            <td style="white-space:nowrap;"><b>${formatDateDMY(r.date)}</b></td>
-            <td><b>${r.empId} ${r.name}</b><br><small style="color:var(--text-muted);">${r.position}</small></td>
-            <td style="white-space:nowrap;">${r.depot}</td>
-            <td><span class="flag-tag ${tagClass}">${tagText}</span></td>
-            <td style="font-size:13px; color:#475569;">${r.logs ? r.logs.join("<br>") : `${r.inTime || "-"} / ${r.outTime || "-"}`}</td>
-            <td>${confirmedText}</td>
-            <td style="text-align:center;"><button class="btn btn-outline btn-sm btn-open-verify" data-uid="${r._uid}">${r.adj ? 'แก้' : 'ตรวจ'}</button></td>
-          </tr>
-        `;
-      }).join("");
-
-      tbody.querySelectorAll(".btn-open-verify").forEach(btn => btn.addEventListener("click", () => openDrawer(btn.dataset.uid)));
+      tbody.innerHTML = list.map(r => `
+        <tr>
+          <td style="white-space:nowrap;"><b>${formatDateDMY(r.date)}</b></td>
+          <td><b>${r.empId} ${r.name}</b></td>
+          <td style="white-space:nowrap;">${r.depot}</td>
+          <td><span class="flag-tag ${r.adj ? 'st-confirmed' : 'st-' + r.calc.status}">${r.adj ? 'ยืนยันแล้ว' : r.calc.label}</span></td>
+          <td style="font-size:13px; color:#475569;">${r.logs ? r.logs.join("<br>") : `${r.inTime || "-"} / ${r.outTime || "-"}`}</td>
+          <td>${r.adj ? `<b>${r.adj.in_time} – ${r.adj.out_time}</b> (${r.calc.total.toFixed(1)} ชม.)` : '-'}</td>
+          <td style="text-align:center;"><button class="btn btn-outline btn-sm btn-open-verify" data-uid="${r._uid}">${r.adj ? 'แก้' : 'ตรวจ'}</button></td>
+        </tr>`).join("");
+      tbody.querySelectorAll(".btn-open-verify").forEach(b => b.addEventListener("click", () => openDrawer(b.dataset.uid)));
     }
 
-    // 5. History Page + Recent Activity Widget
     function renderHistoryPage() {
-      const selectedMonth = document.getElementById("filter-month").value;
-      const selectedDepot = document.getElementById("filter-depot").value;
-      const searchText = document.getElementById("filter-search").value.trim().toLowerCase();
-      const allowedDepots = (userRoleData.depots || []).map(normalizeDepot);
-      const isAllAllowed = (userRoleData.depots || []).includes("ALL");
-
-      const empInfoMap = {}, recordUidMap = {};
-      attendanceData.forEach(r => { empInfoMap[r.empId] = { name: r.name, position: r.position }; recordUidMap[`${r.empId}_${r.date}`] = r._uid; });
+      const m = document.getElementById("filter-month").value, selDepot = document.getElementById("filter-depot").value;
+      const q = document.getElementById("filter-search").value.trim().toLowerCase();
+      const allowed = (userRoleData.depots || []).map(normalizeDepot), isAll = (userRoleData.depots || []).includes("ALL");
+      const empInfo = {}, uidMap = {};
+      attendanceData.forEach(r => { empInfo[r.empId] = r.name; uidMap[`${r.empId}_${r.date}`] = r._uid; });
 
       const depotLogs = Object.values(confirmationsMap).filter(c => {
-        const normD = normalizeDepot(c.depot);
-        if (!isAllAllowed && !allowedDepots.includes(normD)) return false;
-        if (selectedDepot !== "ALL" && normD !== normalizeDepot(selectedDepot)) return false;
-        if (searchText && !`${c.depot} ${c.confirmed_by}`.toLowerCase().includes(searchText)) return false;
-        return true;
-      }).sort((a, b) => getTimestampMillis(b.confirmed_at) - getTimestampMillis(a.confirmed_at));
+        const nd = normalizeDepot(c.depot);
+        if (!isAll && !allowed.includes(nd)) return false;
+        if (selDepot !== "ALL" && nd !== normalizeDepot(selDepot)) return false;
+        return !q || `${c.depot} ${c.confirmed_by}`.toLowerCase().includes(q);
+      }).sort((a, b) => getMillis(b.confirmed_at) - getMillis(a.confirmed_at));
 
       document.getElementById("history-depot-count").textContent = `${depotLogs.length} คลัง`;
-      document.getElementById("history-depot-tbody").innerHTML = depotLogs.length === 0
-        ? `<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--text-muted);">ยังไม่มีประวัติปิดยอด</td></tr>`
-        : depotLogs.map(c => `
-          <tr>
-            <td style="white-space:nowrap;"><b>${formatFirestoreTime(c.confirmed_at, c.confirmed_at_text)}</b></td>
-            <td><b>${c.depot}</b></td>
-            <td>${formatMonthMY(c.month)}</td>
-            <td>${c.confirmed_by || "-"}</td>
-            <td>${c.pending_count_at_confirm ?? 0} รายการ</td>
-            <td><span class="flag-tag st-confirmed">✓ ยืนยันแล้ว</span></td>
-          </tr>`).join("");
+      document.getElementById("history-depot-tbody").innerHTML = !depotLogs.length
+        ? `<tr><td colspan="5" style="text-align:center; padding:24px; color:var(--text-muted);">ยังไม่มีประวัติ</td></tr>`
+        : depotLogs.map(c => `<tr><td><b>${formatFirestoreTime(c.confirmed_at, c.confirmed_at_text)}</b></td><td><b>${c.depot}</b></td><td>${formatMonthMY(c.month)}</td><td>${c.confirmed_by || "-"}</td><td><span class="flag-tag st-confirmed">✓ แล้ว</span></td></tr>`).join("");
 
-      const adjLogs = Object.entries(adjustmentsMap).map(([id, a]) => ({
-        id, ...a, empName: a.emp_name || empInfoMap[a.emp_id]?.name || "", position: a.position || empInfoMap[a.emp_id]?.position || "", uid: recordUidMap[id] || ""
-      })).filter(a => {
-        if (!String(a.date || "").startsWith(selectedMonth)) return false;
-        const normD = normalizeDepot(a.depot);
-        if (!isAllAllowed && !allowedDepots.includes(normD)) return false;
-        if (selectedDepot !== "ALL" && normD !== normalizeDepot(selectedDepot)) return false;
-        if (searchText && !`${a.emp_id} ${a.empName} ${a.depot} ${a.updated_by} ${a.note || ""}`.toLowerCase().includes(searchText)) return false;
-        return true;
-      }).sort((a, b) => getTimestampMillis(b.updated_at) - getTimestampMillis(a.updated_at));
+      const adjLogs = Object.entries(adjustmentsMap).map(([id, a]) => ({ id, ...a, empName: a.emp_name || empInfo[a.emp_id] || "", uid: uidMap[id] || "" }))
+        .filter(a => {
+          if (!String(a.date || "").startsWith(m)) return false;
+          const nd = normalizeDepot(a.depot);
+          if (!isAll && !allowed.includes(nd)) return false;
+          if (selDepot !== "ALL" && nd !== normalizeDepot(selDepot)) return false;
+          return !q || `${a.emp_id} ${a.empName} ${a.depot} ${a.updated_by} ${a.note || ""}`.toLowerCase().includes(q);
+        }).sort((a, b) => getMillis(b.updated_at) - getMillis(a.updated_at));
 
-      const historyBadge = document.getElementById("tab-history-badge");
-      historyBadge.textContent = adjLogs.length;
-      historyBadge.classList.toggle("hidden", adjLogs.length === 0);
+      const hb = document.getElementById("tab-history-badge");
+      hb.textContent = adjLogs.length; hb.classList.toggle("hidden", !adjLogs.length);
 
-      // Recent Activity Widget (หน้า Dashboard)
-      const actEl = document.getElementById("recent-activity-list");
-      actEl.innerHTML = adjLogs.length === 0
-        ? `<div style="text-align:center; padding:20px; color:var(--text-muted); font-size:13px;">ยังไม่มีประวัติการยืนยันในเดือนนี้</div>`
+      document.getElementById("recent-activity-list").innerHTML = !adjLogs.length
+        ? `<div style="text-align:center; padding:18px; color:var(--text-muted); font-size:13px;">ยังไม่มีประวัติ</div>`
         : adjLogs.slice(0, 5).map(a => {
-            const calc = calculateStrictHours(a.in_date || a.date, a.in_time, a.out_date || a.date, a.out_time, "ok");
-            return `
-              <div class="activity-item">
-                <div class="act-left">
-                  <div class="act-icon">✓</div>
-                  <div style="min-width:0;">
-                    <div class="act-title">${a.emp_id} ${a.empName}</div>
-                    <div class="act-sub">${formatDateDMY(a.date)} • ${a.depot}</div>
-                  </div>
-                </div>
-                <div class="act-val">${calc.total.toFixed(1)} ชม.</div>
-              </div>`;
+            const c = calculateStrictHours(a.in_date || a.date, a.in_time, a.out_date || a.date, a.out_time, "ok");
+            return `<div class="activity-item"><div class="act-left"><div class="act-icon">✓</div><div style="min-width:0;"><div class="act-title">${a.emp_id} ${a.empName}</div><div class="act-sub">${formatDateDMY(a.date)} • ${a.depot}</div></div></div><div class="act-val">${c.total.toFixed(1)} ชม.</div></div>`;
           }).join("");
 
       document.getElementById("history-adj-count").textContent = `${adjLogs.length} รายการ`;
       const adjTbody = document.getElementById("history-adj-tbody");
-      adjTbody.innerHTML = adjLogs.length === 0
-        ? `<tr><td colspan="8" style="text-align:center; padding:28px; color:var(--text-muted);">ยังไม่มีประวัติการยืนยันรายบุคคล</td></tr>`
+      adjTbody.innerHTML = !adjLogs.length
+        ? `<tr><td colspan="8" style="text-align:center; padding:24px; color:var(--text-muted);">ยังไม่มีประวัติ</td></tr>`
         : adjLogs.map(a => {
-            const calc = calculateStrictHours(a.in_date || a.date, a.in_time, a.out_date || a.date, a.out_time, "ok");
-            return `
-              <tr>
-                <td style="white-space:nowrap; font-size:13px; color:var(--text-muted);">${formatFirestoreTime(a.updated_at, a.updated_at_text)}</td>
-                <td style="white-space:nowrap;"><b>${formatDateDMY(a.date)}</b></td>
-                <td><b>${a.emp_id} ${a.empName}</b></td>
-                <td style="white-space:nowrap;">${a.depot || "-"}</td>
-                <td style="white-space:nowrap;"><b>${a.in_time} – ${a.out_time}</b> (${calc.total.toFixed(1)} ชม.)</td>
-                <td>${a.note || "-"}</td>
-                <td style="font-size:13px; color:var(--text-muted);">${a.updated_by || "-"}</td>
-                <td style="text-align:center;">${a.uid ? `<button class="btn btn-outline btn-sm btn-open-history" data-uid="${a.uid}">แก้</button>` : "-"}</td>
-              </tr>`;
+            const c = calculateStrictHours(a.in_date || a.date, a.in_time, a.out_date || a.date, a.out_time, "ok");
+            return `<tr><td style="font-size:13px; color:var(--text-muted);">${formatFirestoreTime(a.updated_at, a.updated_at_text)}</td><td><b>${formatDateDMY(a.date)}</b></td><td><b>${a.emp_id} ${a.empName}</b></td><td>${a.depot || "-"}</td><td><b>${a.in_time} – ${a.out_time}</b> (${c.total.toFixed(1)} ชม.)</td><td>${a.note || "-"}</td><td style="font-size:13px; color:var(--text-muted);">${a.updated_by || "-"}</td><td style="text-align:center;">${a.uid ? `<button class="btn btn-outline btn-sm btn-open-hist" data-uid="${a.uid}">แก้</button>` : "-"}</td></tr>`;
           }).join("");
-
-      adjTbody.querySelectorAll(".btn-open-history").forEach(btn => btn.addEventListener("click", () => openDrawer(btn.dataset.uid)));
+      adjTbody.querySelectorAll(".btn-open-hist").forEach(b => b.addEventListener("click", () => openDrawer(b.dataset.uid)));
     }
 
     async function handleDepotConfirm(month, depotName, pendingCount) {
-      if (pendingCount > 0 && !confirm(`ยังมีรายการค้าง ${pendingCount} รายการ ยืนยันเลยหรือไม่?`)) return;
-      const btn = document.getElementById("btn-confirm-depot");
-      btn.disabled = true; btn.textContent = "กำลังบันทึก...";
+      if (pendingCount > 0 && !confirm(`ค้างตรวจ ${pendingCount} รายการ ยืนยันปิดยอดเลยหรือไม่?`)) return;
       try {
-        const confKey = `${month}_${normalizeDepot(depotName)}`;
-        const payload = {
-          month, depot: depotName, status: "confirmed", pending_count_at_confirm: pendingCount,
-          confirmed_by: currentUser.email.toLowerCase(), confirmed_at_text: formatNowDMY(), confirmed_at: serverTimestamp()
-        };
-        await setDoc(doc(db, "depot_confirmations", confKey), payload);
-        confirmationsMap[confKey] = { ...payload, confirmed_at: Date.now() };
+        const key = `${month}_${normalizeDepot(depotName)}`;
+        const payload = { month, depot: depotName, status: "confirmed", pending_count_at_confirm: pendingCount, confirmed_by: currentUser.email.toLowerCase(), confirmed_at_text: formatNowDMY(), confirmed_at: serverTimestamp() };
+        await setDoc(doc(db, "depot_confirmations", key), payload);
+        confirmationsMap[key] = { ...payload, confirmed_at: Date.now() };
         renderAll();
-        showToast(`ยืนยัน ${depotName} เรียบร้อย`);
-      } catch (err) { alert("ยืนยันไม่สำเร็จ: " + err.message); }
-      finally { btn.disabled = false; }
+        showToast(`ปิดยอด ${depotName} เรียบร้อย`);
+      } catch (err) { alert("ไม่สำเร็จ: " + err.message); }
     }
 
-    document.querySelectorAll("#verify-pills .pill-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        verifyFilter = btn.dataset.vfilter;
-        document.querySelectorAll("#verify-pills .pill-btn").forEach(b => b.classList.toggle("active", b === btn));
-        renderAll();
-      });
+    document.querySelectorAll("#verify-pills .pill-btn").forEach(b => b.addEventListener("click", () => {
+      verifyFilter = b.dataset.vfilter;
+      document.querySelectorAll("#verify-pills .pill-btn").forEach(x => x.classList.toggle("active", x === b));
+      renderAll();
+    }));
+
+    // Smart Drawer + Live Preview + Save & Next
+    function updateLivePreview() {
+      const c = calculateStrictHours(
+        document.getElementById("edit-in-date").value,
+        document.getElementById("edit-in").value,
+        document.getElementById("edit-out-date").value,
+        document.getElementById("edit-out").value,
+        "ok"
+      );
+      document.getElementById("live-total").textContent = `${c.total.toFixed(1)} ชม.`;
+      document.getElementById("live-normal").textContent = c.normal.toFixed(1);
+      document.getElementById("live-ot").textContent = c.ot.toFixed(1);
+    }
+
+    ["edit-in-date", "edit-in", "edit-out-date", "edit-out"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateLivePreview);
     });
 
-    // 6. Drawer
     function openDrawer(uid) {
       const raw = attendanceData.find(r => r._uid === uid);
       if (!raw) return;
-      const adjKey = `${raw.empId}_${raw.date}`;
-      const adj = adjustmentsMap[adjKey];
+      const adjKey = `${raw.empId}_${raw.date}`, adj = adjustmentsMap[adjKey];
       activeEditContext = { ...raw, adjKey };
 
       document.getElementById("drawer-title").textContent = `${raw.empId} ${raw.name}`;
       document.getElementById("drawer-subtitle").textContent = `${raw.depot} • ${formatDateDMY(raw.date)}`;
 
-      const inDate = adj?.in_date || raw.date, outDate = adj?.out_date || raw.outDate || raw.date;
-      const inVal = adj ? adj.in_time : raw.inTime, outVal = adj ? adj.out_time : raw.outTime;
-      const calc = calculateStrictHours(inDate, inVal, outDate, outVal, adj ? "ok" : raw.flag);
+      const flagBox = document.getElementById("drawer-flag-box");
+      if (raw.flagText) { flagBox.textContent = raw.flagText; flagBox.classList.remove("hidden"); }
+      else flagBox.classList.add("hidden");
 
-      document.getElementById("drawer-info").innerHTML = `
-        <div><b>ตำแหน่ง:</b> ${raw.position}</div>
-        <div><b>ชั่วโมง:</b> ${calc.total.toFixed(1)} ชม. (ปกติ ${calc.normal.toFixed(1)} / OT ${calc.ot.toFixed(1)})</div>
-        ${raw.flagText ? `<div style="color:var(--rose); font-weight:600;">${raw.flagText}</div>` : ""}
-        ${adj ? `<div style="color:#059669; font-weight:600;">✓ ยืนยันโดย ${adj.updated_by}</div>` : ""}
-      `;
-
-      const logs = raw.logs && raw.logs.length > 0 ? raw.logs : [`เข้า: ${raw.inTime || "-"} / ออก: ${raw.outTime || "-"}`];
+      const logs = raw.logs?.length ? raw.logs : [`เข้า: ${raw.inTime || "-"} / ออก: ${raw.outTime || "-"}`];
       document.getElementById("drawer-logs").innerHTML = logs.map(l => `<div>• ${l}</div>`).join("");
 
-      document.getElementById("edit-in-date").value = inDate;
-      document.getElementById("edit-in").value = inVal || "";
-      document.getElementById("edit-out-date").value = outDate;
-      document.getElementById("edit-out").value = outVal || "";
-      document.getElementById("edit-note").value = adj ? (adj.note || "") : "";
+      document.getElementById("edit-in-date").value = adj?.in_date || raw.date;
+      document.getElementById("edit-in").value = adj ? adj.in_time : (raw.inTime || "");
+      document.getElementById("edit-out-date").value = adj?.out_date || raw.outDate || raw.date;
+      document.getElementById("edit-out").value = adj ? adj.out_time : (raw.outTime || "");
+      document.getElementById("edit-note").value = adj?.note || "";
+      updateLivePreview();
 
       const canEdit = Boolean(userRoleData?.can_edit);
       document.getElementById("btn-save-adjustment").disabled = !canEdit;
+      document.getElementById("btn-save-next").disabled = !canEdit;
       document.getElementById("drawer-readonly-msg").classList.toggle("hidden", canEdit);
       document.getElementById("drawer-backdrop").classList.remove("hidden");
     }
 
     document.getElementById("btn-close-drawer").addEventListener("click", () => document.getElementById("drawer-backdrop").classList.add("hidden"));
 
-    document.getElementById("drawer-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
+    async function saveAdjustment(goNext) {
       if (!activeEditContext || !userRoleData?.can_edit) return;
-      const btn = document.getElementById("btn-save-adjustment");
-      btn.disabled = true; btn.textContent = "กำลังบันทึก...";
+      const inTime = document.getElementById("edit-in").value, outTime = document.getElementById("edit-out").value;
+      if (!inTime || !outTime) { alert("กรุณาระบุเวลาเข้าและเวลาออก"); return; }
+
+      const btn1 = document.getElementById("btn-save-adjustment"), btn2 = document.getElementById("btn-save-next");
+      btn1.disabled = true; btn2.disabled = true;
 
       try {
         const payload = {
           emp_id: activeEditContext.empId, emp_name: activeEditContext.name || "", position: activeEditContext.position || "",
           date: activeEditContext.date, depot: activeEditContext.depot,
-          in_date: document.getElementById("edit-in-date").value, in_time: document.getElementById("edit-in").value,
-          out_date: document.getElementById("edit-out-date").value, out_time: document.getElementById("edit-out").value,
+          in_date: document.getElementById("edit-in-date").value, in_time: inTime,
+          out_date: document.getElementById("edit-out-date").value, out_time: outTime,
           note: document.getElementById("edit-note").value.trim(),
           updated_by: currentUser.email.toLowerCase(), updated_at_text: formatNowDMY(), updated_at: serverTimestamp()
         };
         await setDoc(doc(db, "adjustments", activeEditContext.adjKey), payload);
         adjustmentsMap[activeEditContext.adjKey] = { ...payload, updated_at: Date.now() };
-        document.getElementById("drawer-backdrop").classList.add("hidden");
         renderAll();
         showToast("บันทึกเรียบร้อย");
+
+        if (goNext && currentPendingList.length > 0) {
+          openDrawer(currentPendingList[0]._uid);
+        } else {
+          document.getElementById("drawer-backdrop").classList.add("hidden");
+        }
       } catch (err) { alert("บันทึกไม่สำเร็จ: " + err.message); }
-      finally { btn.disabled = false; btn.textContent = "บันทึกและยืนยัน"; }
-    });
+      finally { btn1.disabled = false; btn2.disabled = false; }
+    }
+
+    document.getElementById("drawer-form").addEventListener("submit", (e) => { e.preventDefault(); saveAdjustment(false); });
+    document.getElementById("btn-save-next").addEventListener("click", () => saveAdjustment(true));
 
     document.getElementById("filter-month").addEventListener("change", loadAllData);
     document.getElementById("filter-depot").addEventListener("change", renderAll);
