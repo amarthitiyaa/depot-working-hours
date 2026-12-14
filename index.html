@@ -35,7 +35,6 @@
       overflow-x: hidden;
     }
 
-    /* Glassmorphism Utilities */
     .glass {
       background: var(--glass-bg);
       backdrop-filter: blur(16px);
@@ -47,7 +46,6 @@
 
     .hidden { display: none !important; }
 
-    /* Buttons */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 10px 18px; border-radius: 12px; border: none; cursor: pointer;
@@ -57,17 +55,13 @@
     .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
     .btn-outline { background: rgba(255,255,255,0.8); color: var(--text-main); border: 1px solid var(--glass-border); }
     .btn-outline:hover { background: #fff; border-color: var(--primary); }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn-danger:hover { background: #b91c1c; }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
     /* Auth Screen */
     #auth-screen {
       min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
     }
-    .auth-card {
-      width: 100%; max-width: 440px; padding: 40px 32px; text-align: center;
-    }
+    .auth-card { width: 100%; max-width: 440px; padding: 40px 32px; text-align: center; }
     .logo-badge {
       width: 64px; height: 64px; border-radius: 18px; background: linear-gradient(135deg, #10b981, #047857);
       color: #fff; display: flex; align-items: center; justify-content: center;
@@ -85,7 +79,6 @@
     /* Main Layout */
     #app-screen { max-width: 1440px; margin: 0 auto; padding: 20px; }
 
-    /* Navbar */
     .navbar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 16px; padding: 14px 24px; margin-bottom: 20px;
@@ -105,7 +98,6 @@
     }
     .user-email { font-size: 13px; color: var(--text-muted); }
 
-    /* Filters */
     .filter-bar {
       display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
       padding: 16px 20px; margin-bottom: 20px;
@@ -118,7 +110,18 @@
     }
     .filter-group select:focus, .filter-group input:focus { border-color: var(--primary); }
 
-    /* KPI Grid */
+    /* Loading Banner */
+    .loading-bar {
+      padding: 14px 20px; margin-bottom: 16px; border-radius: 12px;
+      background: var(--info-soft); color: var(--info); font-size: 14px; font-weight: 500;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .spinner {
+      width: 18px; height: 18px; border: 3px solid rgba(2,132,199,0.25);
+      border-top-color: var(--info); border-radius: 50%; animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
     .kpi-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 16px; margin-bottom: 20px;
@@ -129,7 +132,6 @@
     .kpi-sub { font-size: 12px; color: var(--primary); margin-top: 4px; }
     .kpi-card.alert .kpi-value { color: var(--danger); }
 
-    /* Chart Section */
     .chart-card { padding: 20px 24px; margin-bottom: 20px; }
     .section-header {
       display: flex; justify-content: space-between; align-items: center;
@@ -139,14 +141,13 @@
     .legend { display: flex; gap: 16px; font-size: 12px; color: var(--text-muted); }
     .legend-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 6px; }
 
-    /* Monthly Matrix Table */
     .table-card { padding: 20px; overflow: hidden; }
     .table-wrapper { overflow-x: auto; padding-bottom: 8px; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 10px 8px; text-align: center; border-bottom: 1px solid rgba(0,0,0,0.06); }
     th { background: rgba(16, 185, 129, 0.08); color: var(--text-main); font-weight: 600; white-space: nowrap; }
-    td.emp-col, th.emp-col { text-align: left; position: sticky; left: 0; background: #f4fbf7; z-index: 2; min-width: 190px; }
-    
+    td.emp-col, th.emp-col { text-align: left; position: sticky; left: 0; background: #f4fbf7; z-index: 2; min-width: 210px; }
+
     .cell-badge {
       display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
       min-width: 44px; padding: 4px 6px; border-radius: 8px; cursor: pointer;
@@ -159,7 +160,6 @@
     .st-missing { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; font-weight: 600; }
     .st-confirmed { background: #dcfce7; color: #15803d; border: 2px solid #22c55e; }
 
-    /* Slide-Over Drawer */
     .drawer-backdrop {
       position: fixed; inset: 0; background: rgba(6, 78, 59, 0.25);
       backdrop-filter: blur(4px); z-index: 50; display: flex; justify-content: flex-end;
@@ -185,13 +185,13 @@
 </head>
 <body>
 
-  <!-- 1. หน้าจอเข้าสู่ระบบ (Auth Screen) -->
+  <!-- 1. หน้าจอเข้าสู่ระบบ -->
   <div id="auth-screen">
     <div class="glass auth-card">
       <div class="logo-badge">⏱</div>
       <h1>ระบบติดตามชั่วโมงทำงานคลังสินค้า</h1>
       <p>เข้าสู่ระบบด้วยบัญชี Google ของบริษัทเพื่อตรวจสอบชั่วโมงทำงาน<br>ตามสิทธิ์คลังสินค้าที่คุณดูแล (Strict Pairing Engine)</p>
-      
+
       <button id="btn-login-google" class="btn btn-google">
         <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
         เข้าสู่ระบบด้วย Google
@@ -202,9 +202,8 @@
     </div>
   </div>
 
-  <!-- 2. หน้าจอหลักระบบ (Main Dashboard) -->
+  <!-- 2. หน้าจอหลักระบบ -->
   <div id="app-screen" class="hidden">
-    <!-- Navbar -->
     <nav class="glass navbar">
       <div class="brand">
         <div class="brand-icon">DW</div>
@@ -220,7 +219,6 @@
       </div>
     </nav>
 
-    <!-- Filters -->
     <section class="glass filter-bar">
       <div class="filter-group">
         <label>คลังสินค้า (ตามสิทธิ์)</label>
@@ -228,18 +226,22 @@
       </div>
       <div class="filter-group">
         <label>เดือน / ปี</label>
-        <input type="month" id="filter-month" value="2026-12" />
+        <input type="month" id="filter-month" value="2026-08" />
       </div>
       <div class="filter-group" style="flex: 1; min-width: 220px;">
         <label>ค้นหารหัส / ชื่อพนักงาน / ตำแหน่ง</label>
         <input type="text" id="filter-search" placeholder="พิมพ์รหัสพนักงาน หรือชื่อ..." />
       </div>
       <div style="margin-left: auto; display: flex; gap: 8px; align-self: flex-end;">
-        <button id="btn-refresh" class="btn btn-primary">รีเฟรชข้อมูล Firestore</button>
+        <button id="btn-refresh" class="btn btn-primary">รีเฟรชข้อมูลล่าสุด</button>
       </div>
     </section>
 
-    <!-- KPI Cards -->
+    <div id="loading-bar" class="loading-bar hidden">
+      <div class="spinner"></div>
+      <span id="loading-text">กำลังดึงข้อมูลจาก Google Sheets (9 คลัง) และ Firestore...</span>
+    </div>
+
     <section class="kpi-grid">
       <div class="glass kpi-card">
         <div class="kpi-label">จำนวนพนักงานที่แสดง</div>
@@ -263,7 +265,6 @@
       </div>
     </section>
 
-    <!-- SVG Bar Chart -->
     <section class="glass chart-card">
       <div class="section-header">
         <h3>สรุปชั่วโมงทำงานรายวัน (ปกติ vs OT)</h3>
@@ -275,7 +276,6 @@
       <div id="svg-chart-container" style="width: 100%; overflow-x: auto;"></div>
     </section>
 
-    <!-- Monthly Matrix Table (01-31) -->
     <section class="glass table-card">
       <div class="section-header">
         <h3>ตารางลงเวลารายเดือน (คลิกที่ช่องเพื่อตรวจสอบ/บันทึกการแก้ไขลงฐานข้อมูล)</h3>
@@ -290,7 +290,7 @@
     </section>
   </div>
 
-  <!-- 3. Slide-Over Drawer สำหรับตรวจสอบและบันทึกข้อมูลลง Firestore -->
+  <!-- 3. Slide-Over Drawer -->
   <div id="drawer-backdrop" class="drawer-backdrop hidden">
     <div class="drawer">
       <div class="drawer-header">
@@ -336,7 +336,7 @@
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getFirestore, doc, getDoc, collection, getDocs, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // ตั้งค่า Firebase จากโปรเจกต์ depot-working-hours
+    // ตั้งค่า Firebase & Google Sheets Web App API
     const firebaseConfig = {
       apiKey: "AIzaSyDzDPUCfYY6r4xicO0_ttHlzGUwMZe2k00",
       authDomain: "depot-working-hours.firebaseapp.com",
@@ -346,30 +346,27 @@
       appId: "1:473177044955:web:496a8e58e957f7ff9e99fe"
     };
 
+    const SHEET_API_URL = "https://script.google.com/macros/s/AKfycby1cqTfPZa4yWOL3DHXdFCKCMqPw3EfofG9xbRfr6NCyTaS0rz47yvQ17PqXtwKoVk/exec";
+
+    const ALL_DEPOTS = [
+      "คลังแม่กลอง", "คลังชุมพร", "คลังขอนแก่น", "คลังลำปาง",
+      "คลังหนองแค", "คลังปักธงชัย", "คลังพิษณุโลก", "คลังนครสวรรค์", "คลังสุรินทร์"
+    ];
+
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
 
-    // State หลักของแอป
     let currentUser = null;
-    let userRoleData = null; // { role, depots: [], can_edit: bool }
-    let adjustmentsMap = {}; // key: `${empId}_${date}`
+    let userRoleData = null;
+    let attendanceData = []; // ข้อมูลจริงจาก Google Sheets API
+    let adjustmentsMap = {}; // ข้อมูลการแก้ไขจาก Firestore
     let activeEditContext = null;
 
-    // ข้อมูลตัวอย่างตั้งต้น (สามารถสลับมาดึงจาก Google Sheets CSV ได้ในอนาคต)
-    const ALL_DEPOTS = ["คลังพิษณุโลก", "คลังขอนแก่น", "คลังนครราชสีมา", "คลังสุราษฎร์ธานี"];
-    const RAW_ATTENDANCE = [
-      { empId: "EMP001", name: "สมชาย ใจดี", position: "พนักงานคลังสินค้า", depot: "คลังพิษณุโลก", date: "2026-12-01", inTime: "08:00", outTime: "17:00" },
-      { empId: "EMP001", name: "สมชาย ใจดี", position: "พนักงานคลังสินค้า", depot: "คลังพิษณุโลก", date: "2026-12-02", inTime: "08:00", outTime: "21:30" }, // เกิน 12 ชม.
-      { empId: "EMP001", name: "สมชาย ใจดี", position: "พนักงานคลังสินค้า", depot: "คลังพิษณุโลก", date: "2026-12-03", inTime: "08:00", outTime: "" }, // ขาดเวลาออก
-      { empId: "EMP002", name: "วิภาดา รักงาน", position: "เจ้าหน้าที่จัดส่ง", depot: "คลังพิษณุโลก", date: "2026-12-01", inTime: "20:00", outTime: "06:00" }, // ข้ามวัน 10 ชม. (ปกติ 8 + OT 2)
-      { empId: "EMP002", name: "วิภาดา รักงาน", position: "เจ้าหน้าที่จัดส่ง", depot: "คลังพิษณุโลก", date: "2026-12-02", inTime: "08:00", outTime: "16:00" },
-      { empId: "EMP003", name: "กิตติพงษ์ แข็งแรง", position: "หัวหน้าคลัง", depot: "คลังขอนแก่น", date: "2026-12-01", inTime: "07:30", outTime: "19:30" }, // 12 ชม. เป๊ะ
-      { empId: "EMP003", name: "กิตติพงษ์ แข็งแรง", position: "หัวหน้าคลัง", depot: "คลังขอนแก่น", date: "2026-12-02", inTime: "07:30", outTime: "21:00" }  // เกิน 12 ชม.
-    ];
+    // ฟังก์ชันเปรียบเทียบชื่อคลัง (รองรับทั้ง "พิษณุโลก" และ "คลังพิษณุโลก")
+    const normalizeDepot = (name) => String(name || "").replace(/^คลัง/, "").trim();
 
-    // Strict Pairing Engine: ไม่ตัดพักเที่ยง, ข้ามวันนับเข้าวันที่เริ่ม In, เพดาน 8 + 4 = 12 ชม.
     function calculateStrictHours(inTime, outTime) {
       if (!inTime || !outTime) {
         return { total: 0, normal: 0, ot: 0, status: "missing", label: "ขาดเวลา" };
@@ -378,7 +375,7 @@
       const [outH, outM] = outTime.split(":").map(Number);
       let startMins = inH * 60 + inM;
       let endMins = outH * 60 + outM;
-      if (endMins < startMins) endMins += 24 * 60; // กะข้ามวัน
+      if (endMins < startMins) endMins += 24 * 60;
 
       const rawHours = (endMins - startMins) / 60;
       const cappedTotal = Math.min(rawHours, 12);
@@ -399,7 +396,13 @@
       setTimeout(() => el.classList.add("hidden"), 3200);
     }
 
-    // 1. ระบบ Authentication & ตรวจสอบสิทธิ์จาก Firestore user_roles
+    function setLoading(isLoading, text = "กำลังดึงข้อมูลจาก Google Sheets และ Firestore...") {
+      const bar = document.getElementById("loading-bar");
+      document.getElementById("loading-text").textContent = text;
+      bar.classList.toggle("hidden", !isLoading);
+    }
+
+    // 1. ระบบ Authentication
     document.getElementById("btn-login-google").addEventListener("click", async () => {
       try {
         await signInWithPopup(auth, provider);
@@ -434,11 +437,9 @@
       const emailKey = user.email.toLowerCase();
 
       try {
-        const roleRef = doc(db, "user_roles", emailKey);
-        const roleSnap = await getDoc(roleRef);
-
+        const roleSnap = await getDoc(doc(db, "user_roles", emailKey));
         if (!roleSnap.exists()) {
-          errBox.innerHTML = `<b>ไม่มีสิทธิ์เข้าใช้งาน:</b> อีเมล <code>${emailKey}</code> ยังไม่ได้รับการอนุมัติในระบบ (<code>user_roles</code>) กรุณาติดต่อผู้ดูแลระบบ`;
+          errBox.innerHTML = `<b>ไม่มีสิทธิ์เข้าใช้งาน:</b> อีเมล <code>${emailKey}</code> ยังไม่ได้รับการอนุมัติในระบบ (<code>user_roles</code>)`;
           errBox.classList.remove("hidden");
           btnLogoutDenied.classList.remove("hidden");
           return;
@@ -450,13 +451,12 @@
           `${(userRoleData.role || "user").toUpperCase()} • ${userRoleData.can_edit ? "แก้ไขได้" : "ดูอย่างเดียว"}`;
 
         populateDepotFilter();
-        await loadAdjustmentsFromFirestore();
-
         authScreen.classList.add("hidden");
         appScreen.classList.remove("hidden");
-        renderDashboard();
+
+        await loadAllData();
       } catch (err) {
-        errBox.innerHTML = `<b>เกิดข้อผิดพลาดในการอ่านสิทธิ์:</b> ${err.message}<br><small>กรุณาตรวจสอบว่าได้กด Publish กฎในแท็บ Firestore Rules แล้ว</small>`;
+        errBox.innerHTML = `<b>เกิดข้อผิดพลาดในการอ่านสิทธิ์:</b> ${err.message}`;
         errBox.classList.remove("hidden");
         btnLogoutDenied.classList.remove("hidden");
       }
@@ -472,44 +472,62 @@
         select.innerHTML += `<option value="ALL">ทุกคลังสินค้า (${ALL_DEPOTS.length} คลัง)</option>`;
         ALL_DEPOTS.forEach(d => select.innerHTML += `<option value="${d}">${d}</option>`);
       } else {
-        allowed.forEach(d => select.innerHTML += `<option value="${d}">${d}</option>`);
+        allowed.forEach(d => {
+          const label = d.startsWith("คลัง") ? d : `คลัง${d}`;
+          select.innerHTML += `<option value="${label}">${label}</option>`;
+        });
       }
     }
 
-    // 2. โหลดข้อมูลการแก้ไขที่บันทึกไว้ใน Firestore (Collection: adjustments)
-    async function loadAdjustmentsFromFirestore() {
-      adjustmentsMap = {};
+    // 2. โหลดข้อมูลจริงจาก Google Sheets API + Firestore
+    async function loadAllData() {
+      const selectedMonth = document.getElementById("filter-month").value;
+      setLoading(true, `กำลังดึงข้อมูลเดือน ${selectedMonth} จาก Google Sheets และ Firestore...`);
+
       try {
-        const snap = await getDocs(collection(db, "adjustments"));
-        snap.forEach(docSnap => {
+        const [sheetRes, adjSnap] = await Promise.all([
+          fetch(`${SHEET_API_URL}?month=${encodeURIComponent(selectedMonth)}&depot=ALL`).then(r => r.json()),
+          getDocs(collection(db, "adjustments"))
+        ]);
+
+        if (!sheetRes.ok) {
+          throw new Error(sheetRes.error || "ไม่สามารถอ่านข้อมูลจาก Google Sheets ได้");
+        }
+
+        attendanceData = sheetRes.data || [];
+        adjustmentsMap = {};
+        adjSnap.forEach(docSnap => {
           adjustmentsMap[docSnap.id] = docSnap.data();
         });
+
+        renderDashboard();
+        showToast(`โหลดข้อมูลสำเร็จ (${attendanceData.length} รายการ)`);
       } catch (err) {
-        console.warn("โหลด adjustments:", err.message);
+        console.error(err);
+        showToast("โหลดข้อมูลไม่สำเร็จ: " + err.message);
+      } finally {
+        setLoading(false);
       }
     }
 
-    // 3. แสดงผล Dashboard, KPI, SVG Chart และตาราง 01-31
+    // 3. แสดงผล Dashboard
     function renderDashboard() {
       const selectedDepot = document.getElementById("filter-depot").value;
-      const selectedMonth = document.getElementById("filter-month").value; // YYYY-MM
       const searchText = document.getElementById("filter-search").value.trim().toLowerCase();
-      const allowedDepots = userRoleData.depots || [];
-      const isAllAllowed = allowedDepots.includes("ALL");
+      const allowedDepots = (userRoleData.depots || []).map(normalizeDepot);
+      const isAllAllowed = (userRoleData.depots || []).includes("ALL");
 
-      // กรองข้อมูลตามสิทธิ์และตัวกรอง
-      const filtered = RAW_ATTENDANCE.filter(r => {
-        if (!isAllAllowed && !allowedDepots.includes(r.depot)) return false;
-        if (selectedDepot !== "ALL" && r.depot !== selectedDepot) return false;
-        if (selectedMonth && !r.date.startsWith(selectedMonth)) return false;
+      const filtered = attendanceData.filter(r => {
+        const normRowDepot = normalizeDepot(r.depot);
+        if (!isAllAllowed && !allowedDepots.includes(normRowDepot)) return false;
+        if (selectedDepot !== "ALL" && normRowDepot !== normalizeDepot(selectedDepot)) return false;
         if (searchText && !`${r.empId} ${r.name} ${r.position}`.toLowerCase().includes(searchText)) return false;
         return true;
       });
 
-      // จัดกลุ่มตามพนักงาน
       const empMap = {};
       let totalNormal = 0, totalOt = 0, alertCount = 0;
-      const dailyStats = {}; // day (1..31) -> { normal, ot }
+      const dailyStats = {};
 
       filtered.forEach(r => {
         const adjKey = `${r.empId}_${r.date}`;
@@ -533,8 +551,7 @@
         empMap[r.empId].days[dayNum] = { ...r, inTime, outTime, calc, adj };
       });
 
-      // อัปเดต KPI
-      const emps = Object.values(empMap);
+      const emps = Object.values(empMap).sort((a, b) => a.empId.localeCompare(b.empId));
       document.getElementById("kpi-emps").textContent = emps.length;
       document.getElementById("kpi-normal").textContent = totalNormal.toFixed(1);
       document.getElementById("kpi-ot").textContent = totalOt.toFixed(1);
@@ -578,7 +595,7 @@
       thead.innerHTML = headHtml;
 
       if (emps.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="32" style="padding: 32px; color: var(--text-muted);">ไม่พบข้อมูลในช่วงเวลาหรือคลังที่เลือก</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="32" style="padding: 32px; color: var(--text-muted);">ไม่พบข้อมูลในช่วงเดือนหรือคลังที่เลือก</td></tr>`;
         return;
       }
 
@@ -597,15 +614,14 @@
         return row + `</tr>`;
       }).join("");
 
-      // ผูก Event คลิกเปิด Slide-Over Drawer
       tbody.querySelectorAll(".cell-badge").forEach(el => {
         el.addEventListener("click", () => openDrawer(el.dataset.emp, el.dataset.date));
       });
     }
 
-    // 4. Slide-Over Drawer และการบันทึกลง Firestore
+    // 4. Slide-Over Drawer
     function openDrawer(empId, date) {
-      const raw = RAW_ATTENDANCE.find(r => r.empId === empId && r.date === date);
+      const raw = attendanceData.find(r => r.empId === empId && r.date === date);
       if (!raw) return;
       const adjKey = `${empId}_${date}`;
       const adj = adjustmentsMap[adjKey];
@@ -674,14 +690,10 @@
     });
 
     // Event ตัวกรอง
-    ["filter-depot", "filter-month", "filter-search"].forEach(id => {
-      document.getElementById(id).addEventListener("input", renderDashboard);
-    });
-    document.getElementById("btn-refresh").addEventListener("click", async () => {
-      await loadAdjustmentsFromFirestore();
-      renderDashboard();
-      showToast("อัปเดตข้อมูลล่าสุดจาก Firestore แล้ว");
-    });
+    document.getElementById("filter-month").addEventListener("change", loadAllData);
+    document.getElementById("filter-depot").addEventListener("change", renderDashboard);
+    document.getElementById("filter-search").addEventListener("input", renderDashboard);
+    document.getElementById("btn-refresh").addEventListener("click", loadAllData);
   </script>
 </body>
 </html>
