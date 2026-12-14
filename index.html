@@ -9,22 +9,24 @@
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f1f5f9;
+      --bg: #f4f7fe;
       --surface: #ffffff;
-      --border: #e2e8f0;
-      --primary: #059669;
-      --primary-hover: #047857;
-      --primary-soft: #d1fae5;
-      --text: #0f172a;
+      --border: #edf2f7;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-soft: #eff6ff;
+      --green: #10b981;
+      --green-soft: #ecfdf5;
+      --amber: #f59e0b;
+      --amber-soft: #fffbeb;
+      --rose: #f43f5e;
+      --rose-soft: #fff1f2;
+      --purple: #8b5cf6;
+      --text: #1e293b;
       --text-muted: #64748b;
-      --danger: #dc2626;
-      --danger-soft: #fee2e2;
-      --warning: #d97706;
-      --warning-soft: #fef3c7;
-      --info: #0284c7;
-      --info-soft: #e0f2fe;
-      --radius: 16px;
-      --shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Prompt', sans-serif; }
@@ -33,376 +35,537 @@
 
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: var(--radius-lg);
       box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,0.8);
     }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      height: 44px; padding: 0 18px; border-radius: 12px; border: none; cursor: pointer;
-      font-size: 15px; font-weight: 600; transition: all 0.16s ease; white-space: nowrap;
+      height: 44px; padding: 0 18px; border-radius: 14px; border: none; cursor: pointer;
+      font-size: 14px; font-weight: 600; transition: all 0.18s ease; white-space: nowrap;
     }
-    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 6px 16px rgba(59, 130, 246, 0.25); }
     .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
-    .btn-outline { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
-    .btn-outline:hover { border-color: var(--primary); color: var(--primary); background: #f8fafc; }
-    .btn-sm { height: 36px; padding: 0 14px; font-size: 13px; border-radius: 10px; }
+    .btn-outline { background: #fff; color: var(--text); border: 1.5px solid #e2e8f0; }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-sm { height: 34px; padding: 0 12px; font-size: 13px; border-radius: 10px; }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 
     /* Auth Screen */
-    #auth-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; background: linear-gradient(135deg, #ecfdf5 0%, #f1f5f9 100%); }
-    .auth-card { width: 100%; max-width: 420px; padding: 44px 32px; text-align: center; }
-    .logo-badge {
-      width: 68px; height: 68px; border-radius: 20px; background: linear-gradient(135deg, #10b981, #047857);
-      color: #fff; display: flex; align-items: center; justify-content: center;
-      font-size: 30px; margin: 0 auto 20px; box-shadow: 0 10px 24px rgba(5, 150, 105, 0.25);
+    #auth-screen {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
+      background: radial-gradient(circle at top left, #e0f2fe 0%, #f4f7fe 50%, #ecfdf5 100%);
     }
-    .auth-card h1 { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
-    .auth-card p { font-size: 15px; color: var(--text-muted); margin-bottom: 28px; }
-    .btn-google { width: 100%; height: 50px; font-size: 16px; background: #fff; border: 1.5px solid #cbd5e1; color: var(--text); }
+    .auth-card { width: 100%; max-width: 420px; padding: 44px 32px; text-align: center; }
+    .logo-mark {
+      width: 58px; height: 58px; border-radius: 18px;
+      background: linear-gradient(135deg, #38bdf8, #3b82f6, #10b981);
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-size: 26px; font-weight: 700; margin: 0 auto 18px;
+      box-shadow: 0 12px 24px rgba(59, 130, 246, 0.28);
+    }
+    .auth-card h1 { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+    .auth-card p { font-size: 14px; color: var(--text-muted); margin-bottom: 28px; }
+    .btn-google { width: 100%; height: 50px; font-size: 15px; background: #fff; border: 1.5px solid #e2e8f0; color: var(--text); }
     .btn-google:hover { background: #f8fafc; border-color: var(--primary); }
 
-    /* Full-Width App Container */
-    #app-screen { width: 100%; max-width: 100%; margin: 0 auto; padding: 14px 18px 28px; }
+    /* App Layout (Sidebar + Main) */
+    #app-screen { display: flex; min-height: 100vh; padding: 16px; gap: 20px; }
 
-    /* Top Bar */
-    .topbar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 14px; padding: 12px 20px; margin-bottom: 14px;
+    /* Left Sidebar */
+    .sidebar {
+      width: 230px; flex-shrink: 0; background: #fff; border-radius: 24px;
+      box-shadow: var(--shadow); padding: 24px 16px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: sticky; top: 16px; height: calc(100vh - 32px);
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-icon {
-      width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, #10b981, #047857);
-      color: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700;
+    .side-brand { display: flex; align-items: center; gap: 12px; padding: 0 10px 24px; }
+    .side-logo {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, #38bdf8, #3b82f6, #10b981);
+      color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px;
     }
-    .brand-text h2 { font-size: 19px; font-weight: 700; line-height: 1.2; }
-    .brand-text span { font-size: 13px; color: var(--text-muted); }
+    .side-brand h2 { font-size: 19px; font-weight: 700; color: var(--text); }
 
-    /* Segmented Tabs */
-    .nav-tabs {
-      display: inline-flex; background: #f1f5f9; padding: 4px; border-radius: 14px; gap: 4px; flex-wrap: wrap;
+    .side-nav { display: flex; flex-direction: column; gap: 6px; }
+    .nav-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 14px; border-radius: 14px; border: none; background: transparent;
+      color: var(--text-muted); font-size: 15px; font-weight: 500; cursor: pointer;
+      transition: all 0.16s; text-align: left; width: 100%;
     }
-    .tab-btn {
-      height: 40px; padding: 0 16px; border-radius: 10px; border: none;
-      background: transparent; color: var(--text-muted); font-size: 15px; font-weight: 600;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.16s;
-    }
-    .tab-btn:hover { color: var(--text); }
-    .tab-btn.active { background: #fff; color: var(--primary-hover); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08); }
-    .tab-badge { padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--danger); color: #fff; }
-    .tab-badge-green { padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--primary); color: #fff; }
+    .nav-item:hover { background: #f8fafc; color: var(--text); }
+    .nav-item.active { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+    .nav-left { display: flex; align-items: center; gap: 10px; }
+    .nav-badge { padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--rose); color: #fff; }
+    .nav-badge-green { padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--green); color: #fff; }
 
-    .user-panel { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .role-pill { padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--primary-soft); color: var(--primary-hover); }
-    .user-email { font-size: 14px; color: var(--text-muted); font-weight: 500; }
+    .side-footer { padding: 14px 10px 0; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-muted); }
 
-    /* Filter Bar */
-    .filter-bar {
-      display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px;
-      padding: 14px 20px; margin-bottom: 14px;
+    /* Main Content */
+    .main-area { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+
+    /* Top Search & Profile Bar */
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .search-pill {
+      display: flex; align-items: center; gap: 10px; background: #fff;
+      padding: 0 18px; height: 46px; border-radius: 999px; box-shadow: var(--shadow);
+      width: 100%; max-width: 420px;
     }
-    .filter-group { display: flex; flex-direction: column; gap: 4px; min-width: 180px; }
-    .filter-group label { font-size: 13px; font-weight: 600; color: var(--text-muted); }
-    .filter-group select, .filter-group input {
-      height: 44px; padding: 0 14px; border-radius: 11px; border: 1.5px solid #cbd5e1;
-      background: #fff; font-size: 15px; color: var(--text); outline: none;
+    .search-pill input { border: none; outline: none; width: 100%; font-size: 14px; color: var(--text); background: transparent; }
+
+    .top-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .user-chip {
+      display: flex; align-items: center; gap: 10px; background: #fff;
+      padding: 6px 14px 6px 8px; border-radius: 999px; box-shadow: var(--shadow);
     }
-    .filter-group select:focus, .filter-group input:focus { border-color: var(--primary); }
+    .avatar {
+      width: 34px; height: 34px; border-radius: 50%; background: var(--primary-soft);
+      color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;
+    }
+
+    /* Greeting & Filters Row */
+    .hero-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+    .hero-text h1 { font-size: 24px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .hero-text p { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+
+    .filter-pills { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pill-input {
+      height: 42px; padding: 0 16px; border-radius: 999px; border: 1px solid #e2e8f0;
+      background: #fff; font-size: 14px; font-weight: 500; color: var(--text);
+      outline: none; box-shadow: var(--shadow); cursor: pointer;
+    }
+    .pill-input:focus { border-color: var(--primary); }
 
     /* Loading */
     .loading-bar {
-      padding: 12px 18px; margin-bottom: 14px; border-radius: 12px;
-      background: var(--info-soft); color: var(--info); font-size: 15px; font-weight: 600;
-      display: flex; align-items: center; gap: 10px;
+      padding: 12px 18px; border-radius: 14px; background: var(--primary-soft); color: var(--primary);
+      font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 10px;
     }
-    .spinner { width: 18px; height: 18px; border: 3px solid rgba(2,132,199,0.25); border-top-color: var(--info); border-radius: 50%; animation: spin 0.8s linear infinite; }
+    .spinner { width: 18px; height: 18px; border: 3px solid rgba(59,130,246,0.25); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* KPI Grid */
-    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 14px; }
-    @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-    .kpi-card { padding: 18px 22px; display: flex; flex-direction: column; gap: 4px; }
-    .kpi-label { font-size: 14px; font-weight: 600; color: var(--text-muted); }
-    .kpi-value { font-size: 34px; font-weight: 700; color: var(--text); line-height: 1.1; }
-    .kpi-card.alert { border-color: #fecaca; background: linear-gradient(135deg, #fff 60%, #fef2f2 100%); cursor: pointer; transition: transform 0.15s; }
-    .kpi-card.alert:hover { transform: translateY(-2px); }
-    .kpi-card.alert .kpi-value { color: var(--danger); }
+    /* 4 Pastel KPI Cards */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .kpi-card {
+      padding: 20px; border-radius: var(--radius-lg); box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 12px; position: relative; transition: transform 0.16s;
+    }
+    .kpi-card:hover { transform: translateY(-2px); }
+    .kpi-blue { background: linear-gradient(135deg, #eff6ff 0%, #ffffff 75%); }
+    .kpi-green { background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 75%); }
+    .kpi-amber { background: linear-gradient(135deg, #fffbeb 0%, #ffffff 75%); }
+    .kpi-rose { background: linear-gradient(135deg, #fff1f2 0%, #ffffff 75%); cursor: pointer; }
 
-    /* Sections */
-    .section-card { padding: 18px 20px; margin-bottom: 14px; }
-    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px; }
+    .kpi-top { display: flex; justify-content: space-between; align-items: center; }
+    .kpi-icon {
+      width: 42px; height: 42px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 20px;
+    }
+    .kpi-blue .kpi-icon { background: #dbeafe; color: #2563eb; }
+    .kpi-green .kpi-icon { background: #d1fae5; color: #059669; }
+    .kpi-amber .kpi-icon { background: #fef3c7; color: #d97706; }
+    .kpi-rose .kpi-icon { background: #ffe4e6; color: #e11d48; }
+
+    .kpi-label { font-size: 14px; color: var(--text-muted); font-weight: 500; }
+    .kpi-value { font-size: 32px; font-weight: 700; color: var(--text); line-height: 1.1; }
+    .kpi-tag {
+      display: inline-flex; align-items: center; gap: 4px; width: fit-content;
+      padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    }
+    .kpi-blue .kpi-tag { background: #dbeafe; color: #1d4ed8; }
+    .kpi-green .kpi-tag { background: #d1fae5; color: #047857; }
+    .kpi-amber .kpi-tag { background: #fef3c7; color: #b45309; }
+    .kpi-rose .kpi-tag { background: #ffe4e6; color: #be123c; }
+
+    /* Dashboard 2-Column Grid */
+    .dash-grid { display: grid; grid-template-columns: 2.1fr 1fr; gap: 18px; align-items: start; }
+    .dash-col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+
+    .section-card { padding: 22px; }
+    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
     .section-header h3 { font-size: 17px; font-weight: 700; }
-    .legend { display: flex; gap: 14px; font-size: 13px; color: var(--text-muted); flex-wrap: wrap; }
-    .legend-dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; margin-right: 5px; vertical-align: middle; }
+    .section-link { font-size: 13px; font-weight: 600; color: var(--primary); cursor: pointer; background: none; border: none; }
+
+    /* Donut Legend */
+    .donut-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .donut-legend { width: 100%; display: flex; flex-direction: column; gap: 10px; }
+    .donut-row { display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 8px; }
+
+    /* Recent Activity List */
+    .activity-list { display: flex; flex-direction: column; gap: 12px; }
+    .activity-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; }
+    .act-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .act-icon {
+      width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 16px;
+      background: var(--green-soft); color: var(--green);
+    }
+    .act-title { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .act-sub { font-size: 12px; color: var(--text-muted); }
+    .act-val { font-size: 14px; font-weight: 700; color: var(--green); white-space: nowrap; }
+
+    /* Tables */
+    .table-wrapper { width: 100%; overflow-x: auto; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .data-table th, .data-table td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    .data-table th { color: var(--text-muted); font-size: 13px; font-weight: 600; white-space: nowrap; }
+    .data-table tbody tr:hover td { background: #f8fafc; }
 
     /* Full-Width Matrix Table */
-    .table-wrapper { width: 100%; overflow-x: auto; }
     #matrix-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
-    @media (max-width: 1150px) { #matrix-table { min-width: 1150px; } }
-    #matrix-table th, #matrix-table td {
-      padding: 6px 2px; text-align: center; border-bottom: 1px solid #f1f5f9; vertical-align: middle;
-    }
-    #matrix-table th { background: #f8fafc; color: var(--text-muted); font-size: 12px; font-weight: 600; }
-    #matrix-table tbody tr:hover td { background: #f8fafc; }
+    @media (max-width: 1200px) { #matrix-table { min-width: 1100px; } }
+    #matrix-table th, #matrix-table td { padding: 6px 2px; text-align: center; border-bottom: 1px solid var(--border); }
+    #matrix-table th { color: var(--text-muted); font-size: 12px; font-weight: 600; background: #f8fafc; }
     #matrix-table th.emp-col, #matrix-table td.emp-col {
-      width: 210px; text-align: left; padding: 8px 10px; border-right: 1px solid #e2e8f0;
+      width: 200px; text-align: left; padding: 8px 10px; border-right: 1px solid var(--border);
       overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
 
     .cell-stack { display: flex; flex-direction: column; gap: 3px; align-items: center; }
     .cell-badge {
       display: flex; align-items: center; justify-content: center;
-      width: 100%; max-width: 44px; height: 28px; padding: 0 2px; border-radius: 7px;
+      width: 100%; max-width: 42px; height: 28px; border-radius: 8px;
       cursor: pointer; font-size: 11px; font-weight: 600; transition: transform 0.12s;
-      white-space: nowrap; overflow: hidden;
     }
-    .cell-badge:hover { transform: scale(1.12); box-shadow: 0 3px 8px rgba(0,0,0,0.12); z-index: 5; }
-    .st-normal { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
-    .st-ot { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
-    .st-over { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
-    .st-missing { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
-    .st-confirmed { background: #dcfce7; color: #15803d; border: 2px solid #22c55e; }
+    .cell-badge:hover { transform: scale(1.12); box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    .st-normal { background: #ecfdf5; color: #059669; }
+    .st-ot { background: #eff6ff; color: #2563eb; }
+    .st-over { background: #fff1f2; color: #e11d48; }
+    .st-missing { background: #fffbeb; color: #d97706; }
+    .st-confirmed { background: #dcfce7; color: #15803d; border: 1.5px solid #22c55e; }
 
-    /* Verification & History Pages */
-    .signoff-card { padding: 20px 24px; margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
-    .progress-bar-bg { width: 100%; max-width: 420px; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 8px; }
-    .progress-bar-fill { height: 100%; background: var(--primary); transition: width 0.3s ease; }
+    .flag-tag { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
 
-    .depot-status-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; width: 100%; }
-    .depot-status-item { padding: 12px 14px; border-radius: 12px; background: #f8fafc; border: 1.5px solid var(--border); display: flex; flex-direction: column; gap: 3px; font-size: 14px; }
-    .depot-status-item.done { border-color: #22c55e; background: #f0fdf4; }
+    /* Verification Sign-off */
+    .signoff-card { padding: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .progress-bar-bg { width: 100%; max-width: 380px; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #10b981); transition: width 0.3s; }
+    .depot-status-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; width: 100%; }
+    .depot-status-item { padding: 12px 14px; border-radius: 14px; background: #f8fafc; border: 1px solid var(--border); font-size: 13px; }
+    .depot-status-item.done { background: var(--green-soft); border-color: #a7f3d0; }
 
     .pill-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-    .pill-btn { height: 36px; padding: 0 15px; border-radius: 999px; border: 1.5px solid var(--border); background: #fff; color: var(--text-muted); font-size: 14px; font-weight: 500; cursor: pointer; }
+    .pill-btn { height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid #e2e8f0; background: #fff; color: var(--text-muted); font-size: 13px; font-weight: 500; cursor: pointer; }
     .pill-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
 
-    .data-table { width: 100%; border-collapse: collapse; font-size: 15px; }
-    .data-table th, .data-table td { text-align: left; padding: 12px 10px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
-    .data-table th { background: #f8fafc; color: var(--text-muted); font-size: 13px; font-weight: 600; white-space: nowrap; }
-    .data-table tbody tr:hover td { background: #f8fafc; }
-    .flag-tag { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; }
-
     /* Drawer */
-    .drawer-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.35); backdrop-filter: blur(4px); z-index: 50; display: flex; justify-content: flex-end; }
-    .drawer { width: 100%; max-width: 460px; height: 100%; background: #fff; padding: 24px; overflow-y: auto; box-shadow: -10px 0 36px rgba(0,0,0,0.15); display: flex; flex-direction: column; gap: 16px; }
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.3); backdrop-filter: blur(4px); z-index: 50; display: flex; justify-content: flex-end; }
+    .drawer { width: 100%; max-width: 440px; height: 100%; background: #fff; padding: 26px; overflow-y: auto; box-shadow: -12px 0 36px rgba(0,0,0,0.12); display: flex; flex-direction: column; gap: 16px; }
     .drawer-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
-    .info-box { background: #f8fafc; border-radius: 12px; padding: 14px; font-size: 15px; display: flex; flex-direction: column; gap: 6px; }
-    .logs-box { background: #f1f5f9; border-radius: 10px; padding: 10px 14px; font-size: 14px; font-family: monospace; color: #334155; max-height: 130px; overflow-y: auto; line-height: 1.6; }
+    .info-box { background: #f8fafc; border-radius: 14px; padding: 14px; font-size: 14px; display: flex; flex-direction: column; gap: 6px; }
+    .logs-box { background: #f1f5f9; border-radius: 12px; padding: 10px 14px; font-size: 13px; font-family: monospace; color: #334155; max-height: 130px; overflow-y: auto; line-height: 1.6; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .form-field { display: flex; flex-direction: column; gap: 5px; }
     .form-field label { font-size: 13px; font-weight: 600; color: var(--text-muted); }
-    .form-field input, .form-field textarea { padding: 10px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 15px; color: var(--text); }
-    .toast { position: fixed; bottom: 24px; right: 24px; padding: 12px 20px; border-radius: 12px; background: #0f172a; color: #fff; font-size: 15px; font-weight: 500; box-shadow: 0 10px 28px rgba(0,0,0,0.22); z-index: 100; }
+    .form-field input, .form-field textarea { padding: 10px 12px; border-radius: 12px; border: 1.5px solid #e2e8f0; font-size: 14px; color: var(--text); }
+    .toast { position: fixed; bottom: 24px; right: 24px; padding: 12px 20px; border-radius: 14px; background: #1e293b; color: #fff; font-size: 14px; font-weight: 500; box-shadow: 0 10px 28px rgba(0,0,0,0.2); z-index: 100; }
+
+    @media (max-width: 1024px) {
+      #app-screen { flex-direction: column; }
+      .sidebar { width: 100%; height: auto; position: static; padding: 14px; }
+      .side-nav { flex-direction: row; overflow-x: auto; }
+      .nav-item { width: auto; white-space: nowrap; }
+      .side-footer { display: none; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .dash-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
 
-  <!-- 1. หน้าจอเข้าสู่ระบบ -->
+  <!-- 1. หน้าเข้าสู่ระบบ -->
   <div id="auth-screen">
     <div class="card auth-card">
-      <div class="logo-badge">⏱</div>
+      <div class="logo-mark">DW</div>
       <h1>ชั่วโมงทำงานคลังสินค้า</h1>
       <p>เข้าสู่ระบบด้วยบัญชี Google ของบริษัท</p>
       <button id="btn-login-google" class="btn btn-google">
-        <svg width="22" height="22" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+        <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
         เข้าสู่ระบบด้วย Google
       </button>
-      <div id="auth-error" class="hidden" style="margin-top: 16px; padding: 12px; border-radius: 10px; background: var(--danger-soft); color: var(--danger); font-size: 14px; text-align: left;"></div>
+      <div id="auth-error" class="hidden" style="margin-top: 16px; padding: 12px; border-radius: 12px; background: var(--rose-soft); color: var(--rose); font-size: 13px; text-align: left;"></div>
       <button id="btn-logout-denied" class="btn btn-outline hidden" style="margin-top: 10px; width: 100%;">เปลี่ยนบัญชี</button>
     </div>
   </div>
 
-  <!-- 2. หน้าจอหลัก -->
+  <!-- 2. หน้าหลัก (Sidebar + Main) -->
   <div id="app-screen" class="hidden">
-    <header class="card topbar">
-      <div class="brand">
-        <div class="brand-icon">DW</div>
-        <div class="brand-text">
-          <h2>ชั่วโมงทำงานคลังสินค้า</h2>
-          <span id="ui-sync-time">อัปเดตล่าสุด: -</span>
+    <!-- Sidebar ซ้าย -->
+    <aside class="sidebar">
+      <div>
+        <div class="side-brand">
+          <div class="side-logo">DW</div>
+          <h2>DepotHours</h2>
         </div>
+        <nav class="side-nav">
+          <button class="nav-item active" data-tab="dashboard">
+            <span class="nav-left"><span>🏠</span> ภาพรวม</span>
+          </button>
+          <button class="nav-item" data-tab="matrix">
+            <span class="nav-left"><span>📅</span> ตารางรายเดือน</span>
+          </button>
+          <button class="nav-item" data-tab="verify">
+            <span class="nav-left"><span>✅</span> รอตรวจสอบ</span>
+            <span id="tab-alert-badge" class="nav-badge hidden">0</span>
+          </button>
+          <button class="nav-item" data-tab="history">
+            <span class="nav-left"><span>📜</span> ประวัติการยืนยัน</span>
+            <span id="tab-history-badge" class="nav-badge-green hidden">0</span>
+          </button>
+        </nav>
       </div>
+      <div class="side-footer">
+        <div id="ui-sync-time">อัปเดตล่าสุด: -</div>
+      </div>
+    </aside>
 
-      <div class="nav-tabs">
-        <button class="tab-btn active" data-tab="dashboard">📊 ภาพรวม</button>
-        <button class="tab-btn" data-tab="verify">
-          ✅ รอตรวจสอบ
-          <span id="tab-alert-badge" class="tab-badge hidden">0</span>
-        </button>
-        <button class="tab-btn" data-tab="history">
-          📜 ประวัติการยืนยัน
-          <span id="tab-history-badge" class="tab-badge-green hidden">0</span>
-        </button>
-      </div>
-
-      <div class="user-panel">
-        <span id="ui-role-badge" class="role-pill">ADMIN</span>
-        <span id="ui-user-email" class="user-email">-</span>
-        <button id="btn-logout" class="btn btn-outline btn-sm">ออก</button>
-      </div>
-    </header>
-
-    <!-- ตัวกรอง -->
-    <section class="card filter-bar">
-      <div class="filter-group">
-        <label>คลังสินค้า</label>
-        <select id="filter-depot"></select>
-      </div>
-      <div class="filter-group">
-        <label>เดือน / ปี</label>
-        <input type="month" id="filter-month" value="2026-08" />
-      </div>
-      <div class="filter-group" style="flex: 1; min-width: 220px;">
-        <label>ค้นหาพนักงาน / ผู้ยืนยัน</label>
-        <input type="text" id="filter-search" placeholder="รหัส, ชื่อ หรือ อีเมล..." />
-      </div>
-      <button id="btn-refresh" class="btn btn-primary">รีเฟรช</button>
-    </section>
-
-    <div id="loading-bar" class="loading-bar hidden">
-      <div class="spinner"></div>
-      <span id="loading-text">กำลังโหลดข้อมูล...</span>
-    </div>
-
-    <!-- TAB 1: ภาพรวม -->
-    <div id="view-dashboard">
-      <section class="kpi-grid">
-        <div class="card kpi-card">
-          <div class="kpi-label">พนักงาน</div>
-          <div class="kpi-value" id="kpi-emps">0</div>
+    <!-- พื้นที่เนื้อหาหลัก -->
+    <main class="main-area">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="search-pill">
+          <span>🔍</span>
+          <input type="text" id="filter-search" placeholder="ค้นหารหัสพนักงาน, ชื่อ, คลัง..." />
         </div>
-        <div class="card kpi-card">
-          <div class="kpi-label">เวลาปกติ (ชม.)</div>
-          <div class="kpi-value" id="kpi-normal">0.0</div>
-        </div>
-        <div class="card kpi-card">
-          <div class="kpi-label">OT (ชม.)</div>
-          <div class="kpi-value" id="kpi-ot">0.0</div>
-        </div>
-        <div class="card kpi-card alert" id="kpi-alert-card">
-          <div class="kpi-label">รอตรวจสอบ ↗</div>
-          <div class="kpi-value" id="kpi-alerts">0</div>
-        </div>
-      </section>
-
-      <section class="card section-card">
-        <div class="section-header">
-          <h3>สรุปรายวัน (ชม.)</h3>
-          <div class="legend">
-            <span><span class="legend-dot" style="background: #10b981;"></span>ปกติ</span>
-            <span><span class="legend-dot" style="background: #0284c7;"></span>OT</span>
+        <div class="top-right">
+          <div class="user-chip">
+            <div class="avatar" id="ui-avatar">U</div>
+            <div style="line-height:1.2;">
+              <div id="ui-user-email" style="font-size:13px; font-weight:600;">-</div>
+              <div id="ui-role-badge" style="font-size:11px; color:var(--primary); font-weight:600;">ADMIN</div>
+            </div>
           </div>
+          <button id="btn-logout" class="btn btn-outline btn-sm">ออก</button>
         </div>
-        <div id="svg-chart-container" style="width: 100%;"></div>
+      </header>
+
+      <!-- Greeting & Filters -->
+      <section class="hero-row">
+        <div class="hero-text">
+          <h1>☀️ ภาพรวมชั่วโมงทำงาน</h1>
+          <p>ติดตามชั่วโมงปกติ OT และยืนยันข้อมูลประจำเดือน</p>
+        </div>
+        <div class="filter-pills">
+          <select id="filter-depot" class="pill-input"></select>
+          <input type="month" id="filter-month" class="pill-input" value="2026-08" />
+          <button id="btn-refresh" class="btn btn-primary" style="height:42px; border-radius:999px;">รีเฟรช</button>
+        </div>
       </section>
 
-      <section class="card section-card">
-        <div class="section-header">
-          <h3>ตารางลงเวลารายเดือน</h3>
-          <div class="legend">
-            <span><span class="legend-dot" style="background: #fef3c7; border:1px solid #fcd34d;"></span>ขาดเวลา</span>
-            <span><span class="legend-dot" style="background: #fee2e2; border:1px solid #fca5a5;"></span>ข้ามวัน / เกิน 12 ชม.</span>
-            <span><span class="legend-dot" style="background: #dcfce7; border:2px solid #22c55e;"></span>ยืนยันแล้ว</span>
+      <div id="loading-bar" class="loading-bar hidden">
+        <div class="spinner"></div>
+        <span id="loading-text">กำลังโหลดข้อมูล...</span>
+      </div>
+
+      <!-- ================= TAB 1: ภาพรวม (Finora Style) ================= -->
+      <div id="view-dashboard" style="display:flex; flex-direction:column; gap:18px;">
+        <!-- 4 Pastel KPI Cards -->
+        <section class="kpi-grid">
+          <div class="kpi-card kpi-blue">
+            <div class="kpi-top"><div class="kpi-icon">👥</div><span style="color:#94a3b8;">›</span></div>
+            <div>
+              <div class="kpi-label">พนักงานทั้งหมด</div>
+              <div class="kpi-value" id="kpi-emps">0</div>
+            </div>
+            <span class="kpi-tag">เชื่อมข้อมูล HR</span>
           </div>
-        </div>
-        <div class="table-wrapper">
-          <table id="matrix-table">
-            <thead id="matrix-head"></thead>
-            <tbody id="matrix-body"></tbody>
-          </table>
-        </div>
-      </section>
-    </div>
 
-    <!-- TAB 2: ตรวจสอบ & ยืนยัน -->
-    <div id="view-verify" class="hidden">
-      <section class="card signoff-card" id="signoff-container"></section>
+          <div class="kpi-card kpi-green">
+            <div class="kpi-top"><div class="kpi-icon">⏱️</div><span style="color:#94a3b8;">›</span></div>
+            <div>
+              <div class="kpi-label">ชั่วโมงปกติรวม</div>
+              <div class="kpi-value" id="kpi-normal">0.0</div>
+            </div>
+            <span class="kpi-tag">≤ 8 ชม./วัน</span>
+          </div>
 
-      <section class="card section-card">
-        <div class="section-header">
-          <h3>รายการที่ต้องตรวจสอบ</h3>
-          <span id="verify-summary-text" style="font-size: 15px; font-weight: 600; color: var(--text-muted);">-</span>
-        </div>
+          <div class="kpi-card kpi-amber">
+            <div class="kpi-top"><div class="kpi-icon">⚡</div><span style="color:#94a3b8;">›</span></div>
+            <div>
+              <div class="kpi-label">ชั่วโมง OT รวม</div>
+              <div class="kpi-value" id="kpi-ot">0.0</div>
+            </div>
+            <span class="kpi-tag">สูงสุด 4 ชม./วัน</span>
+          </div>
 
-        <div class="pill-filters" id="verify-pills">
-          <button class="pill-btn active" data-vfilter="pending">ค้างตรวจ</button>
-          <button class="pill-btn" data-vfilter="missing_in">ขาดเข้า</button>
-          <button class="pill-btn" data-vfilter="missing_out">ขาดออก</button>
-          <button class="pill-btn" data-vfilter="long_cross_day">ข้ามวัน</button>
-          <button class="pill-btn" data-vfilter="over_12">เกิน 12 ชม.</button>
-          <button class="pill-btn" data-vfilter="confirmed">ยืนยันแล้ว</button>
-        </div>
+          <div class="kpi-card kpi-rose" id="kpi-alert-card">
+            <div class="kpi-top"><div class="kpi-icon">⚠️</div><span style="color:#e11d48;">›</span></div>
+            <div>
+              <div class="kpi-label">รายการรอตรวจสอบ</div>
+              <div class="kpi-value" id="kpi-alerts">0</div>
+            </div>
+            <span class="kpi-tag">คลิกเพื่อตรวจสอบ</span>
+          </div>
+        </section>
 
-        <div class="table-wrapper">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>วันที่</th>
-                <th>พนักงาน</th>
-                <th>คลัง</th>
-                <th>สถานะ</th>
-                <th>เวลาสแกน</th>
-                <th>ยืนยันแล้ว</th>
-                <th style="text-align:center;">จัดการ</th>
-              </tr>
-            </thead>
-            <tbody id="verify-tbody"></tbody>
-          </table>
-        </div>
-      </section>
-    </div>
+        <!-- 2-Column Main Grid -->
+        <section class="dash-grid">
+          <!-- ซ้าย: กราฟ + รายการค้างตรวจล่าสุด -->
+          <div class="dash-col">
+            <div class="card section-card">
+              <div class="section-header">
+                <div>
+                  <h3>สรุปชั่วโมงทำงานรายวัน</h3>
+                  <span style="font-size:12px; color:var(--text-muted);">เปรียบเทียบชั่วโมงปกติ (เขียว) และ OT (ฟ้า)</span>
+                </div>
+                <button class="section-link" id="link-to-matrix">ดูตารางรายเดือน →</button>
+              </div>
+              <div id="svg-chart-container" style="width:100%;"></div>
+            </div>
 
-    <!-- TAB 3: ประวัติการยืนยัน -->
-    <div id="view-history" class="hidden">
-      <!-- ส่วนที่ 1: ประวัติการยืนยันปิดยอดประจำเดือนของคลัง -->
-      <section class="card section-card">
-        <div class="section-header">
-          <h3>ประวัติการยืนยันปิดยอดประจำเดือน</h3>
-          <span id="history-depot-count" style="font-size: 15px; font-weight: 600; color: var(--primary);">-</span>
-        </div>
-        <div class="table-wrapper">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>วัน-เวลาที่ยืนยัน</th>
-                <th>คลังสินค้า</th>
-                <th>เดือน</th>
-                <th>ผู้ยืนยัน</th>
-                <th>ค้างตรวจตอนยืนยัน</th>
-                <th>สถานะ</th>
-              </tr>
-            </thead>
-            <tbody id="history-depot-tbody"></tbody>
-          </table>
-        </div>
-      </section>
+            <div class="card section-card">
+              <div class="section-header">
+                <h3>รายการรอตรวจสอบล่าสุด</h3>
+                <button class="section-link" id="link-to-verify">ดูทั้งหมด →</button>
+              </div>
+              <div class="table-wrapper">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>วันที่</th>
+                      <th>พนักงาน</th>
+                      <th>คลัง</th>
+                      <th>สถานะ</th>
+                      <th style="text-align:center;">จัดการ</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dash-pending-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
 
-      <!-- ส่วนที่ 2: ประวัติการแก้ไข/ยืนยันรายบุคคล -->
-      <section class="card section-card">
-        <div class="section-header">
-          <h3>ประวัติการยืนยันเวลาทำงาน (รายบุคคล)</h3>
-          <span id="history-adj-count" style="font-size: 15px; font-weight: 600; color: var(--text-muted);">-</span>
-        </div>
-        <div class="table-wrapper">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>วัน-เวลาที่บันทึก</th>
-                <th>วันที่ทำงาน</th>
-                <th>พนักงาน</th>
-                <th>คลัง</th>
-                <th>เวลาที่ยืนยัน</th>
-                <th>หมายเหตุ</th>
-                <th>ผู้ยืนยัน</th>
-                <th style="text-align:center;">จัดการ</th>
-              </tr>
-            </thead>
-            <tbody id="history-adj-tbody"></tbody>
-          </table>
-        </div>
-      </section>
-    </div>
+          <!-- ขวา: กราฟโดนัท + ประวัติยืนยันล่าสุด -->
+          <div class="dash-col">
+            <div class="card section-card">
+              <div class="section-header">
+                <h3>สัดส่วนชั่วโมงทำงาน</h3>
+              </div>
+              <div class="donut-wrap" id="donut-container"></div>
+            </div>
+
+            <div class="card section-card">
+              <div class="section-header">
+                <h3>ยืนยันล่าสุด</h3>
+                <button class="section-link" id="link-to-history">ดูทั้งหมด →</button>
+              </div>
+              <div class="activity-list" id="recent-activity-list"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= TAB 2: ตารางรายเดือน (เต็มจอ) ================= -->
+      <div id="view-matrix" class="hidden">
+        <section class="card section-card">
+          <div class="section-header">
+            <h3>ตารางลงเวลารายเดือน</h3>
+            <div style="display:flex; gap:14px; font-size:13px; color:var(--text-muted); flex-wrap:wrap;">
+              <span><span class="dot" style="background:#10b981;"></span>ปกติ</span>
+              <span><span class="dot" style="background:#3b82f6;"></span>OT</span>
+              <span><span class="dot" style="background:#f59e0b;"></span>ขาดเวลา</span>
+              <span><span class="dot" style="background:#f43f5e;"></span>ข้ามวัน / >12 ชม.</span>
+              <span><span class="dot" style="background:#22c55e;"></span>ยืนยันแล้ว</span>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table id="matrix-table">
+              <thead id="matrix-head"></thead>
+              <tbody id="matrix-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= TAB 3: รอตรวจสอบ & ยืนยัน ================= -->
+      <div id="view-verify" class="hidden" style="display:flex; flex-direction:column; gap:18px;">
+        <section class="card signoff-card" id="signoff-container"></section>
+
+        <section class="card section-card">
+          <div class="section-header">
+            <h3>คิวรายการตรวจสอบ</h3>
+            <span id="verify-summary-text" style="font-size:14px; font-weight:600; color:var(--text-muted);">-</span>
+          </div>
+
+          <div class="pill-filters" id="verify-pills">
+            <button class="pill-btn active" data-vfilter="pending">ค้างตรวจ</button>
+            <button class="pill-btn" data-vfilter="missing_in">ขาดเข้า</button>
+            <button class="pill-btn" data-vfilter="missing_out">ขาดออก</button>
+            <button class="pill-btn" data-vfilter="long_cross_day">ข้ามวัน</button>
+            <button class="pill-btn" data-vfilter="over_12">เกิน 12 ชม.</button>
+            <button class="pill-btn" data-vfilter="confirmed">ยืนยันแล้ว</button>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>วันที่</th>
+                  <th>พนักงาน</th>
+                  <th>คลัง</th>
+                  <th>สถานะ</th>
+                  <th>เวลาสแกน</th>
+                  <th>ยืนยันแล้ว</th>
+                  <th style="text-align:center;">จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="verify-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================= TAB 4: ประวัติการยืนยัน ================= -->
+      <div id="view-history" class="hidden" style="display:flex; flex-direction:column; gap:18px;">
+        <section class="card section-card">
+          <div class="section-header">
+            <h3>ประวัติการยืนยันปิดยอดประจำเดือน</h3>
+            <span id="history-depot-count" style="font-size:14px; font-weight:600; color:var(--green);">-</span>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>วัน-เวลาที่ยืนยัน</th>
+                  <th>คลังสินค้า</th>
+                  <th>เดือน</th>
+                  <th>ผู้ยืนยัน</th>
+                  <th>ค้างตรวจตอนยืนยัน</th>
+                  <th>สถานะ</th>
+                </tr>
+              </thead>
+              <tbody id="history-depot-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card section-card">
+          <div class="section-header">
+            <h3>ประวัติการยืนยันรายบุคคล</h3>
+            <span id="history-adj-count" style="font-size:14px; font-weight:600; color:var(--text-muted);">-</span>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>วัน-เวลาที่บันทึก</th>
+                  <th>วันที่ทำงาน</th>
+                  <th>พนักงาน</th>
+                  <th>คลัง</th>
+                  <th>เวลาที่ยืนยัน</th>
+                  <th>หมายเหตุ</th>
+                  <th>ผู้ยืนยัน</th>
+                  <th style="text-align:center;">จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="history-adj-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
   </div>
 
   <!-- 3. Slide-Over Drawer -->
@@ -410,8 +573,8 @@
     <div class="drawer">
       <div class="drawer-header">
         <div>
-          <h3 id="drawer-title" style="font-size: 19px; font-weight: 700;">รายละเอียด</h3>
-          <span id="drawer-subtitle" style="font-size: 14px; color: var(--text-muted);">-</span>
+          <h3 id="drawer-title" style="font-size: 18px; font-weight: 700;">รายละเอียด</h3>
+          <span id="drawer-subtitle" style="font-size: 13px; color: var(--text-muted);">-</span>
         </div>
         <button id="btn-close-drawer" class="btn btn-outline btn-sm">✕</button>
       </div>
@@ -449,11 +612,11 @@
           <textarea id="edit-note" rows="2" placeholder="ระบุเหตุผลสั้นๆ..."></textarea>
         </div>
 
-        <div id="drawer-readonly-msg" class="hidden" style="padding: 10px; background: var(--warning-soft); color: var(--warning); border-radius: 10px; font-size: 14px; font-weight: 500;">
+        <div id="drawer-readonly-msg" class="hidden" style="padding: 10px; background: var(--amber-soft); color: var(--amber); border-radius: 10px; font-size: 13px; font-weight: 600;">
           สิทธิ์ดูอย่างเดียว (แก้ไขไม่ได้)
         </div>
 
-        <button type="submit" id="btn-save-adjustment" class="btn btn-primary" style="height: 48px; font-size: 16px;">
+        <button type="submit" id="btn-save-adjustment" class="btn btn-primary" style="height: 48px; font-size: 15px;">
           บันทึกและยืนยัน
         </button>
       </form>
@@ -493,7 +656,6 @@
     let adjustmentsMap = {};
     let confirmationsMap = {};
     let activeEditContext = null;
-    let activeTab = "dashboard";
     let verifyFilter = "pending";
 
     const normalizeDepot = (name) => String(name || "").replace(/^คลัง/, "").trim();
@@ -501,15 +663,13 @@
     function formatDateDMY(isoDate) {
       if (!isoDate) return "-";
       const parts = String(isoDate).split(" ")[0].split("-");
-      if (parts.length !== 3) return isoDate;
-      return `${parts[2]}/${parts[1]}/${parts[0]}`;
+      return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : isoDate;
     }
 
     function formatDateTimeDMY(isoDateTime) {
       if (!isoDateTime) return "-";
       const [dPart, tPart] = String(isoDateTime).split(" ");
-      const dmy = formatDateDMY(dPart);
-      return tPart ? `${dmy} ${tPart.slice(0, 5)}` : dmy;
+      return tPart ? `${formatDateDMY(dPart)} ${tPart.slice(0, 5)}` : formatDateDMY(dPart);
     }
 
     function formatMonthMY(isoMonth) {
@@ -536,8 +696,7 @@
 
     function getTimestampMillis(ts) {
       if (ts && typeof ts.toMillis === "function") return ts.toMillis();
-      if (typeof ts === "number") return ts;
-      return 0;
+      return typeof ts === "number" ? ts : 0;
     }
 
     function calculateStrictHours(inDate, inTime, outDate, outTime, flag) {
@@ -576,16 +735,18 @@
     }
 
     function switchTab(tabName) {
-      activeTab = tabName;
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
-      document.getElementById("view-dashboard").classList.toggle("hidden", tabName !== "dashboard");
-      document.getElementById("view-verify").classList.toggle("hidden", tabName !== "verify");
-      document.getElementById("view-history").classList.toggle("hidden", tabName !== "history");
+      document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+      ["dashboard", "matrix", "verify", "history"].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tabName);
+      });
       renderAll();
     }
 
-    document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+    document.querySelectorAll(".nav-item").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
     document.getElementById("kpi-alert-card").addEventListener("click", () => switchTab("verify"));
+    document.getElementById("link-to-matrix").addEventListener("click", () => switchTab("matrix"));
+    document.getElementById("link-to-verify").addEventListener("click", () => switchTab("verify"));
+    document.getElementById("link-to-history").addEventListener("click", () => switchTab("history"));
 
     // 1. Auth
     document.getElementById("btn-login-google").addEventListener("click", async () => {
@@ -627,6 +788,7 @@
 
         userRoleData = roleSnap.data();
         document.getElementById("ui-user-email").textContent = emailKey;
+        document.getElementById("ui-avatar").textContent = emailKey.charAt(0).toUpperCase();
         document.getElementById("ui-role-badge").textContent = (userRoleData.role || "USER").toUpperCase();
 
         populateDepotFilter();
@@ -686,7 +848,7 @@
         confirmationsMap = {};
         confSnap.forEach(docSnap => { confirmationsMap[docSnap.id] = docSnap.data(); });
 
-        if (lastUpdated) document.getElementById("ui-sync-time").textContent = `อัปเดตล่าสุด: ${formatDateTimeDMY(lastUpdated)}`;
+        if (lastUpdated) document.getElementById("ui-sync-time").textContent = `อัปเดต: ${formatDateTimeDMY(lastUpdated)}`;
 
         renderAll();
         showToast(`โหลดสำเร็จ (${attendanceData.length} รายการ)`);
@@ -708,7 +870,7 @@
         const normRowDepot = normalizeDepot(r.depot);
         if (!isAllAllowed && !allowedDepots.includes(normRowDepot)) return false;
         if (selectedDepot !== "ALL" && normRowDepot !== normalizeDepot(selectedDepot)) return false;
-        if (searchText && !`${r.empId} ${r.name} ${r.position}`.toLowerCase().includes(searchText)) return false;
+        if (searchText && !`${r.empId} ${r.name} ${r.position} ${r.depot}`.toLowerCase().includes(searchText)) return false;
         return true;
       }).map(r => {
         const adjKey = `${r.empId}_${r.date}`;
@@ -725,19 +887,19 @@
 
     function renderAll() {
       const records = getFilteredRecords();
-      const pendingCount = records.filter(r => r.isPending).length;
+      const pendingItems = records.filter(r => r.isPending);
 
       const alertBadge = document.getElementById("tab-alert-badge");
-      alertBadge.textContent = pendingCount;
-      alertBadge.classList.toggle("hidden", pendingCount === 0);
+      alertBadge.textContent = pendingItems.length;
+      alertBadge.classList.toggle("hidden", pendingItems.length === 0);
 
-      renderDashboard(records, pendingCount);
+      renderDashboard(records, pendingItems);
       renderVerificationPage(records);
       renderHistoryPage();
     }
 
-    // 3. Dashboard
-    function renderDashboard(records, pendingCount) {
+    // 3. Dashboard + Matrix
+    function renderDashboard(records, pendingItems) {
       const empMap = {};
       let totalNormal = 0, totalOt = 0;
       const dailyStats = {};
@@ -756,65 +918,109 @@
       });
 
       const emps = Object.values(empMap).sort((a, b) => a.empId.localeCompare(b.empId));
-      document.getElementById("kpi-emps").textContent = emps.length;
-      document.getElementById("kpi-normal").textContent = totalNormal.toFixed(1);
-      document.getElementById("kpi-ot").textContent = totalOt.toFixed(1);
-      document.getElementById("kpi-alerts").textContent = pendingCount;
+      document.getElementById("kpi-emps").textContent = emps.length.toLocaleString();
+      document.getElementById("kpi-normal").textContent = totalNormal.toLocaleString(undefined, { maximumFractionDigits: 1 });
+      document.getElementById("kpi-ot").textContent = totalOt.toLocaleString(undefined, { maximumFractionDigits: 1 });
+      document.getElementById("kpi-alerts").textContent = pendingItems.length.toLocaleString();
 
       renderSvgChart(dailyStats);
+      renderDonutChart(totalNormal, totalOt, pendingItems.length);
+      renderDashPendingTable(pendingItems);
       renderMatrixTable(emps);
     }
 
     function renderSvgChart(dailyStats) {
       const container = document.getElementById("svg-chart-container");
       const maxVal = Math.max(12, ...Object.values(dailyStats).map(d => d.normal + d.ot));
-      const viewW = 1240, height = 160, padB = 26;
+      const viewW = 900, height = 190, padB = 26;
       const colW = viewW / 31;
-      const barW = colW * 0.56;
+      const barW = colW * 0.52;
 
       let bars = "";
       for (let d = 1; d <= 31; d++) {
         const st = dailyStats[d] || { normal: 0, ot: 0 };
         const x = (d - 1) * colW + (colW - barW) / 2;
-        const hNorm = (st.normal / maxVal) * (height - padB - 10);
-        const hOt = (st.ot / maxVal) * (height - padB - 10);
+        const hNorm = (st.normal / maxVal) * (height - padB - 14);
+        const hOt = (st.ot / maxVal) * (height - padB - 14);
         const yNorm = height - padB - hNorm;
         const yOt = yNorm - hOt;
 
         bars += `
           <rect x="${x}" y="${yNorm}" width="${barW}" height="${hNorm}" rx="4" fill="#10b981"><title>วันที่ ${d}: ปกติ ${st.normal.toFixed(1)} ชม.</title></rect>
-          <rect x="${x}" y="${yOt}" width="${barW}" height="${hOt}" rx="4" fill="#0284c7"><title>วันที่ ${d}: OT ${st.ot.toFixed(1)} ชม.</title></rect>
-          <text x="${x + barW/2}" y="${height - 6}" text-anchor="middle" font-size="13" font-weight="500" fill="#64748b">${String(d).padStart(2,'0')}</text>
+          <rect x="${x}" y="${yOt}" width="${barW}" height="${hOt}" rx="4" fill="#3b82f6"><title>วันที่ ${d}: OT ${st.ot.toFixed(1)} ชม.</title></rect>
+          <text x="${x + barW/2}" y="${height - 6}" text-anchor="middle" font-size="11" fill="#94a3b8">${String(d).padStart(2,'0')}</text>
         `;
       }
       container.innerHTML = `<svg width="100%" height="${height}" viewBox="0 0 ${viewW} ${height}" preserveAspectRatio="none" style="display:block;">${bars}</svg>`;
     }
 
+    function renderDonutChart(normal, ot, pending) {
+      const total = normal + ot;
+      const normPct = total > 0 ? Math.round((normal / total) * 100) : 0;
+      const otPct = total > 0 ? 100 - normPct : 0;
+      const r = 56, c = 2 * Math.PI * r;
+      const normDash = (normPct / 100) * c;
+      const otDash = (otPct / 100) * c;
+
+      document.getElementById("donut-container").innerHTML = `
+        <svg width="150" height="150" viewBox="0 0 150 150">
+          <circle cx="75" cy="75" r="${r}" fill="none" stroke="#f1f5f9" stroke-width="18"></circle>
+          <circle cx="75" cy="75" r="${r}" fill="none" stroke="#10b981" stroke-width="18"
+            stroke-dasharray="${normDash} ${c}" transform="rotate(-90 75 75)"></circle>
+          <circle cx="75" cy="75" r="${r}" fill="none" stroke="#3b82f6" stroke-width="18"
+            stroke-dasharray="${otDash} ${c}" stroke-dashoffset="-${normDash}" transform="rotate(-90 75 75)"></circle>
+          <text x="75" y="72" text-anchor="middle" font-size="18" font-weight="700" fill="#1e293b">${total.toLocaleString(undefined,{maximumFractionDigits:0})}</text>
+          <text x="75" y="90" text-anchor="middle" font-size="11" fill="#64748b">ชั่วโมงรวม</text>
+        </svg>
+        <div class="donut-legend">
+          <div class="donut-row"><span><span class="dot" style="background:#10b981;"></span>เวลาปกติ</span><b>${normPct}% (${normal.toFixed(1)} ชม.)</b></div>
+          <div class="donut-row"><span><span class="dot" style="background:#3b82f6;"></span>ล่วงเวลา (OT)</span><b>${otPct}% (${ot.toFixed(1)} ชม.)</b></div>
+          <div class="donut-row"><span><span class="dot" style="background:#f43f5e;"></span>รอตรวจสอบ</span><b style="color:var(--rose);">${pending} รายการ</b></div>
+        </div>
+      `;
+    }
+
+    function renderDashPendingTable(pendingItems) {
+      const tbody = document.getElementById("dash-pending-tbody");
+      const top5 = pendingItems.slice(0, 5);
+      if (top5.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:24px; color:var(--text-muted);">🎉 ไม่มีรายการค้างตรวจ</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = top5.map(r => `
+        <tr>
+          <td style="white-space:nowrap;"><b>${formatDateDMY(r.date)}</b></td>
+          <td><b>${r.empId} ${r.name}</b></td>
+          <td>${r.depot}</td>
+          <td><span class="flag-tag st-${r.calc.status}">${r.calc.label}</span></td>
+          <td style="text-align:center;"><button class="btn btn-outline btn-sm btn-open-dash" data-uid="${r._uid}">ตรวจ</button></td>
+        </tr>
+      `).join("");
+      tbody.querySelectorAll(".btn-open-dash").forEach(b => b.addEventListener("click", () => openDrawer(b.dataset.uid)));
+    }
+
     function renderMatrixTable(emps) {
       const thead = document.getElementById("matrix-head");
       const tbody = document.getElementById("matrix-body");
-
       let headHtml = `<tr><th class="emp-col">พนักงาน</th>`;
       for (let d = 1; d <= 31; d++) headHtml += `<th>${String(d).padStart(2, '0')}</th>`;
-      headHtml += `</tr>`;
-      thead.innerHTML = headHtml;
+      thead.innerHTML = headHtml + `</tr>`;
 
       if (emps.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="32" style="padding: 36px; color: var(--text-muted); font-size: 16px;">ไม่พบข้อมูล</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="32" style="padding: 36px; color: var(--text-muted);">ไม่พบข้อมูล</td></tr>`;
         return;
       }
 
       tbody.innerHTML = emps.map(emp => {
-        let row = `<tr><td class="emp-col" title="${emp.empId} ${emp.name} (${emp.depot})"><b>${emp.empId} ${emp.name}</b><br><small style="color:var(--text-muted); font-size:12px;">${emp.depot}</small></td>`;
+        let row = `<tr><td class="emp-col" title="${emp.empId} ${emp.name}"><b>${emp.empId} ${emp.name}</b><br><small style="color:var(--text-muted);">${emp.depot}</small></td>`;
         for (let d = 1; d <= 31; d++) {
           const recs = emp.days[d];
-          if (!recs || recs.length === 0) {
-            row += `<td style="color:#cbd5e1; font-size:12px;">-</td>`;
-          } else {
+          if (!recs || recs.length === 0) row += `<td style="color:#cbd5e1; font-size:12px;">-</td>`;
+          else {
             const badges = recs.map(rec => {
               const cls = rec.adj ? "st-confirmed" : `st-${rec.calc.status}`;
               const txt = rec.adj ? `${rec.calc.total.toFixed(1)}` : rec.calc.label;
-              return `<div class="cell-badge ${cls}" data-uid="${rec._uid}" title="${formatDateDMY(rec.date)}: ${rec.flagText || txt}">${txt}</div>`;
+              return `<div class="cell-badge ${cls}" data-uid="${rec._uid}">${txt}</div>`;
             }).join("");
             row += `<td><div class="cell-stack">${badges}</div></td>`;
           }
@@ -839,62 +1045,47 @@
 
       if (selectedDepot === "ALL") {
         const cardsHtml = ALL_DEPOTS.map(depotName => {
-          const key = `${selectedMonth}_${normalizeDepot(depotName)}`;
-          const conf = confirmationsMap[key];
+          const conf = confirmationsMap[`${selectedMonth}_${normalizeDepot(depotName)}`];
           return `
             <div class="depot-status-item ${conf ? 'done' : ''}">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <b>${depotName}</b>
-                <span style="color:${conf ? '#15803d' : '#d97706'}; font-weight:700;">${conf ? '✓ ยืนยันแล้ว' : 'รอยืนยัน'}</span>
-              </div>
-              <div style="color:var(--text-muted); font-size:12px;">${conf ? conf.confirmed_by : '-'}</div>
+              <div style="display:flex; justify-content:space-between;"><b>${depotName}</b><span style="color:${conf ? '#059669' : '#d97706'}; font-weight:700;">${conf ? '✓ ยืนยันแล้ว' : 'รอยืนยัน'}</span></div>
+              <div style="color:var(--text-muted); font-size:12px; margin-top:2px;">${conf ? conf.confirmed_by : '-'}</div>
             </div>
           `;
         }).join("");
 
         signoffEl.innerHTML = `
           <div style="width:100%;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
-              <h3 style="font-size:17px;">สถานะยืนยันเดือน ${displayMonth}</h3>
-              <span style="font-size:15px; font-weight:700; color:var(--primary);">${Object.keys(confirmationsMap).length} / ${ALL_DEPOTS.length} คลัง</span>
+            <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
+              <h3 style="font-size:16px;">สถานะยืนยันเดือน ${displayMonth}</h3>
+              <span style="font-weight:700; color:var(--green);">${Object.keys(confirmationsMap).length} / ${ALL_DEPOTS.length} คลัง</span>
             </div>
             <div class="depot-status-grid">${cardsHtml}</div>
           </div>
         `;
       } else {
-        const confKey = `${selectedMonth}_${normalizeDepot(selectedDepot)}`;
-        const conf = confirmationsMap[confKey];
+        const conf = confirmationsMap[`${selectedMonth}_${normalizeDepot(selectedDepot)}`];
         const canEdit = Boolean(userRoleData?.can_edit);
-
         signoffEl.innerHTML = `
           <div style="flex:1; min-width:260px;">
-            <h3 style="font-size:18px; margin-bottom:4px;">${selectedDepot} (${displayMonth})</h3>
-            <div style="font-size:15px; color:var(--text-muted);">
-              ตรวจแล้ว <b>${confirmedItems.length}/${allIssues.length}</b> (${donePct}%) • ค้าง <b style="color:var(--danger);">${pendingItems.length}</b>
-            </div>
+            <h3 style="font-size:18px;">${selectedDepot} (${displayMonth})</h3>
+            <div style="font-size:14px; color:var(--text-muted); margin-top:2px;">ตรวจแล้ว <b>${confirmedItems.length}/${allIssues.length}</b> (${donePct}%) • ค้าง <b style="color:var(--rose);">${pendingItems.length}</b></div>
             <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${donePct}%;"></div></div>
-            ${conf ? `<div style="margin-top:8px; font-size:14px; color:#15803d; font-weight:600;">✓ ยืนยันแล้ว โดย ${conf.confirmed_by} (${conf.confirmed_at_text || ''})</div>` : ''}
+            ${conf ? `<div style="margin-top:8px; font-size:13px; color:#059669; font-weight:600;">✓ ยืนยันแล้ว โดย ${conf.confirmed_by} (${conf.confirmed_at_text || ''})</div>` : ''}
           </div>
-          <button id="btn-confirm-depot" class="btn btn-primary" style="height:48px; padding:0 22px;" ${!canEdit ? 'disabled' : ''}>
-            ${conf ? 'อัปเดตการยืนยัน' : '✓ ยืนยันยอดเดือนนี้'}
-          </button>
+          <button id="btn-confirm-depot" class="btn btn-primary" ${!canEdit ? 'disabled' : ''}>${conf ? 'อัปเดตการยืนยัน' : '✓ ยืนยันยอดเดือนนี้'}</button>
         `;
-
         const btnConf = document.getElementById("btn-confirm-depot");
         if (btnConf && canEdit) btnConf.addEventListener("click", () => handleDepotConfirm(selectedMonth, selectedDepot, pendingItems.length));
       }
 
-      let list = [];
-      if (verifyFilter === "pending") list = pendingItems;
-      else if (verifyFilter === "confirmed") list = confirmedItems;
-      else list = pendingItems.filter(r => r.calc.issueType === verifyFilter);
-
+      let list = verifyFilter === "pending" ? pendingItems : verifyFilter === "confirmed" ? confirmedItems : pendingItems.filter(r => r.calc.issueType === verifyFilter);
       list.sort((a, b) => a.date.localeCompare(b.date) || a.empId.localeCompare(b.empId));
       document.getElementById("verify-summary-text").textContent = `${list.length} รายการ`;
 
       const tbody = document.getElementById("verify-tbody");
       if (list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:36px; color:var(--text-muted); font-size:16px;">🎉 ไม่มีรายการค้าง</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:32px; color:var(--text-muted);">🎉 ไม่มีรายการค้าง</td></tr>`;
         return;
       }
 
@@ -902,7 +1093,6 @@
         const tagClass = r.adj ? "st-confirmed" : `st-${r.calc.status}`;
         const tagText = r.adj ? "ยืนยันแล้ว" : r.calc.label;
         const confirmedText = r.adj ? `<b>${r.adj.in_time} – ${r.adj.out_time}</b> (${r.calc.total.toFixed(1)} ชม.)` : `<span style="color:#94a3b8;">-</span>`;
-
         return `
           <tr>
             <td style="white-space:nowrap;"><b>${formatDateDMY(r.date)}</b></td>
@@ -911,9 +1101,7 @@
             <td><span class="flag-tag ${tagClass}">${tagText}</span></td>
             <td style="font-size:13px; color:#475569;">${r.logs ? r.logs.join("<br>") : `${r.inTime || "-"} / ${r.outTime || "-"}`}</td>
             <td>${confirmedText}</td>
-            <td style="text-align:center;">
-              <button class="btn btn-outline btn-sm btn-open-verify" data-uid="${r._uid}">${r.adj ? 'แก้' : 'ตรวจ'}</button>
-            </td>
+            <td style="text-align:center;"><button class="btn btn-outline btn-sm btn-open-verify" data-uid="${r._uid}">${r.adj ? 'แก้' : 'ตรวจ'}</button></td>
           </tr>
         `;
       }).join("");
@@ -921,7 +1109,7 @@
       tbody.querySelectorAll(".btn-open-verify").forEach(btn => btn.addEventListener("click", () => openDrawer(btn.dataset.uid)));
     }
 
-    // 5. History Page (ประวัติการยืนยันทั้งหมด)
+    // 5. History Page + Recent Activity Widget
     function renderHistoryPage() {
       const selectedMonth = document.getElementById("filter-month").value;
       const selectedDepot = document.getElementById("filter-depot").value;
@@ -929,15 +1117,9 @@
       const allowedDepots = (userRoleData.depots || []).map(normalizeDepot);
       const isAllAllowed = (userRoleData.depots || []).includes("ALL");
 
-      // Map สำหรับดึงชื่อพนักงานและ uid จาก attendanceData
-      const empInfoMap = {};
-      const recordUidMap = {};
-      attendanceData.forEach(r => {
-        empInfoMap[r.empId] = { name: r.name, position: r.position };
-        recordUidMap[`${r.empId}_${r.date}`] = r._uid;
-      });
+      const empInfoMap = {}, recordUidMap = {};
+      attendanceData.forEach(r => { empInfoMap[r.empId] = { name: r.name, position: r.position }; recordUidMap[`${r.empId}_${r.date}`] = r._uid; });
 
-      // 1) ประวัติการยืนยันปิดยอดประจำเดือน (รายคลัง)
       const depotLogs = Object.values(confirmationsMap).filter(c => {
         const normD = normalizeDepot(c.depot);
         if (!isAllAllowed && !allowedDepots.includes(normD)) return false;
@@ -947,11 +1129,9 @@
       }).sort((a, b) => getTimestampMillis(b.confirmed_at) - getTimestampMillis(a.confirmed_at));
 
       document.getElementById("history-depot-count").textContent = `${depotLogs.length} คลัง`;
-      const depotTbody = document.getElementById("history-depot-tbody");
-      if (depotLogs.length === 0) {
-        depotTbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:28px; color:var(--text-muted);">ยังไม่มีประวัติการยืนยันปิดยอดในเดือน ${formatMonthMY(selectedMonth)}</td></tr>`;
-      } else {
-        depotTbody.innerHTML = depotLogs.map(c => `
+      document.getElementById("history-depot-tbody").innerHTML = depotLogs.length === 0
+        ? `<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--text-muted);">ยังไม่มีประวัติปิดยอด</td></tr>`
+        : depotLogs.map(c => `
           <tr>
             <td style="white-space:nowrap;"><b>${formatFirestoreTime(c.confirmed_at, c.confirmed_at_text)}</b></td>
             <td><b>${c.depot}</b></td>
@@ -959,20 +1139,11 @@
             <td>${c.confirmed_by || "-"}</td>
             <td>${c.pending_count_at_confirm ?? 0} รายการ</td>
             <td><span class="flag-tag st-confirmed">✓ ยืนยันแล้ว</span></td>
-          </tr>
-        `).join("");
-      }
+          </tr>`).join("");
 
-      // 2) ประวัติการยืนยันรายบุคคล (Adjustments)
-      const adjLogs = Object.entries(adjustmentsMap).map(([id, a]) => {
-        const empInfo = empInfoMap[a.emp_id] || {};
-        return {
-          id, ...a,
-          empName: a.emp_name || empInfo.name || "",
-          position: a.position || empInfo.position || "",
-          uid: recordUidMap[id] || ""
-        };
-      }).filter(a => {
+      const adjLogs = Object.entries(adjustmentsMap).map(([id, a]) => ({
+        id, ...a, empName: a.emp_name || empInfoMap[a.emp_id]?.name || "", position: a.position || empInfoMap[a.emp_id]?.position || "", uid: recordUidMap[id] || ""
+      })).filter(a => {
         if (!String(a.date || "").startsWith(selectedMonth)) return false;
         const normD = normalizeDepot(a.depot);
         if (!isAllAllowed && !allowedDepots.includes(normD)) return false;
@@ -985,61 +1156,63 @@
       historyBadge.textContent = adjLogs.length;
       historyBadge.classList.toggle("hidden", adjLogs.length === 0);
 
+      // Recent Activity Widget (หน้า Dashboard)
+      const actEl = document.getElementById("recent-activity-list");
+      actEl.innerHTML = adjLogs.length === 0
+        ? `<div style="text-align:center; padding:20px; color:var(--text-muted); font-size:13px;">ยังไม่มีประวัติการยืนยันในเดือนนี้</div>`
+        : adjLogs.slice(0, 5).map(a => {
+            const calc = calculateStrictHours(a.in_date || a.date, a.in_time, a.out_date || a.date, a.out_time, "ok");
+            return `
+              <div class="activity-item">
+                <div class="act-left">
+                  <div class="act-icon">✓</div>
+                  <div style="min-width:0;">
+                    <div class="act-title">${a.emp_id} ${a.empName}</div>
+                    <div class="act-sub">${formatDateDMY(a.date)} • ${a.depot}</div>
+                  </div>
+                </div>
+                <div class="act-val">${calc.total.toFixed(1)} ชม.</div>
+              </div>`;
+          }).join("");
+
       document.getElementById("history-adj-count").textContent = `${adjLogs.length} รายการ`;
       const adjTbody = document.getElementById("history-adj-tbody");
-      if (adjLogs.length === 0) {
-        adjTbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:32px; color:var(--text-muted);">ยังไม่มีประวัติการยืนยันรายบุคคลในเดือน ${formatMonthMY(selectedMonth)}</td></tr>`;
-      } else {
-        adjTbody.innerHTML = adjLogs.map(a => {
-          const calc = calculateStrictHours(a.in_date || a.date, a.in_time, a.out_date || a.date, a.out_time, "ok");
-          const crossNote = (a.out_date && a.in_date && a.out_date !== a.in_date) ? ` (+ข้ามวัน)` : "";
-          return `
-            <tr>
-              <td style="white-space:nowrap; font-size:13px; color:var(--text-muted);">${formatFirestoreTime(a.updated_at, a.updated_at_text)}</td>
-              <td style="white-space:nowrap;"><b>${formatDateDMY(a.date)}</b></td>
-              <td><b>${a.emp_id} ${a.empName}</b>${a.position ? `<br><small style="color:var(--text-muted);">${a.position}</small>` : ""}</td>
-              <td style="white-space:nowrap;">${a.depot || "-"}</td>
-              <td style="white-space:nowrap;"><b>${a.in_time} – ${a.out_time}</b>${crossNote}<br><small style="color:var(--primary); font-weight:600;">${calc.total.toFixed(1)} ชม.</small></td>
-              <td style="font-size:14px;">${a.note || "-"}</td>
-              <td style="font-size:13px; color:var(--text-muted);">${a.updated_by || "-"}</td>
-              <td style="text-align:center;">
-                ${a.uid ? `<button class="btn btn-outline btn-sm btn-open-history" data-uid="${a.uid}">แก้</button>` : `<span style="color:#cbd5e1;">-</span>`}
-              </td>
-            </tr>
-          `;
-        }).join("");
+      adjTbody.innerHTML = adjLogs.length === 0
+        ? `<tr><td colspan="8" style="text-align:center; padding:28px; color:var(--text-muted);">ยังไม่มีประวัติการยืนยันรายบุคคล</td></tr>`
+        : adjLogs.map(a => {
+            const calc = calculateStrictHours(a.in_date || a.date, a.in_time, a.out_date || a.date, a.out_time, "ok");
+            return `
+              <tr>
+                <td style="white-space:nowrap; font-size:13px; color:var(--text-muted);">${formatFirestoreTime(a.updated_at, a.updated_at_text)}</td>
+                <td style="white-space:nowrap;"><b>${formatDateDMY(a.date)}</b></td>
+                <td><b>${a.emp_id} ${a.empName}</b></td>
+                <td style="white-space:nowrap;">${a.depot || "-"}</td>
+                <td style="white-space:nowrap;"><b>${a.in_time} – ${a.out_time}</b> (${calc.total.toFixed(1)} ชม.)</td>
+                <td>${a.note || "-"}</td>
+                <td style="font-size:13px; color:var(--text-muted);">${a.updated_by || "-"}</td>
+                <td style="text-align:center;">${a.uid ? `<button class="btn btn-outline btn-sm btn-open-history" data-uid="${a.uid}">แก้</button>` : "-"}</td>
+              </tr>`;
+          }).join("");
 
-        adjTbody.querySelectorAll(".btn-open-history").forEach(btn => {
-          btn.addEventListener("click", () => openDrawer(btn.dataset.uid));
-        });
-      }
+      adjTbody.querySelectorAll(".btn-open-history").forEach(btn => btn.addEventListener("click", () => openDrawer(btn.dataset.uid)));
     }
 
     async function handleDepotConfirm(month, depotName, pendingCount) {
       if (pendingCount > 0 && !confirm(`ยังมีรายการค้าง ${pendingCount} รายการ ยืนยันเลยหรือไม่?`)) return;
-
       const btn = document.getElementById("btn-confirm-depot");
       btn.disabled = true; btn.textContent = "กำลังบันทึก...";
-
       try {
         const confKey = `${month}_${normalizeDepot(depotName)}`;
-        const dmyNow = formatNowDMY();
         const payload = {
-          month, depot: depotName, status: "confirmed",
-          pending_count_at_confirm: pendingCount,
-          confirmed_by: currentUser.email.toLowerCase(),
-          confirmed_at_text: dmyNow,
-          confirmed_at: serverTimestamp()
+          month, depot: depotName, status: "confirmed", pending_count_at_confirm: pendingCount,
+          confirmed_by: currentUser.email.toLowerCase(), confirmed_at_text: formatNowDMY(), confirmed_at: serverTimestamp()
         };
         await setDoc(doc(db, "depot_confirmations", confKey), payload);
         confirmationsMap[confKey] = { ...payload, confirmed_at: Date.now() };
         renderAll();
         showToast(`ยืนยัน ${depotName} เรียบร้อย`);
-      } catch (err) {
-        alert("ยืนยันไม่สำเร็จ: " + err.message);
-      } finally {
-        btn.disabled = false;
-      }
+      } catch (err) { alert("ยืนยันไม่สำเร็จ: " + err.message); }
+      finally { btn.disabled = false; }
     }
 
     document.querySelectorAll("#verify-pills .pill-btn").forEach(btn => {
@@ -1056,22 +1229,20 @@
       if (!raw) return;
       const adjKey = `${raw.empId}_${raw.date}`;
       const adj = adjustmentsMap[adjKey];
-
       activeEditContext = { ...raw, adjKey };
+
       document.getElementById("drawer-title").textContent = `${raw.empId} ${raw.name}`;
       document.getElementById("drawer-subtitle").textContent = `${raw.depot} • ${formatDateDMY(raw.date)}`;
 
-      const inDate = adj?.in_date || raw.date;
-      const outDate = adj?.out_date || raw.outDate || raw.date;
-      const inVal = adj ? adj.in_time : raw.inTime;
-      const outVal = adj ? adj.out_time : raw.outTime;
+      const inDate = adj?.in_date || raw.date, outDate = adj?.out_date || raw.outDate || raw.date;
+      const inVal = adj ? adj.in_time : raw.inTime, outVal = adj ? adj.out_time : raw.outTime;
       const calc = calculateStrictHours(inDate, inVal, outDate, outVal, adj ? "ok" : raw.flag);
 
       document.getElementById("drawer-info").innerHTML = `
         <div><b>ตำแหน่ง:</b> ${raw.position}</div>
         <div><b>ชั่วโมง:</b> ${calc.total.toFixed(1)} ชม. (ปกติ ${calc.normal.toFixed(1)} / OT ${calc.ot.toFixed(1)})</div>
-        ${raw.flagText ? `<div style="color:var(--danger); font-weight:600;">${raw.flagText}</div>` : ""}
-        ${adj ? `<div style="color:#15803d; font-weight:600;">✓ ยืนยันโดย ${adj.updated_by}</div>` : ""}
+        ${raw.flagText ? `<div style="color:var(--rose); font-weight:600;">${raw.flagText}</div>` : ""}
+        ${adj ? `<div style="color:#059669; font-weight:600;">✓ ยืนยันโดย ${adj.updated_by}</div>` : ""}
       `;
 
       const logs = raw.logs && raw.logs.length > 0 ? raw.logs : [`เข้า: ${raw.inTime || "-"} / ออก: ${raw.outTime || "-"}`];
@@ -1089,46 +1260,30 @@
       document.getElementById("drawer-backdrop").classList.remove("hidden");
     }
 
-    document.getElementById("btn-close-drawer").addEventListener("click", () => {
-      document.getElementById("drawer-backdrop").classList.add("hidden");
-    });
+    document.getElementById("btn-close-drawer").addEventListener("click", () => document.getElementById("drawer-backdrop").classList.add("hidden"));
 
     document.getElementById("drawer-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!activeEditContext || !userRoleData?.can_edit) return;
-
       const btn = document.getElementById("btn-save-adjustment");
       btn.disabled = true; btn.textContent = "กำลังบันทึก...";
 
       try {
-        const dmyNow = formatNowDMY();
         const payload = {
-          emp_id: activeEditContext.empId,
-          emp_name: activeEditContext.name || "",
-          position: activeEditContext.position || "",
-          date: activeEditContext.date,
-          depot: activeEditContext.depot,
-          in_date: document.getElementById("edit-in-date").value,
-          in_time: document.getElementById("edit-in").value,
-          out_date: document.getElementById("edit-out-date").value,
-          out_time: document.getElementById("edit-out").value,
+          emp_id: activeEditContext.empId, emp_name: activeEditContext.name || "", position: activeEditContext.position || "",
+          date: activeEditContext.date, depot: activeEditContext.depot,
+          in_date: document.getElementById("edit-in-date").value, in_time: document.getElementById("edit-in").value,
+          out_date: document.getElementById("edit-out-date").value, out_time: document.getElementById("edit-out").value,
           note: document.getElementById("edit-note").value.trim(),
-          updated_by: currentUser.email.toLowerCase(),
-          updated_at_text: dmyNow,
-          updated_at: serverTimestamp()
+          updated_by: currentUser.email.toLowerCase(), updated_at_text: formatNowDMY(), updated_at: serverTimestamp()
         };
-
         await setDoc(doc(db, "adjustments", activeEditContext.adjKey), payload);
         adjustmentsMap[activeEditContext.adjKey] = { ...payload, updated_at: Date.now() };
-
         document.getElementById("drawer-backdrop").classList.add("hidden");
         renderAll();
         showToast("บันทึกเรียบร้อย");
-      } catch (err) {
-        alert("บันทึกไม่สำเร็จ: " + err.message);
-      } finally {
-        btn.disabled = false; btn.textContent = "บันทึกและยืนยัน";
-      }
+      } catch (err) { alert("บันทึกไม่สำเร็จ: " + err.message); }
+      finally { btn.disabled = false; btn.textContent = "บันทึกและยืนยัน"; }
     });
 
     document.getElementById("filter-month").addEventListener("change", loadAllData);
