@@ -44,7 +44,9 @@
     .btn-green:hover { background: #059669; transform: translateY(-1px); }
     .btn-outline { background: #fff; color: var(--text); border: 1.5px solid #e2e8f0; }
     .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
-    .btn-sm { height: 34px; padding: 0 12px; font-size: 13px; border-radius: 10px; }
+    .btn-soft { background: var(--primary-soft); color: var(--primary); }
+    .btn-soft:hover { background: var(--primary); color: #fff; transform: translateY(-1px); }
+    .btn-sm { height: 34px; padding: 0 14px; font-size: 13px; border-radius: 10px; }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 
     /* Auth */
@@ -164,16 +166,16 @@
     /* Dashboard Grid */
     .dash-grid { display: grid; grid-template-columns: 2.1fr 1fr; gap: 16px; align-items: start; }
     .dash-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-    .section-card { padding: 20px; }
-    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
-    .section-header h3 { font-size: 17px; font-weight: 700; }
+    .section-card { padding: 22px; }
+    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
+    .section-header h3 { font-size: 18px; font-weight: 700; }
     .section-link { font-size: 13px; font-weight: 600; color: var(--primary); cursor: pointer; background: none; border: none; }
 
     /* Donut & Activity */
     .donut-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
     .donut-legend { width: 100%; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
     .donut-row { display: flex; justify-content: space-between; align-items: center; }
-    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 8px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 6px; }
 
     .activity-list { display: flex; flex-direction: column; gap: 10px; }
     .activity-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 0; }
@@ -183,14 +185,54 @@
     .act-sub { font-size: 12px; color: var(--text-muted); }
     .act-val { font-size: 14px; font-weight: 700; color: var(--green); white-space: nowrap; }
 
-    /* Tables */
+    /* Modern Data Table */
     .table-wrapper { width: 100%; overflow-x: auto; }
-    .data-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    .data-table th, .data-table td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-    .data-table th { color: var(--text-muted); font-size: 13px; font-weight: 600; white-space: nowrap; }
+    .data-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+    .data-table thead th {
+      background: #f8fafc; color: var(--text-muted); font-size: 12px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.3px; text-align: left;
+      padding: 12px 14px; border-bottom: 1px solid #e2e8f0; white-space: nowrap;
+    }
+    .data-table thead th:first-child { border-radius: 12px 0 0 12px; }
+    .data-table thead th:last-child { border-radius: 0 12px 12px 0; }
+    .data-table tbody td {
+      text-align: left; padding: 14px; border-bottom: 1px solid #f1f5f9; vertical-align: middle;
+      transition: background 0.14s ease;
+    }
+    .data-table tbody tr.clickable-row { cursor: pointer; }
     .data-table tbody tr:hover td { background: #f8fafc; }
 
-    /* Matrix Table (31 days + 2 summary cols) */
+    /* Modern Cell Elements */
+    .emp-cell { display: flex; align-items: center; gap: 12px; }
+    .emp-avatar {
+      width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 700; background: #eff6ff; color: #2563eb;
+    }
+    .emp-name { font-size: 14px; font-weight: 600; color: var(--text); line-height: 1.25; }
+    .emp-id { font-size: 12px; color: var(--text-muted); }
+
+    .depot-chip {
+      display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 8px;
+      background: #f1f5f9; color: #475569; font-size: 13px; font-weight: 500; white-space: nowrap;
+    }
+
+    .scan-chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .scan-chip {
+      display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px;
+      border-radius: 8px; font-size: 12px; font-weight: 600; font-family: 'Prompt', sans-serif; white-space: nowrap;
+    }
+    .scan-in { background: #ecfdf5; color: #059669; }
+    .scan-out { background: #eff6ff; color: #2563eb; }
+    .scan-dup { background: #f1f5f9; color: #64748b; font-size: 11px; font-weight: 500; }
+
+    .flag-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap;
+    }
+    .flag-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+    /* Matrix Table */
     #matrix-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
     @media (max-width: 1250px) { #matrix-table { min-width: 1200px; } }
     #matrix-table th, #matrix-table td { padding: 6px 2px; text-align: center; border-bottom: 1px solid var(--border); }
@@ -213,19 +255,28 @@
     .st-over { background: #fff1f2; color: #e11d48; }
     .st-missing { background: #fffbeb; color: #d97706; }
     .st-confirmed { background: #dcfce7; color: #15803d; border: 1.5px solid #22c55e; }
-    .flag-tag { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
 
-    /* Sign-off & Pills */
-    .signoff-card { padding: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+    /* Sign-off & Modern Filter Pills */
+    .signoff-card { padding: 20px 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
     .progress-bar-bg { width: 100%; max-width: 340px; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 8px; }
     .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #10b981); transition: width 0.3s; }
     .depot-status-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 10px; width: 100%; }
     .depot-status-item { padding: 12px 14px; border-radius: 14px; background: #f8fafc; border: 1px solid var(--border); font-size: 13px; }
     .depot-status-item.done { background: var(--green-soft); border-color: #a7f3d0; }
 
-    .pill-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-    .pill-btn { height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #e2e8f0; background: #fff; color: var(--text-muted); font-size: 13px; font-weight: 600; cursor: pointer; }
-    .pill-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
+    .pill-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .pill-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 38px; padding: 0 14px; border-radius: 12px; border: 1px solid #e2e8f0;
+      background: #fff; color: var(--text-muted); font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s;
+    }
+    .pill-btn:hover { background: #f8fafc; color: var(--text); }
+    .pill-btn.active { background: var(--text); color: #fff; border-color: var(--text); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12); }
+    .pill-count {
+      padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: #f1f5f9; color: var(--text-muted);
+    }
+    .pill-btn.active .pill-count { background: rgba(255,255,255,0.2); color: #fff; }
 
     /* Drawer */
     .drawer-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.3); backdrop-filter: blur(4px); z-index: 50; display: flex; justify-content: flex-end; }
@@ -326,10 +377,8 @@
 
       <!-- TAB 1: ภาพรวม -->
       <div id="view-dashboard" style="display:flex; flex-direction:column; gap:16px;">
-        <!-- Guided Action Banner -->
         <div id="action-banner" class="action-banner banner-ok"></div>
 
-        <!-- 4 Pastel KPI -->
         <section class="kpi-grid">
           <div class="kpi-card kpi-blue"><div class="kpi-icon">👥</div><div><div class="kpi-label">พนักงาน</div><div class="kpi-value" id="kpi-emps">0</div></div></div>
           <div class="kpi-card kpi-green"><div class="kpi-icon">⏱️</div><div><div class="kpi-label">ปกติ (ชม.)</div><div class="kpi-value" id="kpi-normal">0</div></div></div>
@@ -354,7 +403,7 @@
               </div>
               <div class="table-wrapper">
                 <table class="data-table">
-                  <thead><tr><th>วันที่</th><th>พนักงาน</th><th>คลัง</th><th>สถานะ</th><th style="text-align:center;">ตรวจ</th></tr></thead>
+                  <thead><tr><th>วันที่</th><th>พนักงาน</th><th>คลัง</th><th>สถานะ</th><th style="text-align:center;">จัดการ</th></tr></thead>
                   <tbody id="dash-pending-tbody"></tbody>
                 </table>
               </div>
@@ -389,17 +438,27 @@
           </div>
 
           <div class="pill-filters" id="verify-pills">
-            <button class="pill-btn active" data-vfilter="pending">ค้างตรวจ</button>
-            <button class="pill-btn" data-vfilter="missing_in">ลืมเข้า</button>
-            <button class="pill-btn" data-vfilter="missing_out">ลืมออก</button>
-            <button class="pill-btn" data-vfilter="long_cross_day">ข้ามวัน</button>
-            <button class="pill-btn" data-vfilter="over_12">&gt;12 ชม.</button>
-            <button class="pill-btn" data-vfilter="confirmed">ยืนยันแล้ว</button>
+            <button class="pill-btn active" data-vfilter="pending">ค้างตรวจ <span class="pill-count" id="cnt-pending">0</span></button>
+            <button class="pill-btn" data-vfilter="missing_in">ลืมเข้า <span class="pill-count" id="cnt-missing_in">0</span></button>
+            <button class="pill-btn" data-vfilter="missing_out">ลืมออก <span class="pill-count" id="cnt-missing_out">0</span></button>
+            <button class="pill-btn" data-vfilter="long_cross_day">ข้ามวัน <span class="pill-count" id="cnt-long_cross_day">0</span></button>
+            <button class="pill-btn" data-vfilter="over_12">&gt;12 ชม. <span class="pill-count" id="cnt-over_12">0</span></button>
+            <button class="pill-btn" data-vfilter="confirmed">ยืนยันแล้ว <span class="pill-count" id="cnt-confirmed">0</span></button>
           </div>
 
           <div class="table-wrapper">
             <table class="data-table">
-              <thead><tr><th>วันที่</th><th>พนักงาน</th><th>คลัง</th><th>สถานะ</th><th>เวลาจากเครื่อง</th><th>ยืนยันแล้ว</th><th style="text-align:center;">จัดการ</th></tr></thead>
+              <thead>
+                <tr>
+                  <th>วันที่</th>
+                  <th>พนักงาน</th>
+                  <th>คลัง</th>
+                  <th>สถานะ</th>
+                  <th>เวลาจากเครื่อง</th>
+                  <th>ยืนยันแล้ว</th>
+                  <th style="text-align:center;">จัดการ</th>
+                </tr>
+              </thead>
               <tbody id="verify-tbody"></tbody>
             </table>
           </div>
@@ -470,7 +529,6 @@
         <button id="btn-close-drawer" class="btn btn-outline btn-sm">✕</button>
       </div>
 
-      <!-- Live Preview Hours -->
       <div class="live-calc">
         <div><span>รวม</span><b id="live-total">0.0 ชม.</b></div>
         <div><span>ปกติ</span><b id="live-normal" style="color:var(--green);">0.0</b></div>
@@ -480,7 +538,7 @@
       <div id="drawer-flag-box" class="hidden" style="padding:10px 12px; border-radius:12px; background:var(--rose-soft); color:var(--rose); font-size:13px; font-weight:600;"></div>
 
       <div>
-        <div style="font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px;">เวลาจากเครื่อง:</div>
+        <div style="font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px;">เวลาจากเครื่อง (ทั้งหมด):</div>
         <div class="logs-box" id="drawer-logs">-</div>
       </div>
 
@@ -567,6 +625,30 @@
     };
     const getMillis = (ts) => ts?.toMillis ? ts.toMillis() : (typeof ts === "number" ? ts : 0);
 
+    function getAvatarStyle(name) {
+      const palettes = [
+        ["#eff6ff", "#2563eb"], ["#ecfdf5", "#059669"], ["#fef3c7", "#d97706"],
+        ["#f3e8ff", "#7c3aed"], ["#ffe4e6", "#e11d48"], ["#e0f2fe", "#0284c7"]
+      ];
+      let sum = 0;
+      const s = String(name || "A");
+      for (let i = 0; i < s.length; i++) sum += s.charCodeAt(i);
+      const [bg, fg] = palettes[sum % palettes.length];
+      return `background:${bg}; color:${fg};`;
+    }
+
+    function renderScanChips(r) {
+      const dupCount = (r.logs || []).filter(l => l.includes("(ซ้ำ)")).length;
+      const chips = [];
+      if (r.inTime) chips.push(`<span class="scan-chip scan-in">IN ${r.inTime}</span>`);
+      if (r.outTime) {
+        const cross = (r.outDate && r.outDate !== r.date) ? ` (+1ว)` : "";
+        chips.push(`<span class="scan-chip scan-out">OUT ${r.outTime}${cross}</span>`);
+      }
+      if (dupCount > 0) chips.push(`<span class="scan-chip scan-dup">+${dupCount} ซ้ำ</span>`);
+      return `<div class="scan-chips">${chips.length ? chips.join("") : "-"}</div>`;
+    }
+
     function calculateStrictHours(inDate, inTime, outDate, outTime, flag) {
       if (!inTime && outTime) return { total: 0, normal: 0, ot: 0, status: "missing", label: "ลืมเข้า", issueType: "missing_in", needsReview: true };
       if (inTime && !outTime) return { total: 0, normal: 0, ot: 0, status: "missing", label: "ลืมออก", issueType: "missing_out", needsReview: true };
@@ -581,11 +663,16 @@
       const capped = Math.min(rawHours, 12);
       const normal = Math.min(capped, 8);
       const ot = Math.max(0, capped - 8);
+      const isCrossDay = Boolean(outDate && outDate !== inDate);
 
-      let status = "normal", needsReview = false, label = `${rawHours.toFixed(1)}`, issueType = "ok";
-      if (flag === "long_cross_day" || rawHours > 16) { status = "over"; needsReview = true; label = "ข้ามวัน"; issueType = "long_cross_day"; }
-      else if (rawHours > 12) { status = "over"; needsReview = true; issueType = "over_12"; }
-      else if (ot > 0) status = "ot";
+      let status = "normal", needsReview = false, label = `${rawHours.toFixed(1)} ชม.`, issueType = "ok";
+      if (isCrossDay && (flag === "long_cross_day" || rawHours > 16)) {
+        status = "over"; needsReview = true; label = "ข้ามวัน"; issueType = "long_cross_day";
+      } else if (rawHours > 12) {
+        status = "over"; needsReview = true; label = `${rawHours.toFixed(1)} ชม.`; issueType = "over_12";
+      } else if (ot > 0) {
+        status = "ot";
+      }
 
       return { total: rawHours, normal, ot, status, label, issueType, needsReview };
     }
@@ -822,14 +909,19 @@
       const top5 = currentPendingList.slice(0, 5);
       if (!top5.length) { tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:24px; color:var(--text-muted);">🎉 ไม่มีรายการค้าง</td></tr>`; return; }
       tbody.innerHTML = top5.map(r => `
-        <tr>
+        <tr class="clickable-row" data-uid="${r._uid}">
           <td style="white-space:nowrap;"><b>${formatDateDMY(r.date)}</b></td>
-          <td><b>${r.empId} ${r.name}</b></td>
-          <td>${r.depot}</td>
-          <td><span class="flag-tag st-${r.calc.status}">${r.calc.label}</span></td>
-          <td style="text-align:center;"><button class="btn btn-outline btn-sm btn-open-dash" data-uid="${r._uid}">ตรวจ</button></td>
+          <td>
+            <div class="emp-cell">
+              <div class="emp-avatar" style="${getAvatarStyle(r.name)}">${(r.name || "?")[0]}</div>
+              <div><div class="emp-name">${r.name}</div><div class="emp-id">${r.empId}</div></div>
+            </div>
+          </td>
+          <td><span class="depot-chip">${r.depot}</span></td>
+          <td><span class="flag-tag st-${r.calc.status}"><span class="flag-dot"></span>${r.calc.label}</span></td>
+          <td style="text-align:center;"><button class="btn btn-soft btn-sm">ตรวจ →</button></td>
         </tr>`).join("");
-      tbody.querySelectorAll(".btn-open-dash").forEach(b => b.addEventListener("click", () => openDrawer(b.dataset.uid)));
+      tbody.querySelectorAll("tr.clickable-row").forEach(tr => tr.addEventListener("click", () => openDrawer(tr.dataset.uid)));
     }
 
     function renderMatrixTable(emps) {
@@ -847,7 +939,7 @@
           else {
             row += `<td><div class="cell-stack">${recs.map(rec => {
               const cls = rec.adj ? "st-confirmed" : `st-${rec.calc.status}`;
-              const txt = rec.adj ? `${rec.calc.total.toFixed(1)}` : rec.calc.label;
+              const txt = rec.adj ? `${rec.calc.total.toFixed(1)}` : rec.calc.label.replace(" ชม.", "");
               return `<div class="cell-badge ${cls}" data-uid="${rec._uid}">${txt}</div>`;
             }).join("")}</div></td>`;
           }
@@ -863,6 +955,14 @@
       const allIssues = records.filter(r => r.origCalc.needsReview || r.adj);
       const confirmedItems = records.filter(r => r.adj);
       const donePct = allIssues.length === 0 ? 100 : Math.round((confirmedItems.length / allIssues.length) * 100);
+
+      // อัปเดตตัวเลขบนปุ่มตัวกรองทุกปุ่ม
+      document.getElementById("cnt-pending").textContent = currentPendingList.length;
+      document.getElementById("cnt-missing_in").textContent = currentPendingList.filter(r => r.calc.issueType === "missing_in").length;
+      document.getElementById("cnt-missing_out").textContent = currentPendingList.filter(r => r.calc.issueType === "missing_out").length;
+      document.getElementById("cnt-long_cross_day").textContent = currentPendingList.filter(r => r.calc.issueType === "long_cross_day").length;
+      document.getElementById("cnt-over_12").textContent = currentPendingList.filter(r => r.calc.issueType === "over_12").length;
+      document.getElementById("cnt-confirmed").textContent = confirmedItems.length;
 
       if (selDepot === "ALL") {
         signoffEl.innerHTML = `
@@ -893,19 +993,28 @@
       let list = verifyFilter === "pending" ? currentPendingList : verifyFilter === "confirmed" ? confirmedItems : currentPendingList.filter(r => r.calc.issueType === verifyFilter);
       document.getElementById("verify-summary-text").textContent = `${list.length} รายการ`;
       const tbody = document.getElementById("verify-tbody");
-      if (!list.length) { tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:32px; color:var(--text-muted);">🎉 ไม่มีรายการค้าง</td></tr>`; return; }
+      if (!list.length) { tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:36px; color:var(--text-muted);">🎉 ไม่มีรายการค้าง</td></tr>`; return; }
 
       tbody.innerHTML = list.map(r => `
-        <tr>
+        <tr class="clickable-row" data-uid="${r._uid}">
           <td style="white-space:nowrap;"><b>${formatDateDMY(r.date)}</b></td>
-          <td><b>${r.empId} ${r.name}</b></td>
-          <td style="white-space:nowrap;">${r.depot}</td>
-          <td><span class="flag-tag ${r.adj ? 'st-confirmed' : 'st-' + r.calc.status}">${r.adj ? 'ยืนยันแล้ว' : r.calc.label}</span></td>
-          <td style="font-size:13px; color:#475569;">${r.logs ? r.logs.join("<br>") : `${r.inTime || "-"} / ${r.outTime || "-"}`}</td>
-          <td>${r.adj ? `<b>${r.adj.in_time} – ${r.adj.out_time}</b> (${r.calc.total.toFixed(1)} ชม.)` : '-'}</td>
-          <td style="text-align:center;"><button class="btn btn-outline btn-sm btn-open-verify" data-uid="${r._uid}">${r.adj ? 'แก้' : 'ตรวจ'}</button></td>
+          <td>
+            <div class="emp-cell">
+              <div class="emp-avatar" style="${getAvatarStyle(r.name)}">${(r.name || "?")[0]}</div>
+              <div>
+                <div class="emp-name">${r.name}</div>
+                <div class="emp-id">${r.empId}${r.position && r.position !== "-" ? ` • ${r.position}` : ""}</div>
+              </div>
+            </div>
+          </td>
+          <td><span class="depot-chip">${r.depot}</span></td>
+          <td><span class="flag-tag ${r.adj ? 'st-confirmed' : 'st-' + r.calc.status}"><span class="flag-dot"></span>${r.adj ? 'ยืนยันแล้ว' : r.calc.label}</span></td>
+          <td>${renderScanChips(r)}</td>
+          <td>${r.adj ? `<span style="font-weight:600; color:#059669;">${r.adj.in_time}–${r.adj.out_time}</span> <small style="color:var(--text-muted);">(${r.calc.total.toFixed(1)} ชม.)</small>` : '<span style="color:#cbd5e1;">-</span>'}</td>
+          <td style="text-align:center;"><button class="btn btn-soft btn-sm">${r.adj ? 'แก้' : 'ตรวจ →'}</button></td>
         </tr>`).join("");
-      tbody.querySelectorAll(".btn-open-verify").forEach(b => b.addEventListener("click", () => openDrawer(b.dataset.uid)));
+
+      tbody.querySelectorAll("tr.clickable-row").forEach(tr => tr.addEventListener("click", () => openDrawer(tr.dataset.uid)));
     }
 
     function renderHistoryPage() {
@@ -925,7 +1034,7 @@
       document.getElementById("history-depot-count").textContent = `${depotLogs.length} คลัง`;
       document.getElementById("history-depot-tbody").innerHTML = !depotLogs.length
         ? `<tr><td colspan="5" style="text-align:center; padding:24px; color:var(--text-muted);">ยังไม่มีประวัติ</td></tr>`
-        : depotLogs.map(c => `<tr><td><b>${formatFirestoreTime(c.confirmed_at, c.confirmed_at_text)}</b></td><td><b>${c.depot}</b></td><td>${formatMonthMY(c.month)}</td><td>${c.confirmed_by || "-"}</td><td><span class="flag-tag st-confirmed">✓ แล้ว</span></td></tr>`).join("");
+        : depotLogs.map(c => `<tr><td><b>${formatFirestoreTime(c.confirmed_at, c.confirmed_at_text)}</b></td><td><span class="depot-chip">${c.depot}</span></td><td>${formatMonthMY(c.month)}</td><td>${c.confirmed_by || "-"}</td><td><span class="flag-tag st-confirmed"><span class="flag-dot"></span>แล้ว</span></td></tr>`).join("");
 
       const adjLogs = Object.entries(adjustmentsMap).map(([id, a]) => ({ id, ...a, empName: a.emp_name || empInfo[a.emp_id] || "", uid: uidMap[id] || "" }))
         .filter(a => {
@@ -952,7 +1061,7 @@
         ? `<tr><td colspan="8" style="text-align:center; padding:24px; color:var(--text-muted);">ยังไม่มีประวัติ</td></tr>`
         : adjLogs.map(a => {
             const c = calculateStrictHours(a.in_date || a.date, a.in_time, a.out_date || a.date, a.out_time, "ok");
-            return `<tr><td style="font-size:13px; color:var(--text-muted);">${formatFirestoreTime(a.updated_at, a.updated_at_text)}</td><td><b>${formatDateDMY(a.date)}</b></td><td><b>${a.emp_id} ${a.empName}</b></td><td>${a.depot || "-"}</td><td><b>${a.in_time} – ${a.out_time}</b> (${c.total.toFixed(1)} ชม.)</td><td>${a.note || "-"}</td><td style="font-size:13px; color:var(--text-muted);">${a.updated_by || "-"}</td><td style="text-align:center;">${a.uid ? `<button class="btn btn-outline btn-sm btn-open-hist" data-uid="${a.uid}">แก้</button>` : "-"}</td></tr>`;
+            return `<tr><td style="font-size:13px; color:var(--text-muted);">${formatFirestoreTime(a.updated_at, a.updated_at_text)}</td><td><b>${formatDateDMY(a.date)}</b></td><td><b>${a.emp_id} ${a.empName}</b></td><td><span class="depot-chip">${a.depot || "-"}</span></td><td><b>${a.in_time} – ${a.out_time}</b> (${c.total.toFixed(1)} ชม.)</td><td>${a.note || "-"}</td><td style="font-size:13px; color:var(--text-muted);">${a.updated_by || "-"}</td><td style="text-align:center;">${a.uid ? `<button class="btn btn-soft btn-sm btn-open-hist" data-uid="${a.uid}">แก้</button>` : "-"}</td></tr>`;
           }).join("");
       adjTbody.querySelectorAll(".btn-open-hist").forEach(b => b.addEventListener("click", () => openDrawer(b.dataset.uid)));
     }
@@ -975,7 +1084,6 @@
       renderAll();
     }));
 
-    // Smart Drawer + Live Preview + Save & Next
     function updateLivePreview() {
       const c = calculateStrictHours(
         document.getElementById("edit-in-date").value,
