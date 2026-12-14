@@ -97,15 +97,15 @@
     .role-tag { font-size: 12px; font-weight: 700; color: var(--green); background: var(--green-soft); padding: 3px 10px; border-radius: 999px; }
 
     /* Row 2: Dark Green Pill Nav + Inline Filters */
-    .nav-filter-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .nav-filter-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
     .forest-nav {
       display: inline-flex; align-items: center; gap: 6px; padding: 6px;
       background: var(--forest); border-radius: var(--radius-pill);
       box-shadow: 0 6px 16px rgba(15, 61, 46, 0.16); flex-wrap: wrap;
     }
     .nav-pill {
-      height: 44px; padding: 0 20px; border-radius: var(--radius-pill); border: none;
-      background: transparent; color: #d1e7dd; font-size: 16px; font-weight: 500;
+      height: 44px; padding: 0 18px; border-radius: var(--radius-pill); border: none;
+      background: transparent; color: #d1e7dd; font-size: 15.5px; font-weight: 500;
       cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.15s;
     }
     .nav-pill:hover { color: #fff; background: rgba(255,255,255,0.08); }
@@ -116,14 +116,24 @@
     }
     .nav-pill-count.warn { background: #ef4444; color: #fff; }
 
-    .inline-filters { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .inline-filters { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .filter-label { font-size: 15px; font-weight: 600; color: var(--text-secondary); }
     .pill-select {
-      height: 46px; padding: 0 18px; border-radius: var(--radius-pill); border: 1px solid var(--border);
+      height: 44px; padding: 0 16px; border-radius: var(--radius-pill); border: 1px solid var(--border);
       background: #fff; font-size: 15px; font-weight: 500; color: var(--text); outline: none;
       box-shadow: 0 2px 6px rgba(0,0,0,0.02); cursor: pointer;
     }
     .pill-select:focus { border-color: var(--green); }
+    .range-group {
+      display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px;
+      border-radius: var(--radius-pill); border: 1px solid var(--border); background: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    }
+    .range-date-input {
+      border: none; background: transparent; font-size: 14.5px; font-weight: 500;
+      color: var(--text); outline: none; cursor: pointer;
+    }
+    .range-sep { color: var(--text-muted); font-weight: 600; }
 
     /* Loading */
     .loading-bar {
@@ -331,7 +341,15 @@
       <div class="inline-filters">
         <span class="filter-label">ตัวกรอง</span>
         <select id="filter-depot" class="pill-select"></select>
-        <input type="month" id="filter-month" class="pill-select" value="2026-08" />
+        <select id="filter-position" class="pill-select">
+          <option value="ALL">ทุกตำแหน่ง</option>
+        </select>
+        <div class="range-group" title="ช่วงวันที่ 1 ถึงสิ้นเดือน (ค่าเริ่มต้นคือเดือนปัจจุบัน)">
+          <span style="font-size:13px; color:var(--text-muted); font-weight:600;">ช่วงวันที่</span>
+          <input type="date" id="filter-date-start" class="range-date-input" />
+          <span class="range-sep">–</span>
+          <input type="date" id="filter-date-end" class="range-date-input" />
+        </div>
       </div>
     </div>
 
@@ -367,7 +385,7 @@
 
       <section class="card section-card">
         <div class="section-head">
-          <div class="section-title">ชั่วโมงทำงานประจำวัน (ปกติ + OT)</div>
+          <div class="section-title" id="chart-section-title">ชั่วโมงทำงานประจำวัน (ปกติ + OT)</div>
           <div class="legend">
             <span><span class="leg-dot" style="background:#198754;"></span>เวลาปกติ</span>
             <span><span class="leg-dot" style="background:#6ee7b7;"></span>OT</span>
@@ -405,7 +423,7 @@
 
         <div class="verify-split">
           <div class="verify-sidebar">
-            <input type="text" id="filter-search" class="side-search" placeholder="ค้นหารหัส, ชื่อ, ตำแหน่ง..." />
+            <input type="text" id="filter-search" class="side-search" placeholder="ค้นหารหัส หรือชื่อ..." />
             <button class="side-filter-btn active" data-vfilter="pending"><span>ต้องตรวจสอบ</span><span class="count-circle" id="cnt-pending">0</span></button>
             <button class="side-filter-btn" data-vfilter="missing_in"><span>ลืมสแกนเข้า</span><span class="count-circle" id="cnt-missing_in">0</span></button>
             <button class="side-filter-btn" data-vfilter="missing_out"><span>ลืมสแกนออก</span><span class="count-circle" id="cnt-missing_out">0</span></button>
@@ -479,7 +497,7 @@
         </div>
         <div class="table-wrapper">
           <table class="clean-table">
-            <thead><tr><th>บันทึกเมื่อ</th><th>วันที่</th><th>พนักงาน</th><th>คลัง</th><th>เวลาที่ยืนยัน</th><th>หมายเหตุ</th><th>ผู้ยืนยัน</th><th>จัดการ</th></tr></thead>
+            <thead><tr><th>บันทึกเมื่อ</th><th>วันที่</th><th>พนักงาน</th><th>ตำแหน่ง</th><th>คลัง</th><th>เวลาที่ยืนยัน</th><th>หมายเหตุ</th><th>ผู้ยืนยัน</th><th>จัดการ</th></tr></thead>
             <tbody id="history-adj-tbody"></tbody>
           </table>
         </div>
@@ -567,6 +585,39 @@
     let currentUser = null, userRoleData = null;
     let attendanceData = [], adjustmentsMap = {}, confirmationsMap = {};
     let activeEditContext = null, currentPendingList = [], verifyFilter = "pending";
+    let lastFetchedMonthsKey = "";
+
+    // ตั้งค่าเริ่มต้น: วันที่ 1 ถึงวันสุดท้ายของเดือนปัจจุบัน
+    function initCurrentMonthRange() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = now.getMonth(); // 0-indexed
+      const pad = n => String(n).padStart(2, "0");
+      const firstDay = `${y}-${pad(m + 1)}-01`;
+      const lastDayDate = new Date(y, m + 1, 0);
+      const lastDay = `${y}-${pad(m + 1)}-${pad(lastDayDate.getDate())}`;
+      document.getElementById("filter-date-start").value = firstDay;
+      document.getElementById("filter-date-end").value = lastDay;
+    }
+    initCurrentMonthRange();
+
+    function getMonthsInRange(startStr, endStr) {
+      if (!startStr || !endStr) return [];
+      const s = new Date(`${startStr}T00:00:00`);
+      const e = new Date(`${endStr}T00:00:00`);
+      if (isNaN(s) || isNaN(e)) return [];
+      const minD = s <= e ? s : e;
+      const maxD = s <= e ? e : s;
+      const pad = n => String(n).padStart(2, "0");
+      const months = [];
+      const cur = new Date(minD.getFullYear(), minD.getMonth(), 1);
+      const endM = new Date(maxD.getFullYear(), maxD.getMonth(), 1);
+      while (cur <= endM) {
+        months.push(`${cur.getFullYear()}-${pad(cur.getMonth() + 1)}`);
+        cur.setMonth(cur.getMonth() + 1);
+      }
+      return months;
+    }
 
     const normalizeDepot = (name) => String(name || "").replace(/^คลัง/, "").trim();
     const formatDateDMY = (iso) => {
@@ -682,7 +733,7 @@
         document.getElementById("ui-role-badge").textContent = (userRoleData.role || "USER").toUpperCase();
         populateDepotFilter();
         authScr.classList.add("hidden"); appScr.classList.remove("hidden");
-        await loadAllData();
+        await loadAllData(true);
       } catch (err) {
         errBox.innerHTML = err.message; errBox.classList.remove("hidden"); btnDen.classList.remove("hidden");
       }
@@ -700,39 +751,103 @@
       }
     }
 
-    async function loadAllData() {
-      const m = document.getElementById("filter-month").value;
-      setLoading(true, `กำลังโหลดข้อมูลเดือน ${formatMonthMY(m)}...`);
-      try {
-        const [attSnap, adjSnap, confSnap] = await Promise.all([
-          getDocs(query(collection(db, "attendance_snapshots"), where("month", "==", m))),
-          getDocs(collection(db, "adjustments")),
-          getDocs(query(collection(db, "depot_confirmations"), where("month", "==", m))).catch(() => ({ forEach: () => {} }))
-        ]);
-        attendanceData = []; let lastUp = "";
-        attSnap.forEach(d => {
-          const data = d.data();
-          if (data.updated_at && data.updated_at > lastUp) lastUp = data.updated_at;
-          if (data.records_json) JSON.parse(data.records_json).forEach((rec, i) => { rec._uid = `${rec.empId}_${rec.date}_${i}`; attendanceData.push(rec); });
-        });
-        adjustmentsMap = {}; adjSnap.forEach(d => adjustmentsMap[d.id] = d.data());
-        confirmationsMap = {}; confSnap.forEach(d => confirmationsMap[d.id] = d.data());
-        if (lastUp) document.getElementById("ui-sync-time").textContent = `ปกติ 8 ชม. + OT สูงสุด 4 ชม. • อัปเดตล่าสุด: ${formatDateTimeDMY(lastUp)}`;
+    function populatePositionFilter() {
+      const posSel = document.getElementById("filter-position");
+      const prevVal = posSel.value || "ALL";
+      const positions = new Set();
+      attendanceData.forEach(r => {
+        const p = String(r.position || "").trim();
+        if (p && p !== "-") positions.add(p);
+      });
+      const sorted = Array.from(positions).sort((a, b) => a.localeCompare(b, "th"));
+      posSel.innerHTML = `<option value="ALL">ทุกตำแหน่ง</option>` + sorted.map(p => `<option value="${p}">${p}</option>`).join("");
+      if (sorted.includes(prevVal)) posSel.value = prevVal;
+      else posSel.value = "ALL";
+    }
+
+    async function loadAllData(force = false) {
+      const startStr = document.getElementById("filter-date-start").value;
+      const endStr = document.getElementById("filter-date-end").value;
+      const months = getMonthsInRange(startStr, endStr);
+      if (!months.length) return;
+
+      const monthsKey = months.join(",");
+      if (!force && monthsKey === lastFetchedMonthsKey && attendanceData.length > 0) {
         renderAll();
-      } catch (err) { showToast("โหลดไม่สำเร็จ: " + err.message); }
-      finally { setLoading(false); }
+        return;
+      }
+
+      setLoading(true, `กำลังโหลดข้อมูล (${formatDateDMY(startStr)} – ${formatDateDMY(endStr)})...`);
+      try {
+        const attPromises = months.map(m => getDocs(query(collection(db, "attendance_snapshots"), where("month", "==", m))));
+        const confPromises = months.map(m => getDocs(query(collection(db, "depot_confirmations"), where("month", "==", m))).catch(() => ({ forEach: () => {} })));
+
+        const [attSnaps, adjSnap, confSnaps] = await Promise.all([
+          Promise.all(attPromises),
+          getDocs(collection(db, "adjustments")),
+          Promise.all(confPromises)
+        ]);
+
+        attendanceData = [];
+        let lastUp = "";
+        attSnaps.forEach(snap => {
+          snap.forEach(d => {
+            const data = d.data();
+            if (data.updated_at && data.updated_at > lastUp) lastUp = data.updated_at;
+            if (data.records_json) {
+              JSON.parse(data.records_json).forEach((rec, i) => {
+                rec._uid = `${rec.empId}_${rec.date}_${i}`;
+                attendanceData.push(rec);
+              });
+            }
+          });
+        });
+
+        adjustmentsMap = {};
+        adjSnap.forEach(d => adjustmentsMap[d.id] = d.data());
+
+        confirmationsMap = {};
+        confSnaps.forEach(snap => {
+          snap.forEach(d => confirmationsMap[d.id] = d.data());
+        });
+
+        lastFetchedMonthsKey = monthsKey;
+        populatePositionFilter();
+        if (lastUp) {
+          document.getElementById("ui-sync-time").textContent = `ปกติ 8 ชม. + OT สูงสุด 4 ชม. • อัปเดตล่าสุด: ${formatDateTimeDMY(lastUp)}`;
+        }
+        renderAll();
+      } catch (err) {
+        showToast("โหลดไม่สำเร็จ: " + err.message);
+      } finally {
+        setLoading(false);
+      }
     }
 
     function getFilteredRecords() {
       const selDepot = document.getElementById("filter-depot").value;
+      const selPos = document.getElementById("filter-position").value;
       const q = document.getElementById("filter-search").value.trim().toLowerCase();
+
+      const rawStart = document.getElementById("filter-date-start").value;
+      const rawEnd = document.getElementById("filter-date-end").value;
+      const minDate = rawStart && rawEnd && rawStart > rawEnd ? rawEnd : rawStart;
+      const maxDate = rawStart && rawEnd && rawStart > rawEnd ? rawStart : rawEnd;
+
       const allowed = (userRoleData.depots || []).map(normalizeDepot);
       const isAll = (userRoleData.depots || []).includes("ALL");
 
       return attendanceData.filter(r => {
+        if (minDate && r.date < minDate) return false;
+        if (maxDate && r.date > maxDate) return false;
+
         const normD = normalizeDepot(r.depot);
         if (!isAll && !allowed.includes(normD)) return false;
         if (selDepot !== "ALL" && normD !== normalizeDepot(selDepot)) return false;
+
+        const posVal = String(r.position || "").trim();
+        if (selPos !== "ALL" && posVal !== selPos) return false;
+
         if (q && !`${r.empId} ${r.name} ${r.position} ${r.depot}`.toLowerCase().includes(q)) return false;
         return true;
       }).map(r => {
@@ -747,7 +862,14 @@
 
     function renderAll() {
       const selDepot = document.getElementById("filter-depot").value;
-      document.getElementById("ui-depot-badge").textContent = selDepot === "ALL" ? "ทุกคลัง" : selDepot;
+      const selPos = document.getElementById("filter-position").value;
+      const depotLabel = selDepot === "ALL" ? "ทุกคลัง" : selDepot;
+      const posLabel = selPos === "ALL" ? "" : ` • ${selPos}`;
+      document.getElementById("ui-depot-badge").textContent = `${depotLabel}${posLabel}`;
+
+      const startStr = document.getElementById("filter-date-start").value;
+      const endStr = document.getElementById("filter-date-end").value;
+      document.getElementById("chart-section-title").textContent = `ชั่วโมงทำงานประจำวัน (${formatDateDMY(startStr)} – ${formatDateDMY(endStr)})`;
 
       const records = getFilteredRecords();
       currentPendingList = records.filter(r => r.isPending).sort((a, b) => a.date.localeCompare(b.date) || a.empId.localeCompare(b.empId));
@@ -841,7 +963,12 @@
     }
 
     function renderVerificationPage(records) {
-      const selDepot = document.getElementById("filter-depot").value, m = document.getElementById("filter-month").value;
+      const selDepot = document.getElementById("filter-depot").value;
+      const startStr = document.getElementById("filter-date-start").value;
+      const endStr = document.getElementById("filter-date-end").value;
+      const rangeLabel = `${formatDateDMY(startStr)} – ${formatDateDMY(endStr)}`;
+      const activeMonth = (startStr || "").slice(0, 7);
+
       const signoffEl = document.getElementById("signoff-container");
       const allIssues = records.filter(r => r.origCalc.needsReview || r.adj);
       const confirmedItems = records.filter(r => r.adj);
@@ -856,25 +983,25 @@
       if (selDepot === "ALL") {
         signoffEl.innerHTML = `
           <div class="section-head" style="margin-bottom:12px;">
-            <div class="section-title">สถานะปิดยอดประจำเดือน ${formatMonthMY(m)}</div>
+            <div class="section-title">สถานะปิดยอดเดือน ${formatMonthMY(activeMonth)} (${rangeLabel})</div>
             <span style="font-size:16px; font-weight:700; color:var(--green);">${Object.keys(confirmationsMap).length} / ${ALL_DEPOTS.length} คลัง</span>
           </div>
           <div class="depot-grid">${ALL_DEPOTS.map(d => {
-            const c = confirmationsMap[`${m}_${normalizeDepot(d)}`];
+            const c = confirmationsMap[`${activeMonth}_${normalizeDepot(d)}`];
             return `<div class="depot-item ${c ? 'done' : ''}"><div style="display:flex; justify-content:space-between;"><b>${d}</b><span class="${c ? 'st-text-ok' : ''}" style="font-size:14px;">${c ? 'ยืนยันแล้ว' : 'รอยืนยัน'}</span></div><div style="color:var(--text-muted); font-size:13px; margin-top:2px;">${c ? c.confirmed_by : '-'}</div></div>`;
           }).join("")}</div>`;
       } else {
-        const c = confirmationsMap[`${m}_${normalizeDepot(selDepot)}`], canEdit = Boolean(userRoleData?.can_edit);
+        const c = confirmationsMap[`${activeMonth}_${normalizeDepot(selDepot)}`], canEdit = Boolean(userRoleData?.can_edit);
         signoffEl.innerHTML = `
           <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px;">
             <div>
-              <div class="section-title">${selDepot} (${formatMonthMY(m)})</div>
+              <div class="section-title">${selDepot} (${rangeLabel})</div>
               <div style="font-size:15px; color:var(--text-muted); margin-top:6px;">ตรวจแล้ว <b>${confirmedItems.length}/${allIssues.length}</b> • ค้าง <b style="color:var(--danger);">${currentPendingList.length}</b>${c ? ` • <span class="st-text-ok">ปิดยอดแล้วโดย ${c.confirmed_by}</span>` : ''}</div>
             </div>
             <button id="btn-confirm-depot" class="btn btn-green" ${!canEdit ? 'disabled' : ''}>${c ? 'อัปเดตปิดยอด' : 'ยืนยันปิดยอดประจำเดือน'}</button>
           </div>`;
         const b = document.getElementById("btn-confirm-depot");
-        if (b && canEdit) b.addEventListener("click", () => handleDepotConfirm(m, selDepot, currentPendingList.length));
+        if (b && canEdit) b.addEventListener("click", () => handleDepotConfirm(activeMonth, selDepot, currentPendingList.length));
       }
 
       let list = verifyFilter === "pending" ? currentPendingList : verifyFilter === "confirmed" ? confirmedItems : currentPendingList.filter(r => r.calc.issueType === verifyFilter);
@@ -904,11 +1031,20 @@
     }
 
     function renderHistoryPage() {
-      const m = document.getElementById("filter-month").value, selDepot = document.getElementById("filter-depot").value;
+      const selDepot = document.getElementById("filter-depot").value;
+      const selPos = document.getElementById("filter-position").value;
       const q = document.getElementById("filter-search").value.trim().toLowerCase();
+      const rawStart = document.getElementById("filter-date-start").value;
+      const rawEnd = document.getElementById("filter-date-end").value;
+      const minDate = rawStart && rawEnd && rawStart > rawEnd ? rawEnd : rawStart;
+      const maxDate = rawStart && rawEnd && rawStart > rawEnd ? rawStart : rawEnd;
+
       const allowed = (userRoleData.depots || []).map(normalizeDepot), isAll = (userRoleData.depots || []).includes("ALL");
       const empInfo = {}, uidMap = {};
-      attendanceData.forEach(r => { empInfo[r.empId] = r.name; uidMap[`${r.empId}_${r.date}`] = r._uid; });
+      attendanceData.forEach(r => {
+        empInfo[r.empId] = { name: r.name, position: r.position };
+        uidMap[`${r.empId}_${r.date}`] = r._uid;
+      });
 
       const depotLogs = Object.values(confirmationsMap).filter(c => {
         const nd = normalizeDepot(c.depot);
@@ -922,14 +1058,23 @@
         ? `<tr><td colspan="5" style="text-align:center; padding:28px; color:var(--text-muted);">ยังไม่มีประวัติ</td></tr>`
         : depotLogs.map(c => `<tr><td><b>${formatFirestoreTime(c.confirmed_at, c.confirmed_at_text)}</b></td><td>${c.depot}</td><td>${formatMonthMY(c.month)}</td><td>${c.confirmed_by || "-"}</td><td><span class="st-text-ok">ยืนยันแล้ว</span></td></tr>`).join("");
 
-      const adjLogs = Object.entries(adjustmentsMap).map(([id, a]) => ({ id, ...a, empName: a.emp_name || empInfo[a.emp_id] || "", uid: uidMap[id] || "" }))
-        .filter(a => {
-          if (!String(a.date || "").startsWith(m)) return false;
-          const nd = normalizeDepot(a.depot);
-          if (!isAll && !allowed.includes(nd)) return false;
-          if (selDepot !== "ALL" && nd !== normalizeDepot(selDepot)) return false;
-          return !q || `${a.emp_id} ${a.empName} ${a.depot} ${a.updated_by} ${a.note || ""}`.toLowerCase().includes(q);
-        }).sort((a, b) => getMillis(b.updated_at) - getMillis(a.updated_at));
+      const adjLogs = Object.entries(adjustmentsMap).map(([id, a]) => {
+        const info = empInfo[a.emp_id] || {};
+        return {
+          id, ...a,
+          empName: a.emp_name || info.name || "",
+          posName: a.position || info.position || "-",
+          uid: uidMap[id] || ""
+        };
+      }).filter(a => {
+        if (minDate && a.date < minDate) return false;
+        if (maxDate && a.date > maxDate) return false;
+        const nd = normalizeDepot(a.depot);
+        if (!isAll && !allowed.includes(nd)) return false;
+        if (selDepot !== "ALL" && nd !== normalizeDepot(selDepot)) return false;
+        if (selPos !== "ALL" && String(a.posName || "").trim() !== selPos) return false;
+        return !q || `${a.emp_id} ${a.empName} ${a.posName} ${a.depot} ${a.updated_by} ${a.note || ""}`.toLowerCase().includes(q);
+      }).sort((a, b) => getMillis(b.updated_at) - getMillis(a.updated_at));
 
       const hb = document.getElementById("tab-history-badge");
       hb.textContent = adjLogs.length; hb.classList.toggle("hidden", !adjLogs.length);
@@ -937,15 +1082,16 @@
       document.getElementById("history-adj-count").textContent = `${adjLogs.length} รายการ`;
       const adjTbody = document.getElementById("history-adj-tbody");
       adjTbody.innerHTML = !adjLogs.length
-        ? `<tr><td colspan="8" style="text-align:center; padding:28px; color:var(--text-muted);">ยังไม่มีประวัติ</td></tr>`
+        ? `<tr><td colspan="9" style="text-align:center; padding:28px; color:var(--text-muted);">ยังไม่มีประวัติ</td></tr>`
         : adjLogs.map(a => {
             const c = calculateStrictHours(a.in_date || a.date, a.in_time, a.out_date || a.date, a.out_time, "ok");
-            return `<tr><td style="font-size:14px; color:var(--text-muted);">${formatFirestoreTime(a.updated_at, a.updated_at_text)}</td><td><b>${formatDateDMY(a.date)}</b></td><td><b>${a.emp_id} ${a.empName}</b></td><td>${normalizeDepot(a.depot)}</td><td><b>${a.in_time} – ${a.out_time}</b> (${c.total.toFixed(1)} ชม.)</td><td>${a.note || "-"}</td><td style="font-size:14px; color:var(--text-muted);">${a.updated_by || "-"}</td><td>${a.uid ? `<button class="tbl-btn btn-open-hist" data-uid="${a.uid}">แก้ไข</button>` : "-"}</td></tr>`;
+            return `<tr><td style="font-size:14px; color:var(--text-muted);">${formatFirestoreTime(a.updated_at, a.updated_at_text)}</td><td><b>${formatDateDMY(a.date)}</b></td><td><b>${a.emp_id} ${a.empName}</b></td><td>${a.posName || "-"}</td><td>${normalizeDepot(a.depot)}</td><td><b>${a.in_time} – ${a.out_time}</b> (${c.total.toFixed(1)} ชม.)</td><td>${a.note || "-"}</td><td style="font-size:14px; color:var(--text-muted);">${a.updated_by || "-"}</td><td>${a.uid ? `<button class="tbl-btn btn-open-hist" data-uid="${a.uid}">แก้ไข</button>` : "-"}</td></tr>`;
           }).join("");
       adjTbody.querySelectorAll(".btn-open-hist").forEach(b => b.addEventListener("click", () => openDrawer(b.dataset.uid)));
     }
 
     async function handleDepotConfirm(month, depotName, pendingCount) {
+      if (!month) return;
       if (pendingCount > 0 && !confirm(`ค้างตรวจ ${pendingCount} รายการ ยืนยันปิดยอดเลยหรือไม่?`)) return;
       try {
         const key = `${month}_${normalizeDepot(depotName)}`;
@@ -1038,10 +1184,12 @@
     document.getElementById("drawer-form").addEventListener("submit", (e) => { e.preventDefault(); saveAdjustment(false); });
     document.getElementById("btn-save-next").addEventListener("click", () => saveAdjustment(true));
 
-    document.getElementById("filter-month").addEventListener("change", loadAllData);
+    document.getElementById("filter-date-start").addEventListener("change", () => loadAllData(false));
+    document.getElementById("filter-date-end").addEventListener("change", () => loadAllData(false));
     document.getElementById("filter-depot").addEventListener("change", renderAll);
+    document.getElementById("filter-position").addEventListener("change", renderAll);
     document.getElementById("filter-search").addEventListener("input", renderAll);
-    document.getElementById("btn-refresh").addEventListener("click", loadAllData);
+    document.getElementById("btn-refresh").addEventListener("click", () => loadAllData(true));
   </script>
 </body>
 </html>
