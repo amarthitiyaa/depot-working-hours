@@ -233,7 +233,7 @@
     #matrix-table th, #matrix-table td { padding: 7px 2px; text-align: center; border-bottom: 1px solid #f1f5f3; }
     #matrix-table th { background: var(--mint-head); color: var(--text-secondary); font-size: 13px; font-weight: 600; }
     #matrix-table th.emp-col, #matrix-table td.emp-col {
-      width: 220px; text-align: left; padding: 10px 12px; border-right: 1px solid var(--border);
+      width: 240px; text-align: left; padding: 10px 12px; border-right: 1px solid var(--border);
       overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px;
     }
     #matrix-table th.sum-col, #matrix-table td.sum-col { width: 58px; font-weight: 700; background: #fafcfb; border-left: 1px solid var(--border); font-size: 13px; }
@@ -405,7 +405,7 @@
 
         <div class="verify-split">
           <div class="verify-sidebar">
-            <input type="text" id="filter-search" class="side-search" placeholder="ค้นหารหัส หรือชื่อ..." />
+            <input type="text" id="filter-search" class="side-search" placeholder="ค้นหารหัส, ชื่อ, ตำแหน่ง..." />
             <button class="side-filter-btn active" data-vfilter="pending"><span>ต้องตรวจสอบ</span><span class="count-circle" id="cnt-pending">0</span></button>
             <button class="side-filter-btn" data-vfilter="missing_in"><span>ลืมสแกนเข้า</span><span class="count-circle" id="cnt-missing_in">0</span></button>
             <button class="side-filter-btn" data-vfilter="missing_out"><span>ลืมสแกนออก</span><span class="count-circle" id="cnt-missing_out">0</span></button>
@@ -419,6 +419,7 @@
               <thead>
                 <tr>
                   <th>พนักงาน</th>
+                  <th>ตำแหน่ง</th>
                   <th>คลัง</th>
                   <th>เริ่มงาน</th>
                   <th>จบงาน</th>
@@ -771,7 +772,7 @@
         if (!dailyStats[d]) dailyStats[d] = { normal: 0, ot: 0 };
         dailyStats[d].normal += r.calc.normal; dailyStats[d].ot += r.calc.ot;
 
-        if (!empMap[r.empId]) empMap[r.empId] = { empId: r.empId, name: r.name, depot: r.depot, sumNorm: 0, sumOt: 0, days: {} };
+        if (!empMap[r.empId]) empMap[r.empId] = { empId: r.empId, name: r.name, position: r.position, depot: r.depot, sumNorm: 0, sumOt: 0, days: {} };
         empMap[r.empId].sumNorm += r.calc.normal;
         empMap[r.empId].sumOt += r.calc.ot;
         if (!empMap[r.empId].days[d]) empMap[r.empId].days[d] = [];
@@ -822,7 +823,7 @@
 
       if (!emps.length) { tbody.innerHTML = `<tr><td colspan="34" style="padding:36px; color:var(--text-muted); font-size:16px;">ไม่พบข้อมูล</td></tr>`; return; }
       tbody.innerHTML = emps.map(emp => {
-        let row = `<tr><td class="emp-col" title="${emp.empId} ${emp.name}"><b>${emp.empId} ${emp.name}</b><br><small style="color:var(--text-muted); font-size:12px;">${emp.depot}</small></td>`;
+        let row = `<tr><td class="emp-col" title="${emp.empId} ${emp.name} (${emp.position || '-'})"><b>${emp.empId} ${emp.name}</b><br><small style="color:var(--text-muted); font-size:12px;">${emp.position || "-"} • ${emp.depot}</small></td>`;
         for (let d = 1; d <= 31; d++) {
           const recs = emp.days[d];
           if (!recs?.length) row += `<td style="color:#d1d5db; font-size:12px;">-</td>`;
@@ -879,7 +880,7 @@
       let list = verifyFilter === "pending" ? currentPendingList : verifyFilter === "confirmed" ? confirmedItems : currentPendingList.filter(r => r.calc.issueType === verifyFilter);
       document.getElementById("verify-summary-text").textContent = `${list.length} รายการ`;
       const tbody = document.getElementById("verify-tbody");
-      if (!list.length) { tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:36px; color:var(--text-muted); font-size:16px;">ไม่มีรายการ</td></tr>`; return; }
+      if (!list.length) { tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:36px; color:var(--text-muted); font-size:16px;">ไม่มีรายการ</td></tr>`; return; }
 
       tbody.innerHTML = list.map(r => {
         const stCls = r.adj ? "st-text-ok" : r.calc.status === "missing" ? "st-text-warn" : "st-text-danger";
@@ -890,6 +891,7 @@
         return `
           <tr class="clickable" data-uid="${r._uid}">
             <td><b>${r.name}</b><br><small style="color:var(--text-muted); font-size:13px;">${r.empId}</small></td>
+            <td style="white-space:nowrap;">${r.position || "-"}</td>
             <td>${normalizeDepot(r.depot)}</td>
             <td style="white-space:nowrap;">${startTxt}</td>
             <td style="white-space:nowrap;">${endTxt}</td>
@@ -980,7 +982,7 @@
       activeEditContext = { ...raw, adjKey };
 
       document.getElementById("drawer-title").textContent = `${raw.empId} ${raw.name}`;
-      document.getElementById("drawer-subtitle").textContent = `${raw.depot} • ${formatDateDMY(raw.date)}`;
+      document.getElementById("drawer-subtitle").textContent = `${raw.position || "-"} • ${raw.depot} • ${formatDateDMY(raw.date)}`;
 
       const flagBox = document.getElementById("drawer-flag-box");
       if (raw.flagText) { flagBox.textContent = raw.flagText; flagBox.classList.remove("hidden"); }
