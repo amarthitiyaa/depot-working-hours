@@ -30,7 +30,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Prompt', sans-serif; }
-    body { background: var(--bg); color: var(--text); font-size: 14px; min-height: 100vh; }
+    body { background: var(--bg); color: var(--text); font-size: 16px; min-height: 100vh; }
     .hidden { display: none !important; }
 
     .card {
@@ -41,9 +41,9 @@
     }
 
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      height: 40px; padding: 0 18px; border-radius: var(--radius-pill); border: 1px solid transparent;
-      cursor: pointer; font-size: 14px; font-weight: 500; transition: all 0.16s ease; white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: 46px; padding: 0 22px; border-radius: var(--radius-pill); border: 1px solid transparent;
+      cursor: pointer; font-size: 15px; font-weight: 600; transition: all 0.16s ease; white-space: nowrap;
     }
     .btn-green { background: var(--green); color: #fff; box-shadow: 0 4px 12px rgba(25, 135, 84, 0.22); }
     .btn-green:hover { background: var(--green-hover); }
@@ -51,7 +51,7 @@
     .btn-forest:hover { background: #0a2b20; }
     .btn-outline { background: #fff; color: var(--text-secondary); border-color: #d1d5db; }
     .btn-outline:hover { border-color: var(--green); color: var(--green); }
-    .btn-sm { height: 30px; padding: 0 14px; font-size: 12px; }
+    .btn-sm { height: 36px; padding: 0 16px; font-size: 14px; }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
     /* Auth */
@@ -59,86 +59,86 @@
       min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
       background: linear-gradient(135deg, #eef6f2 0%, #f6f8f7 100%);
     }
-    .auth-card { width: 100%; max-width: 400px; padding: 40px 32px; text-align: center; }
+    .auth-card { width: 100%; max-width: 440px; padding: 44px 36px; text-align: center; }
     .logo-circle {
-      width: 54px; height: 54px; border-radius: 50%; background: var(--green-soft);
+      width: 62px; height: 62px; border-radius: 50%; background: var(--green-soft);
       color: var(--green); display: flex; align-items: center; justify-content: center;
-      font-size: 20px; font-weight: 700; margin: 0 auto 16px; border: 1px solid #cce7d8;
+      font-size: 22px; font-weight: 700; margin: 0 auto 18px; border: 1px solid #cce7d8;
     }
-    .auth-card h1 { font-size: 21px; font-weight: 700; margin-bottom: 6px; }
-    .auth-card p { font-size: 13px; color: var(--text-muted); margin-bottom: 24px; }
-    .btn-google { width: 100%; height: 46px; background: #fff; border: 1px solid #d1d5db; color: var(--text); }
+    .auth-card h1 { font-size: 25px; font-weight: 700; margin-bottom: 8px; }
+    .auth-card p { font-size: 15px; color: var(--text-muted); margin-bottom: 28px; }
+    .btn-google { width: 100%; height: 52px; font-size: 16px; background: #fff; border: 1px solid #d1d5db; color: var(--text); }
     .btn-google:hover { background: #f9fafb; border-color: var(--green); }
 
-    /* Main Container */
-    #app-screen { width: 100%; max-width: 1560px; margin: 0 auto; padding: 18px 24px 32px; display: flex; flex-direction: column; gap: 16px; }
+    /* Full-Width Main Container (100%) */
+    #app-screen { width: 100%; max-width: 100%; margin: 0 auto; padding: 18px 22px 36px; display: flex; flex-direction: column; gap: 18px; }
 
     /* Row 1: Header */
     .header-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-    .header-left { display: flex; align-items: center; gap: 14px; }
+    .header-left { display: flex; align-items: center; gap: 16px; }
     .header-icon {
-      width: 44px; height: 44px; border-radius: 50%; background: #fff; border: 1px solid var(--border);
-      color: var(--green); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px;
+      width: 50px; height: 50px; border-radius: 50%; background: #fff; border: 1px solid var(--border);
+      color: var(--green); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px;
       box-shadow: var(--shadow);
     }
-    .header-title-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .header-title-wrap h1 { font-size: 21px; font-weight: 700; color: var(--text); line-height: 1.2; }
+    .header-title-wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .header-title-wrap h1 { font-size: 26px; font-weight: 700; color: var(--text); line-height: 1.2; }
     .depot-badge-top {
-      padding: 3px 12px; border-radius: var(--radius-pill); background: #e8eef0;
-      color: var(--text-secondary); font-size: 12px; font-weight: 600;
+      padding: 4px 14px; border-radius: var(--radius-pill); background: #e8eef0;
+      color: var(--text-secondary); font-size: 14px; font-weight: 600;
     }
-    .header-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .header-sub { font-size: 14px; color: var(--text-muted); margin-top: 3px; }
 
-    .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .header-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .user-pill {
-      display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px;
-      background: #fff; border: 1px solid var(--border); border-radius: var(--radius-pill); font-size: 13px;
+      display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 16px;
+      background: #fff; border: 1px solid var(--border); border-radius: var(--radius-pill); font-size: 15px;
     }
-    .role-tag { font-size: 11px; font-weight: 600; color: var(--green); background: var(--green-soft); padding: 2px 8px; border-radius: 999px; }
+    .role-tag { font-size: 12px; font-weight: 700; color: var(--green); background: var(--green-soft); padding: 3px 10px; border-radius: 999px; }
 
     /* Row 2: Dark Green Pill Nav + Inline Filters */
-    .nav-filter-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .nav-filter-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
     .forest-nav {
-      display: inline-flex; align-items: center; gap: 4px; padding: 5px;
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px;
       background: var(--forest); border-radius: var(--radius-pill);
       box-shadow: 0 6px 16px rgba(15, 61, 46, 0.16); flex-wrap: wrap;
     }
     .nav-pill {
-      height: 36px; padding: 0 16px; border-radius: var(--radius-pill); border: none;
-      background: transparent; color: #d1e7dd; font-size: 13px; font-weight: 500;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: all 0.15s;
+      height: 44px; padding: 0 20px; border-radius: var(--radius-pill); border: none;
+      background: transparent; color: #d1e7dd; font-size: 16px; font-weight: 500;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.15s;
     }
     .nav-pill:hover { color: #fff; background: rgba(255,255,255,0.08); }
     .nav-pill.active { background: var(--green); color: #fff; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
     .nav-pill-count {
-      padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      padding: 2px 9px; border-radius: 999px; font-size: 13px; font-weight: 700;
       background: rgba(255,255,255,0.2); color: #fff;
     }
     .nav-pill-count.warn { background: #ef4444; color: #fff; }
 
-    .inline-filters { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .filter-label { font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+    .inline-filters { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .filter-label { font-size: 15px; font-weight: 600; color: var(--text-secondary); }
     .pill-select {
-      height: 40px; padding: 0 16px; border-radius: var(--radius-pill); border: 1px solid var(--border);
-      background: #fff; font-size: 13px; font-weight: 500; color: var(--text); outline: none;
+      height: 46px; padding: 0 18px; border-radius: var(--radius-pill); border: 1px solid var(--border);
+      background: #fff; font-size: 15px; font-weight: 500; color: var(--text); outline: none;
       box-shadow: 0 2px 6px rgba(0,0,0,0.02); cursor: pointer;
     }
     .pill-select:focus { border-color: var(--green); }
 
     /* Loading */
     .loading-bar {
-      padding: 10px 18px; border-radius: var(--radius-pill); background: var(--green-soft); color: var(--forest);
-      font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 10px; width: fit-content;
+      padding: 12px 20px; border-radius: var(--radius-pill); background: var(--green-soft); color: var(--forest);
+      font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; gap: 10px; width: fit-content;
     }
-    .spinner { width: 15px; height: 15px; border: 2px solid #a7f3d0; border-top-color: var(--green); border-radius: 50%; animation: spin 0.8s linear infinite; }
+    .spinner { width: 18px; height: 18px; border: 2.5px solid #a7f3d0; border-top-color: var(--green); border-radius: 50%; animation: spin 0.8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* KPI Row (Linde Style: White Cards + 1 Dark Green Highlight Card) */
-    .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+    /* KPI Row */
+    .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
     .kpi-card {
-      padding: 18px 20px; border-radius: var(--radius-lg); background: #fff;
+      padding: 22px 24px; border-radius: var(--radius-lg); background: #fff;
       border: 1px solid var(--border); box-shadow: var(--shadow);
-      display: flex; flex-direction: column; justify-content: space-between; min-height: 112px;
+      display: flex; flex-direction: column; justify-content: space-between; min-height: 128px;
       position: relative; transition: transform 0.15s;
     }
     .kpi-card.clickable { cursor: pointer; }
@@ -148,72 +148,72 @@
       border-color: #0a3d28; color: #fff;
     }
     .kpi-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .kpi-label { font-size: 13px; font-weight: 500; color: var(--text-muted); line-height: 1.3; }
+    .kpi-label { font-size: 15px; font-weight: 500; color: var(--text-muted); line-height: 1.3; }
     .kpi-card.hero .kpi-label { color: #d1fae5; }
     .kpi-ico {
-      width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+      width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
       background: var(--green-soft); color: var(--green);
-      display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700;
     }
     .kpi-card.hero .kpi-ico { background: rgba(255,255,255,0.16); color: #fff; }
-    .kpi-val { font-size: 28px; font-weight: 700; color: var(--text); line-height: 1.1; margin-top: 10px; }
+    .kpi-val { font-size: 36px; font-weight: 700; color: var(--text); line-height: 1.1; margin-top: 12px; }
     .kpi-card.hero .kpi-val { color: #fff; }
     .kpi-val.green { color: var(--green); }
     .kpi-val.danger { color: var(--danger); }
 
-    /* Section Card with Left Green Accent Bar */
-    .section-card { padding: 20px 22px; }
-    .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
+    /* Section Card */
+    .section-card { padding: 24px 26px; }
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 12px; }
     .section-title {
-      display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; color: var(--text);
+      display: flex; align-items: center; gap: 12px; font-size: 19px; font-weight: 700; color: var(--text);
     }
     .section-title::before {
-      content: ""; width: 4px; height: 18px; border-radius: 999px; background: var(--green); display: inline-block;
+      content: ""; width: 5px; height: 22px; border-radius: 999px; background: var(--green); display: inline-block;
     }
-    .legend { display: flex; gap: 16px; font-size: 12px; color: var(--text-muted); align-items: center; flex-wrap: wrap; }
-    .leg-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 5px; }
+    .legend { display: flex; gap: 18px; font-size: 14px; color: var(--text-muted); align-items: center; flex-wrap: wrap; }
+    .leg-dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; margin-right: 6px; }
 
-    /* Summary Strip inside Chart Card */
-    .mini-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+    /* Summary Strip */
+    .mini-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
     .mini-box {
-      padding: 12px 16px; border-radius: 12px; background: #fafcfb; border: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 16px 20px; border-radius: 14px; background: #fafcfb; border: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
     }
-    .mini-box .lbl { font-size: 12px; color: var(--text-muted); }
-    .mini-box .num { font-size: 18px; font-weight: 700; color: var(--text); }
+    .mini-box .lbl { font-size: 14px; color: var(--text-muted); }
+    .mini-box .num { font-size: 24px; font-weight: 700; color: var(--text); margin-top: 2px; }
 
-    /* Image 2 Layout: Verification 2-Column Split inside Card */
-    .verify-split { display: grid; grid-template-columns: 230px 1fr; gap: 20px; align-items: start; }
-    .verify-sidebar { display: flex; flex-direction: column; gap: 10px; }
+    /* Verification 2-Column Split */
+    .verify-split { display: grid; grid-template-columns: 270px 1fr; gap: 22px; align-items: start; }
+    .verify-sidebar { display: flex; flex-direction: column; gap: 12px; }
     .side-search {
-      height: 40px; padding: 0 14px; border-radius: var(--radius-pill); border: 1px solid #d1d5db;
-      background: #fff; font-size: 13px; color: var(--text); outline: none; width: 100%;
+      height: 46px; padding: 0 16px; border-radius: var(--radius-pill); border: 1px solid #d1d5db;
+      background: #fff; font-size: 15px; color: var(--text); outline: none; width: 100%;
     }
     .side-search:focus { border-color: var(--green); }
     .side-filter-btn {
-      height: 40px; padding: 0 14px; border-radius: var(--radius-pill); border: 1px solid var(--border);
-      background: #fff; color: var(--text-secondary); font-size: 13px; font-weight: 500;
+      height: 46px; padding: 0 16px; border-radius: var(--radius-pill); border: 1px solid var(--border);
+      background: #fff; color: var(--text-secondary); font-size: 15px; font-weight: 500;
       display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: all 0.15s;
     }
     .side-filter-btn:hover { border-color: var(--green); color: var(--green); }
     .side-filter-btn.active { background: var(--green-soft); border-color: var(--green); color: var(--forest); font-weight: 600; }
     .count-circle {
-      min-width: 24px; height: 22px; padding: 0 7px; border-radius: 999px;
-      background: var(--forest); color: #fff; font-size: 11px; font-weight: 700;
+      min-width: 28px; height: 26px; padding: 0 9px; border-radius: 999px;
+      background: var(--forest); color: #fff; font-size: 13px; font-weight: 700;
       display: inline-flex; align-items: center; justify-content: center;
     }
     .side-filter-btn.active .count-circle { background: var(--green); }
 
-    /* Clean Table (Image 2 Style) */
+    /* Clean Table */
     .table-wrapper { width: 100%; overflow-x: auto; }
-    .clean-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .clean-table { width: 100%; border-collapse: collapse; font-size: 15.5px; }
     .clean-table thead th {
-      background: var(--mint-head); color: var(--text-secondary); font-size: 12.5px; font-weight: 600;
-      text-align: left; padding: 12px 14px; white-space: nowrap;
+      background: var(--mint-head); color: var(--text-secondary); font-size: 14px; font-weight: 600;
+      text-align: left; padding: 14px 16px; white-space: nowrap;
     }
-    .clean-table thead th:first-child { border-radius: 10px 0 0 10px; }
-    .clean-table thead th:last-child { border-radius: 0 10px 10px 0; }
-    .clean-table tbody td { padding: 12px 14px; border-bottom: 1px solid #f1f5f3; vertical-align: middle; }
+    .clean-table thead th:first-child { border-radius: 12px 0 0 12px; }
+    .clean-table thead th:last-child { border-radius: 0 12px 12px 0; }
+    .clean-table tbody td { padding: 14px 16px; border-bottom: 1px solid #f1f5f3; vertical-align: middle; }
     .clean-table tbody tr:hover td { background: #fafdfb; }
     .clean-table tbody tr.clickable { cursor: pointer; }
 
@@ -222,25 +222,25 @@
     .st-text-danger { color: var(--danger); font-weight: 600; }
 
     .tbl-btn {
-      height: 28px; padding: 0 12px; border-radius: var(--radius-pill); border: 1px solid #d1d5db;
-      background: #fff; color: var(--text-secondary); font-size: 12px; font-weight: 500; cursor: pointer;
+      height: 34px; padding: 0 16px; border-radius: var(--radius-pill); border: 1px solid #d1d5db;
+      background: #fff; color: var(--text-secondary); font-size: 14px; font-weight: 500; cursor: pointer;
     }
     .tbl-btn:hover { border-color: var(--green); color: var(--green); background: var(--green-soft); }
 
     /* Matrix Table */
     #matrix-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
-    @media (max-width: 1250px) { #matrix-table { min-width: 1200px; } }
-    #matrix-table th, #matrix-table td { padding: 6px 2px; text-align: center; border-bottom: 1px solid #f1f5f3; }
-    #matrix-table th { background: var(--mint-head); color: var(--text-secondary); font-size: 12px; font-weight: 600; }
+    @media (max-width: 1300px) { #matrix-table { min-width: 1280px; } }
+    #matrix-table th, #matrix-table td { padding: 7px 2px; text-align: center; border-bottom: 1px solid #f1f5f3; }
+    #matrix-table th { background: var(--mint-head); color: var(--text-secondary); font-size: 13px; font-weight: 600; }
     #matrix-table th.emp-col, #matrix-table td.emp-col {
-      width: 185px; text-align: left; padding: 8px 10px; border-right: 1px solid var(--border);
-      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      width: 220px; text-align: left; padding: 10px 12px; border-right: 1px solid var(--border);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px;
     }
-    #matrix-table th.sum-col, #matrix-table td.sum-col { width: 52px; font-weight: 700; background: #fafcfb; border-left: 1px solid var(--border); font-size: 12px; }
+    #matrix-table th.sum-col, #matrix-table td.sum-col { width: 58px; font-weight: 700; background: #fafcfb; border-left: 1px solid var(--border); font-size: 13px; }
     .cell-stack { display: flex; flex-direction: column; gap: 3px; align-items: center; }
     .cell-badge {
-      display: flex; align-items: center; justify-content: center; width: 100%; max-width: 40px; height: 26px;
-      border-radius: 6px; cursor: pointer; font-size: 11px; font-weight: 600;
+      display: flex; align-items: center; justify-content: center; width: 100%; max-width: 44px; height: 30px;
+      border-radius: 7px; cursor: pointer; font-size: 12px; font-weight: 600;
     }
     .cell-badge:hover { outline: 1.5px solid var(--green); }
     .c-normal { background: #f3f7f5; color: var(--text-secondary); }
@@ -250,26 +250,26 @@
     .c-confirmed { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
 
     /* Depot Sign-off Grid */
-    .depot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; width: 100%; }
-    .depot-item { padding: 10px 14px; border-radius: 12px; background: #fafcfb; border: 1px solid var(--border); font-size: 13px; }
+    .depot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; width: 100%; }
+    .depot-item { padding: 12px 16px; border-radius: 12px; background: #fafcfb; border: 1px solid var(--border); font-size: 15px; }
     .depot-item.done { background: var(--green-soft); border-color: #b7e4c7; }
 
     /* Drawer */
     .drawer-backdrop { position: fixed; inset: 0; background: rgba(15, 61, 46, 0.28); z-index: 50; display: flex; justify-content: flex-end; }
-    .drawer { width: 100%; max-width: 430px; height: 100%; background: #fff; padding: 24px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; box-shadow: -8px 0 30px rgba(0,0,0,0.12); }
-    .drawer-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
-    .live-calc { display: flex; justify-content: space-around; background: var(--mint-head); border-radius: 12px; padding: 12px; text-align: center; }
-    .live-calc span { font-size: 12px; color: var(--text-muted); display: block; }
-    .live-calc b { font-size: 18px; color: var(--forest); }
-    .logs-box { background: #f8faf9; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 12px; font-family: monospace; color: var(--text-secondary); max-height: 110px; overflow-y: auto; line-height: 1.6; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .form-field { display: flex; flex-direction: column; gap: 4px; }
-    .form-field label { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
-    .form-field input, .form-field textarea { padding: 9px 12px; border-radius: 10px; border: 1px solid #d1d5db; font-size: 14px; color: var(--text); outline: none; }
+    .drawer { width: 100%; max-width: 480px; height: 100%; background: #fff; padding: 28px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; box-shadow: -8px 0 30px rgba(0,0,0,0.12); }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
+    .live-calc { display: flex; justify-content: space-around; background: var(--mint-head); border-radius: 14px; padding: 14px; text-align: center; }
+    .live-calc span { font-size: 13px; color: var(--text-muted); display: block; }
+    .live-calc b { font-size: 22px; color: var(--forest); }
+    .logs-box { background: #f8faf9; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; font-size: 14px; font-family: monospace; color: var(--text-secondary); max-height: 130px; overflow-y: auto; line-height: 1.6; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-field { display: flex; flex-direction: column; gap: 6px; }
+    .form-field label { font-size: 14px; font-weight: 600; color: var(--text-secondary); }
+    .form-field input, .form-field textarea { padding: 11px 14px; border-radius: 10px; border: 1px solid #d1d5db; font-size: 16px; color: var(--text); outline: none; }
     .form-field input:focus, .form-field textarea:focus { border-color: var(--green); }
-    .toast { position: fixed; bottom: 24px; right: 24px; padding: 10px 18px; border-radius: var(--radius-pill); background: var(--forest); color: #fff; font-size: 13px; font-weight: 500; z-index: 100; }
+    .toast { position: fixed; bottom: 24px; right: 24px; padding: 12px 22px; border-radius: var(--radius-pill); background: var(--forest); color: #fff; font-size: 15px; font-weight: 500; z-index: 100; }
 
-    @media (max-width: 1100px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } .verify-split { grid-template-columns: 1fr; } .mini-stats { grid-template-columns: 1fr; } }
+    @media (max-width: 1150px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } .verify-split { grid-template-columns: 1fr; } .mini-stats { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -281,10 +281,10 @@
       <h1>Depot Working Hours</h1>
       <p>ระบบติดตามชั่วโมงทำงานและตรวจสอบเวลาเข้า-ออก</p>
       <button id="btn-login-google" class="btn btn-google">
-        <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+        <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
         เข้าสู่ระบบด้วย Google
       </button>
-      <div id="auth-error" class="hidden" style="margin-top: 14px; padding: 10px; border-radius: 10px; background: var(--danger-soft); color: var(--danger); font-size: 13px;"></div>
+      <div id="auth-error" class="hidden" style="margin-top: 16px; padding: 12px; border-radius: 10px; background: var(--danger-soft); color: var(--danger); font-size: 14px;"></div>
       <button id="btn-logout-denied" class="btn btn-outline hidden" style="margin-top: 10px; width: 100%;">เปลี่ยนบัญชี</button>
     </div>
   </div>
@@ -340,9 +340,8 @@
       <span id="loading-text">กำลังโหลดข้อมูล...</span>
     </div>
 
-    <!-- ================= TAB 1: ภาพรวม (Image 1 Style) ================= -->
-    <div id="view-dashboard" style="display:flex; flex-direction:column; gap:16px;">
-      <!-- 5 KPI Cards (1 Dark Green Hero + 4 Clean White) -->
+    <!-- TAB 1: ภาพรวม -->
+    <div id="view-dashboard" style="display:flex; flex-direction:column; gap:18px;">
       <section class="kpi-grid">
         <div class="kpi-card">
           <div class="kpi-top"><span class="kpi-label">จำนวนพนักงาน</span><div class="kpi-ico">คน</div></div>
@@ -366,7 +365,6 @@
         </div>
       </section>
 
-      <!-- Main Chart Card -->
       <section class="card section-card">
         <div class="section-head">
           <div class="section-title">ชั่วโมงทำงานประจำวัน (ปกติ + OT)</div>
@@ -395,20 +393,17 @@
       </section>
     </div>
 
-    <!-- ================= TAB 2: ตรวจสอบข้อมูล (Image 2 Style) ================= -->
-    <div id="view-verify" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
-      <!-- กล่องปิดยอดประจำเดือน -->
+    <!-- TAB 2: ตรวจสอบข้อมูล -->
+    <div id="view-verify" class="hidden" style="display:flex; flex-direction:column; gap:18px;">
       <section class="card section-card" id="signoff-container"></section>
 
-      <!-- 2-Column Split: Left Pill Filters + Right Clean Table -->
       <section class="card section-card">
         <div class="section-head">
           <div class="section-title">ตรวจสอบเวลาเข้า-ออกงาน</div>
-          <span id="verify-summary-text" style="font-size:13px; color:var(--text-muted);">-</span>
+          <span id="verify-summary-text" style="font-size:15px; font-weight:600; color:var(--text-muted);">-</span>
         </div>
 
         <div class="verify-split">
-          <!-- ฝั่งซ้าย: ช่องค้นหา + ปุ่มตัวกรองพร้อมวงกลมจำนวน -->
           <div class="verify-sidebar">
             <input type="text" id="filter-search" class="side-search" placeholder="ค้นหารหัส หรือชื่อ..." />
             <button class="side-filter-btn active" data-vfilter="pending"><span>ต้องตรวจสอบ</span><span class="count-circle" id="cnt-pending">0</span></button>
@@ -419,7 +414,6 @@
             <button class="side-filter-btn" data-vfilter="confirmed"><span>ยืนยันแล้ว</span><span class="count-circle" id="cnt-confirmed">0</span></button>
           </div>
 
-          <!-- ฝั่งขวา: ตารางคลีนๆ -->
           <div class="table-wrapper">
             <table class="clean-table">
               <thead>
@@ -440,7 +434,7 @@
       </section>
     </div>
 
-    <!-- ================= TAB 3: ตารางรายเดือน ================= -->
+    <!-- TAB 3: ตารางรายเดือน -->
     <div id="view-matrix" class="hidden">
       <section class="card section-card">
         <div class="section-head">
@@ -462,12 +456,12 @@
       </section>
     </div>
 
-    <!-- ================= TAB 4: ประวัติการยืนยัน ================= -->
-    <div id="view-history" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
+    <!-- TAB 4: ประวัติการยืนยัน -->
+    <div id="view-history" class="hidden" style="display:flex; flex-direction:column; gap:18px;">
       <section class="card section-card">
         <div class="section-head">
           <div class="section-title">ประวัติการปิดยอดประจำเดือน</div>
-          <span id="history-depot-count" style="font-size:13px; font-weight:600; color:var(--green);">-</span>
+          <span id="history-depot-count" style="font-size:15px; font-weight:700; color:var(--green);">-</span>
         </div>
         <div class="table-wrapper">
           <table class="clean-table">
@@ -480,7 +474,7 @@
       <section class="card section-card">
         <div class="section-head">
           <div class="section-title">ประวัติการยืนยันรายบุคคล</div>
-          <span id="history-adj-count" style="font-size:13px; color:var(--text-muted);">-</span>
+          <span id="history-adj-count" style="font-size:15px; font-weight:600; color:var(--text-muted);">-</span>
         </div>
         <div class="table-wrapper">
           <table class="clean-table">
@@ -497,8 +491,8 @@
     <div class="drawer">
       <div class="drawer-head">
         <div>
-          <h3 id="drawer-title" style="font-size: 16px; font-weight: 700;">-</h3>
-          <span id="drawer-subtitle" style="font-size: 12px; color: var(--text-muted);">-</span>
+          <h3 id="drawer-title" style="font-size: 19px; font-weight: 700;">-</h3>
+          <span id="drawer-subtitle" style="font-size: 14px; color: var(--text-muted);">-</span>
         </div>
         <button id="btn-close-drawer" class="tbl-btn">ปิด</button>
       </div>
@@ -509,14 +503,14 @@
         <div><span>OT</span><b id="live-ot">0.0</b></div>
       </div>
 
-      <div id="drawer-flag-box" class="hidden" style="padding:10px 12px; border-radius:10px; background:var(--danger-soft); color:var(--danger); font-size:13px; font-weight:500;"></div>
+      <div id="drawer-flag-box" class="hidden" style="padding:12px 14px; border-radius:10px; background:var(--danger-soft); color:var(--danger); font-size:14px; font-weight:600;"></div>
 
       <div>
-        <div style="font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px;">เวลาจากเครื่อง (ทั้งหมด):</div>
+        <div style="font-size: 14px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px;">เวลาจากเครื่อง (ทั้งหมด):</div>
         <div class="logs-box" id="drawer-logs">-</div>
       </div>
 
-      <form id="drawer-form" style="display: flex; flex-direction: column; gap: 12px;">
+      <form id="drawer-form" style="display: flex; flex-direction: column; gap: 14px;">
         <div class="form-row">
           <div class="form-field"><label>วันที่เข้า</label><input type="date" id="edit-in-date" required /></div>
           <div class="form-field"><label>เวลาเข้า</label><input type="time" id="edit-in" required /></div>
@@ -530,11 +524,11 @@
           <textarea id="edit-note" rows="2" placeholder="ระบุเหตุผล (ถ้ามี)..."></textarea>
         </div>
 
-        <div id="drawer-readonly-msg" class="hidden" style="padding: 10px; background: var(--warn-soft); color: var(--warn); border-radius: 10px; font-size: 13px;">
+        <div id="drawer-readonly-msg" class="hidden" style="padding: 12px; background: var(--warn-soft); color: var(--warn); border-radius: 10px; font-size: 14px;">
           สิทธิ์ดูอย่างเดียว
         </div>
 
-        <div style="display:flex; gap:8px; margin-top:4px;">
+        <div style="display:flex; gap:10px; margin-top:4px;">
           <button type="submit" id="btn-save-adjustment" class="btn btn-outline" style="flex:1;">บันทึก</button>
           <button type="button" id="btn-save-next" class="btn btn-green" style="flex:1;">บันทึกและถัดไป →</button>
         </div>
@@ -801,7 +795,7 @@
 
     function renderSvgChart(dailyStats) {
       const maxVal = Math.max(12, ...Object.values(dailyStats).map(d => d.normal + d.ot));
-      const viewW = 1240, height = 220, padT = 22, padB = 26, colW = viewW / 31, barW = colW * 0.56;
+      const viewW = 1360, height = 240, padT = 24, padB = 28, colW = viewW / 31, barW = colW * 0.56;
       const chartH = height - padT - padB;
       let bars = "";
       for (let d = 1; d <= 31; d++) {
@@ -813,8 +807,8 @@
         bars += `
           <rect x="${x}" y="${yN}" width="${barW}" height="${hN}" rx="4" fill="#198754"><title>วันที่ ${d}: ปกติ ${st.normal.toFixed(1)} ชม.</title></rect>
           <rect x="${x}" y="${yO}" width="${barW}" height="${hO}" rx="4" fill="#6ee7b7"><title>วันที่ ${d}: OT ${st.ot.toFixed(1)} ชม.</title></rect>
-          ${tot > 0 ? `<text x="${x + barW/2}" y="${yO - 5}" text-anchor="middle" font-size="11" font-weight="600" fill="#1f2937">${Math.round(tot)}</text>` : ""}
-          <text x="${x + barW/2}" y="${height - 6}" text-anchor="middle" font-size="11" fill="#6b7280">${String(d).padStart(2,'0')}</text>
+          ${tot > 0 ? `<text x="${x + barW/2}" y="${yO - 6}" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2937">${Math.round(tot)}</text>` : ""}
+          <text x="${x + barW/2}" y="${height - 6}" text-anchor="middle" font-size="13" fill="#6b7280">${String(d).padStart(2,'0')}</text>
         `;
       }
       document.getElementById("svg-chart-container").innerHTML = `<svg width="100%" height="${height}" viewBox="0 0 ${viewW} ${height}" preserveAspectRatio="none" style="display:block;">${bars}</svg>`;
@@ -826,12 +820,12 @@
       for (let d = 1; d <= 31; d++) head += `<th>${String(d).padStart(2, '0')}</th>`;
       thead.innerHTML = head + `<th class="sum-col">ปกติ</th><th class="sum-col">OT</th></tr>`;
 
-      if (!emps.length) { tbody.innerHTML = `<tr><td colspan="34" style="padding:32px; color:var(--text-muted);">ไม่พบข้อมูล</td></tr>`; return; }
+      if (!emps.length) { tbody.innerHTML = `<tr><td colspan="34" style="padding:36px; color:var(--text-muted); font-size:16px;">ไม่พบข้อมูล</td></tr>`; return; }
       tbody.innerHTML = emps.map(emp => {
-        let row = `<tr><td class="emp-col" title="${emp.empId} ${emp.name}"><b>${emp.empId} ${emp.name}</b><br><small style="color:var(--text-muted);">${emp.depot}</small></td>`;
+        let row = `<tr><td class="emp-col" title="${emp.empId} ${emp.name}"><b>${emp.empId} ${emp.name}</b><br><small style="color:var(--text-muted); font-size:12px;">${emp.depot}</small></td>`;
         for (let d = 1; d <= 31; d++) {
           const recs = emp.days[d];
-          if (!recs?.length) row += `<td style="color:#d1d5db; font-size:11px;">-</td>`;
+          if (!recs?.length) row += `<td style="color:#d1d5db; font-size:12px;">-</td>`;
           else {
             row += `<td><div class="cell-stack">${recs.map(rec => {
               const cls = rec.adj ? "c-confirmed" : `c-${rec.calc.status}`;
@@ -860,21 +854,21 @@
 
       if (selDepot === "ALL") {
         signoffEl.innerHTML = `
-          <div class="section-head" style="margin-bottom:10px;">
+          <div class="section-head" style="margin-bottom:12px;">
             <div class="section-title">สถานะปิดยอดประจำเดือน ${formatMonthMY(m)}</div>
-            <span style="font-weight:700; color:var(--green);">${Object.keys(confirmationsMap).length} / ${ALL_DEPOTS.length} คลัง</span>
+            <span style="font-size:16px; font-weight:700; color:var(--green);">${Object.keys(confirmationsMap).length} / ${ALL_DEPOTS.length} คลัง</span>
           </div>
           <div class="depot-grid">${ALL_DEPOTS.map(d => {
             const c = confirmationsMap[`${m}_${normalizeDepot(d)}`];
-            return `<div class="depot-item ${c ? 'done' : ''}"><div style="display:flex; justify-content:space-between;"><b>${d}</b><span class="${c ? 'st-text-ok' : ''}" style="font-size:12px;">${c ? 'ยืนยันแล้ว' : 'รอยืนยัน'}</span></div><div style="color:var(--text-muted); font-size:11px; margin-top:2px;">${c ? c.confirmed_by : '-'}</div></div>`;
+            return `<div class="depot-item ${c ? 'done' : ''}"><div style="display:flex; justify-content:space-between;"><b>${d}</b><span class="${c ? 'st-text-ok' : ''}" style="font-size:14px;">${c ? 'ยืนยันแล้ว' : 'รอยืนยัน'}</span></div><div style="color:var(--text-muted); font-size:13px; margin-top:2px;">${c ? c.confirmed_by : '-'}</div></div>`;
           }).join("")}</div>`;
       } else {
         const c = confirmationsMap[`${m}_${normalizeDepot(selDepot)}`], canEdit = Boolean(userRoleData?.can_edit);
         signoffEl.innerHTML = `
-          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px;">
             <div>
               <div class="section-title">${selDepot} (${formatMonthMY(m)})</div>
-              <div style="font-size:13px; color:var(--text-muted); margin-top:4px;">ตรวจแล้ว <b>${confirmedItems.length}/${allIssues.length}</b> • ค้าง <b style="color:var(--danger);">${currentPendingList.length}</b>${c ? ` • <span class="st-text-ok">ปิดยอดแล้วโดย ${c.confirmed_by}</span>` : ''}</div>
+              <div style="font-size:15px; color:var(--text-muted); margin-top:6px;">ตรวจแล้ว <b>${confirmedItems.length}/${allIssues.length}</b> • ค้าง <b style="color:var(--danger);">${currentPendingList.length}</b>${c ? ` • <span class="st-text-ok">ปิดยอดแล้วโดย ${c.confirmed_by}</span>` : ''}</div>
             </div>
             <button id="btn-confirm-depot" class="btn btn-green" ${!canEdit ? 'disabled' : ''}>${c ? 'อัปเดตปิดยอด' : 'ยืนยันปิดยอดประจำเดือน'}</button>
           </div>`;
@@ -885,7 +879,7 @@
       let list = verifyFilter === "pending" ? currentPendingList : verifyFilter === "confirmed" ? confirmedItems : currentPendingList.filter(r => r.calc.issueType === verifyFilter);
       document.getElementById("verify-summary-text").textContent = `${list.length} รายการ`;
       const tbody = document.getElementById("verify-tbody");
-      if (!list.length) { tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:32px; color:var(--text-muted);">ไม่มีรายการ</td></tr>`; return; }
+      if (!list.length) { tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:36px; color:var(--text-muted); font-size:16px;">ไม่มีรายการ</td></tr>`; return; }
 
       tbody.innerHTML = list.map(r => {
         const stCls = r.adj ? "st-text-ok" : r.calc.status === "missing" ? "st-text-warn" : "st-text-danger";
@@ -895,7 +889,7 @@
         const hrsTxt = r.calc.total > 0 ? `${r.calc.total.toFixed(1)} ชม.` : "-";
         return `
           <tr class="clickable" data-uid="${r._uid}">
-            <td><b>${r.name}</b><br><small style="color:var(--text-muted);">${r.empId}</small></td>
+            <td><b>${r.name}</b><br><small style="color:var(--text-muted); font-size:13px;">${r.empId}</small></td>
             <td>${normalizeDepot(r.depot)}</td>
             <td style="white-space:nowrap;">${startTxt}</td>
             <td style="white-space:nowrap;">${endTxt}</td>
@@ -923,7 +917,7 @@
 
       document.getElementById("history-depot-count").textContent = `${depotLogs.length} คลัง`;
       document.getElementById("history-depot-tbody").innerHTML = !depotLogs.length
-        ? `<tr><td colspan="5" style="text-align:center; padding:24px; color:var(--text-muted);">ยังไม่มีประวัติ</td></tr>`
+        ? `<tr><td colspan="5" style="text-align:center; padding:28px; color:var(--text-muted);">ยังไม่มีประวัติ</td></tr>`
         : depotLogs.map(c => `<tr><td><b>${formatFirestoreTime(c.confirmed_at, c.confirmed_at_text)}</b></td><td>${c.depot}</td><td>${formatMonthMY(c.month)}</td><td>${c.confirmed_by || "-"}</td><td><span class="st-text-ok">ยืนยันแล้ว</span></td></tr>`).join("");
 
       const adjLogs = Object.entries(adjustmentsMap).map(([id, a]) => ({ id, ...a, empName: a.emp_name || empInfo[a.emp_id] || "", uid: uidMap[id] || "" }))
@@ -941,10 +935,10 @@
       document.getElementById("history-adj-count").textContent = `${adjLogs.length} รายการ`;
       const adjTbody = document.getElementById("history-adj-tbody");
       adjTbody.innerHTML = !adjLogs.length
-        ? `<tr><td colspan="8" style="text-align:center; padding:24px; color:var(--text-muted);">ยังไม่มีประวัติ</td></tr>`
+        ? `<tr><td colspan="8" style="text-align:center; padding:28px; color:var(--text-muted);">ยังไม่มีประวัติ</td></tr>`
         : adjLogs.map(a => {
             const c = calculateStrictHours(a.in_date || a.date, a.in_time, a.out_date || a.date, a.out_time, "ok");
-            return `<tr><td style="font-size:12px; color:var(--text-muted);">${formatFirestoreTime(a.updated_at, a.updated_at_text)}</td><td><b>${formatDateDMY(a.date)}</b></td><td><b>${a.emp_id} ${a.empName}</b></td><td>${normalizeDepot(a.depot)}</td><td><b>${a.in_time} – ${a.out_time}</b> (${c.total.toFixed(1)} ชม.)</td><td>${a.note || "-"}</td><td style="font-size:12px; color:var(--text-muted);">${a.updated_by || "-"}</td><td>${a.uid ? `<button class="tbl-btn btn-open-hist" data-uid="${a.uid}">แก้ไข</button>` : "-"}</td></tr>`;
+            return `<tr><td style="font-size:14px; color:var(--text-muted);">${formatFirestoreTime(a.updated_at, a.updated_at_text)}</td><td><b>${formatDateDMY(a.date)}</b></td><td><b>${a.emp_id} ${a.empName}</b></td><td>${normalizeDepot(a.depot)}</td><td><b>${a.in_time} – ${a.out_time}</b> (${c.total.toFixed(1)} ชม.)</td><td>${a.note || "-"}</td><td style="font-size:14px; color:var(--text-muted);">${a.updated_by || "-"}</td><td>${a.uid ? `<button class="tbl-btn btn-open-hist" data-uid="${a.uid}">แก้ไข</button>` : "-"}</td></tr>`;
           }).join("");
       adjTbody.querySelectorAll(".btn-open-hist").forEach(b => b.addEventListener("click", () => openDrawer(b.dataset.uid)));
     }
