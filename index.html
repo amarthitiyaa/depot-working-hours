@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f3f7f5;
+      --bg: #f1f5f9;
       --surface: #ffffff;
       --border: #e2e8f0;
       --primary: #059669;
@@ -23,12 +23,12 @@
       --warning-soft: #fef3c7;
       --info: #0284c7;
       --info-soft: #e0f2fe;
-      --radius: 18px;
-      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+      --radius: 16px;
+      --shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Prompt', sans-serif; }
-    body { background: var(--bg); color: var(--text); font-size: 16px; min-height: 100vh; }
+    body { background: var(--bg); color: var(--text); font-size: 15px; min-height: 100vh; }
     .hidden { display: none !important; }
 
     .card {
@@ -40,18 +40,18 @@
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      height: 46px; padding: 0 20px; border-radius: 12px; border: none; cursor: pointer;
-      font-size: 15px; font-weight: 600; transition: all 0.18s ease; white-space: nowrap;
+      height: 44px; padding: 0 18px; border-radius: 12px; border: none; cursor: pointer;
+      font-size: 15px; font-weight: 600; transition: all 0.16s ease; white-space: nowrap;
     }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
     .btn-outline { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
-    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
-    .btn-sm { height: 38px; padding: 0 14px; font-size: 14px; border-radius: 10px; }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); background: #f8fafc; }
+    .btn-sm { height: 36px; padding: 0 14px; font-size: 13px; border-radius: 10px; }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 
     /* Auth Screen */
-    #auth-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+    #auth-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; background: linear-gradient(135deg, #ecfdf5 0%, #f1f5f9 100%); }
     .auth-card { width: 100%; max-width: 420px; padding: 44px 32px; text-align: center; }
     .logo-badge {
       width: 68px; height: 68px; border-radius: 20px; background: linear-gradient(135deg, #10b981, #047857);
@@ -60,100 +60,103 @@
     }
     .auth-card h1 { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
     .auth-card p { font-size: 15px; color: var(--text-muted); margin-bottom: 28px; }
-    .btn-google { width: 100%; height: 52px; font-size: 16px; background: #fff; border: 1.5px solid #cbd5e1; color: var(--text); }
+    .btn-google { width: 100%; height: 50px; font-size: 16px; background: #fff; border: 1.5px solid #cbd5e1; color: var(--text); }
     .btn-google:hover { background: #f8fafc; border-color: var(--primary); }
 
-    /* App Container */
-    #app-screen { max-width: 1480px; margin: 0 auto; padding: 20px 24px; }
+    /* Full-Width App Container */
+    #app-screen { width: 100%; max-width: 100%; margin: 0 auto; padding: 14px 18px 28px; }
 
-    /* Header */
-    .navbar {
+    /* Top Bar */
+    .topbar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 16px; padding: 16px 24px; margin-bottom: 18px;
+      gap: 14px; padding: 12px 20px; margin-bottom: 14px;
     }
-    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
     .brand-icon {
-      width: 46px; height: 46px; border-radius: 14px; background: linear-gradient(135deg, #10b981, #047857);
-      color: #fff; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700;
+      width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, #10b981, #047857);
+      color: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700;
     }
-    .brand-text h2 { font-size: 20px; font-weight: 700; line-height: 1.2; }
+    .brand-text h2 { font-size: 19px; font-weight: 700; line-height: 1.2; }
     .brand-text span { font-size: 13px; color: var(--text-muted); }
 
-    .user-panel { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .role-pill {
-      padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
-      background: var(--primary-soft); color: var(--primary-hover);
+    /* Segmented Tabs */
+    .nav-tabs {
+      display: inline-flex; background: #f1f5f9; padding: 4px; border-radius: 14px; gap: 4px;
     }
-    .user-email { font-size: 14px; color: var(--text-muted); font-weight: 500; }
-
-    /* Tabs */
-    .nav-tabs { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
     .tab-btn {
-      height: 48px; padding: 0 22px; border-radius: 14px; border: 1.5px solid var(--border);
-      background: #fff; color: var(--text-muted); font-size: 16px; font-weight: 600;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 10px; transition: all 0.18s;
+      height: 40px; padding: 0 18px; border-radius: 10px; border: none;
+      background: transparent; color: var(--text-muted); font-size: 15px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.16s;
     }
-    .tab-btn:hover { color: var(--text); border-color: #cbd5e1; }
-    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 6px 16px rgba(5, 150, 105, 0.22); }
-    .tab-badge { padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; background: var(--danger); color: #fff; }
-    .tab-btn.active .tab-badge { background: #fff; color: var(--danger); }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active { background: #fff; color: var(--primary-hover); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08); }
+    .tab-badge { padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--danger); color: #fff; }
+
+    .user-panel { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .role-pill { padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--primary-soft); color: var(--primary-hover); }
+    .user-email { font-size: 14px; color: var(--text-muted); font-weight: 500; }
 
     /* Filter Bar */
     .filter-bar {
-      display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px;
-      padding: 18px 22px; margin-bottom: 20px;
+      display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px;
+      padding: 14px 20px; margin-bottom: 14px;
     }
-    .filter-group { display: flex; flex-direction: column; gap: 6px; min-width: 190px; }
+    .filter-group { display: flex; flex-direction: column; gap: 4px; min-width: 180px; }
     .filter-group label { font-size: 13px; font-weight: 600; color: var(--text-muted); }
     .filter-group select, .filter-group input {
-      height: 46px; padding: 0 14px; border-radius: 12px; border: 1.5px solid #cbd5e1;
+      height: 44px; padding: 0 14px; border-radius: 11px; border: 1.5px solid #cbd5e1;
       background: #fff; font-size: 15px; color: var(--text); outline: none;
     }
     .filter-group select:focus, .filter-group input:focus { border-color: var(--primary); }
 
     /* Loading */
     .loading-bar {
-      padding: 14px 20px; margin-bottom: 18px; border-radius: 14px;
+      padding: 12px 18px; margin-bottom: 14px; border-radius: 12px;
       background: var(--info-soft); color: var(--info); font-size: 15px; font-weight: 600;
-      display: flex; align-items: center; gap: 12px;
+      display: flex; align-items: center; gap: 10px;
     }
-    .spinner {
-      width: 20px; height: 20px; border: 3px solid rgba(2,132,199,0.25);
-      border-top-color: var(--info); border-radius: 50%; animation: spin 0.8s linear infinite;
-    }
+    .spinner { width: 18px; height: 18px; border: 3px solid rgba(2,132,199,0.25); border-top-color: var(--info); border-radius: 50%; animation: spin 0.8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* KPI Cards */
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 20px; }
-    .kpi-card { padding: 22px 24px; }
-    .kpi-label { font-size: 15px; font-weight: 500; color: var(--text-muted); margin-bottom: 6px; }
-    .kpi-value { font-size: 38px; font-weight: 700; color: var(--text); line-height: 1.1; }
-    .kpi-card.alert { border-color: #fecaca; background: #fffafa; cursor: pointer; transition: transform 0.15s; }
+    /* KPI Grid */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 14px; }
+    @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-card { padding: 18px 22px; display: flex; flex-direction: column; gap: 4px; }
+    .kpi-label { font-size: 14px; font-weight: 600; color: var(--text-muted); }
+    .kpi-value { font-size: 34px; font-weight: 700; color: var(--text); line-height: 1.1; }
+    .kpi-card.alert { border-color: #fecaca; background: linear-gradient(135deg, #fff 60%, #fef2f2 100%); cursor: pointer; transition: transform 0.15s; }
     .kpi-card.alert:hover { transform: translateY(-2px); }
     .kpi-card.alert .kpi-value { color: var(--danger); }
 
     /* Sections */
-    .section-card { padding: 22px 24px; margin-bottom: 20px; overflow: hidden; }
-    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px; }
-    .section-header h3 { font-size: 18px; font-weight: 700; }
-    .legend { display: flex; gap: 16px; font-size: 14px; color: var(--text-muted); flex-wrap: wrap; }
-    .legend-dot { width: 12px; height: 12px; border-radius: 4px; display: inline-block; margin-right: 6px; vertical-align: middle; }
+    .section-card { padding: 18px 20px; margin-bottom: 14px; }
+    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px; }
+    .section-header h3 { font-size: 17px; font-weight: 700; }
+    .legend { display: flex; gap: 14px; font-size: 13px; color: var(--text-muted); flex-wrap: wrap; }
+    .legend-dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; margin-right: 5px; vertical-align: middle; }
 
-    /* Tables */
-    .table-wrapper { overflow-x: auto; padding-bottom: 8px; }
-    table { width: 100%; border-collapse: collapse; font-size: 15px; }
-    th, td { padding: 12px 8px; text-align: center; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
-    th { background: #f8fafc; color: var(--text-muted); font-size: 14px; font-weight: 600; white-space: nowrap; }
-    td.emp-col, th.emp-col { text-align: left; position: sticky; left: 0; background: #fff; z-index: 2; min-width: 240px; padding-left: 12px; border-right: 1px solid #f1f5f9; }
-    th.emp-col { background: #f8fafc; }
-
-    .cell-stack { display: flex; flex-direction: column; gap: 4px; align-items: center; }
-    .cell-badge {
-      display: inline-flex; align-items: center; justify-content: center;
-      min-width: 54px; height: 34px; padding: 0 8px; border-radius: 9px; cursor: pointer;
-      font-size: 13px; font-weight: 600; transition: transform 0.15s; white-space: nowrap;
+    /* Full-Width Matrix Table (No Horizontal Scroll on Desktop) */
+    .table-wrapper { width: 100%; overflow-x: auto; }
+    #matrix-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+    @media (max-width: 1150px) { #matrix-table { min-width: 1150px; } }
+    #matrix-table th, #matrix-table td {
+      padding: 6px 2px; text-align: center; border-bottom: 1px solid #f1f5f9; vertical-align: middle;
     }
-    .cell-badge:hover { transform: scale(1.08); box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
+    #matrix-table th { background: #f8fafc; color: var(--text-muted); font-size: 12px; font-weight: 600; }
+    #matrix-table tbody tr:hover td { background: #f8fafc; }
+    #matrix-table th.emp-col, #matrix-table td.emp-col {
+      width: 210px; text-align: left; padding: 8px 10px; border-right: 1px solid #e2e8f0;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+
+    .cell-stack { display: flex; flex-direction: column; gap: 3px; align-items: center; }
+    .cell-badge {
+      display: flex; align-items: center; justify-content: center;
+      width: 100%; max-width: 44px; height: 28px; padding: 0 2px; border-radius: 7px;
+      cursor: pointer; font-size: 11px; font-weight: 600; transition: transform 0.12s;
+      white-space: nowrap; overflow: hidden;
+    }
+    .cell-badge:hover { transform: scale(1.12); box-shadow: 0 3px 8px rgba(0,0,0,0.12); z-index: 5; }
     .st-normal { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
     .st-ot { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
     .st-over { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
@@ -161,54 +164,35 @@
     .st-confirmed { background: #dcfce7; color: #15803d; border: 2px solid #22c55e; }
 
     /* Verification Page */
-    .signoff-card { padding: 24px; margin-bottom: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
-    .progress-bar-bg { width: 100%; max-width: 400px; height: 12px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 10px; }
+    .signoff-card { padding: 20px 24px; margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .progress-bar-bg { width: 100%; max-width: 420px; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 8px; }
     .progress-bar-fill { height: 100%; background: var(--primary); transition: width 0.3s ease; }
 
-    .depot-status-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; width: 100%; }
-    .depot-status-item {
-      padding: 14px 16px; border-radius: 14px; background: #f8fafc; border: 1.5px solid var(--border);
-      display: flex; flex-direction: column; gap: 4px; font-size: 14px;
-    }
+    .depot-status-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; width: 100%; }
+    .depot-status-item { padding: 12px 14px; border-radius: 12px; background: #f8fafc; border: 1.5px solid var(--border); display: flex; flex-direction: column; gap: 3px; font-size: 14px; }
     .depot-status-item.done { border-color: #22c55e; background: #f0fdf4; }
 
-    .pill-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-    .pill-btn {
-      height: 38px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--border);
-      background: #fff; color: var(--text-muted); font-size: 14px; font-weight: 500; cursor: pointer;
-    }
+    .pill-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .pill-btn { height: 36px; padding: 0 15px; border-radius: 999px; border: 1.5px solid var(--border); background: #fff; color: var(--text-muted); font-size: 14px; font-weight: 500; cursor: pointer; }
     .pill-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
 
-    .verify-table th, .verify-table td { text-align: left; padding: 14px 12px; }
+    .verify-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    .verify-table th, .verify-table td { text-align: left; padding: 12px 10px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+    .verify-table th { background: #f8fafc; color: var(--text-muted); font-size: 13px; font-weight: 600; }
+    .verify-table tbody tr:hover td { background: #f8fafc; }
     .flag-tag { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; }
 
     /* Drawer */
-    .drawer-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.35);
-      backdrop-filter: blur(4px); z-index: 50; display: flex; justify-content: flex-end;
-    }
-    .drawer {
-      width: 100%; max-width: 480px; height: 100%; background: #fff;
-      padding: 28px; overflow-y: auto; box-shadow: -10px 0 36px rgba(0,0,0,0.15);
-      display: flex; flex-direction: column; gap: 18px;
-    }
-    .drawer-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 16px; }
-    .info-box { background: #f8fafc; border-radius: 14px; padding: 16px; font-size: 15px; display: flex; flex-direction: column; gap: 8px; }
-    .logs-box {
-      background: #f1f5f9; border-radius: 12px; padding: 12px 14px; font-size: 14px;
-      font-family: monospace; color: #334155; max-height: 140px; overflow-y: auto; line-height: 1.6;
-    }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .form-field { display: flex; flex-direction: column; gap: 6px; }
-    .form-field label { font-size: 14px; font-weight: 600; color: var(--text-muted); }
-    .form-field input, .form-field textarea {
-      padding: 11px 14px; border-radius: 12px; border: 1.5px solid #cbd5e1; font-size: 15px; color: var(--text);
-    }
-    .toast {
-      position: fixed; bottom: 24px; right: 24px; padding: 14px 22px;
-      border-radius: 14px; background: #0f172a; color: #fff; font-size: 15px; font-weight: 500;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.22); z-index: 100;
-    }
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.35); backdrop-filter: blur(4px); z-index: 50; display: flex; justify-content: flex-end; }
+    .drawer { width: 100%; max-width: 460px; height: 100%; background: #fff; padding: 24px; overflow-y: auto; box-shadow: -10px 0 36px rgba(0,0,0,0.15); display: flex; flex-direction: column; gap: 16px; }
+    .drawer-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
+    .info-box { background: #f8fafc; border-radius: 12px; padding: 14px; font-size: 15px; display: flex; flex-direction: column; gap: 6px; }
+    .logs-box { background: #f1f5f9; border-radius: 10px; padding: 10px 14px; font-size: 14px; font-family: monospace; color: #334155; max-height: 130px; overflow-y: auto; line-height: 1.6; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-field { display: flex; flex-direction: column; gap: 5px; }
+    .form-field label { font-size: 13px; font-weight: 600; color: var(--text-muted); }
+    .form-field input, .form-field textarea { padding: 10px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 15px; color: var(--text); }
+    .toast { position: fixed; bottom: 24px; right: 24px; padding: 12px 20px; border-radius: 12px; background: #0f172a; color: #fff; font-size: 15px; font-weight: 500; box-shadow: 0 10px 28px rgba(0,0,0,0.22); z-index: 100; }
   </style>
 </head>
 <body>
@@ -219,20 +203,18 @@
       <div class="logo-badge">⏱</div>
       <h1>ชั่วโมงทำงานคลังสินค้า</h1>
       <p>เข้าสู่ระบบด้วยบัญชี Google ของบริษัท</p>
-
       <button id="btn-login-google" class="btn btn-google">
         <svg width="22" height="22" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
         เข้าสู่ระบบด้วย Google
       </button>
-
-      <div id="auth-error" class="hidden" style="margin-top: 18px; padding: 14px; border-radius: 12px; background: var(--danger-soft); color: var(--danger); font-size: 14px; text-align: left;"></div>
-      <button id="btn-logout-denied" class="btn btn-outline hidden" style="margin-top: 12px; width: 100%;">เปลี่ยนบัญชี</button>
+      <div id="auth-error" class="hidden" style="margin-top: 16px; padding: 12px; border-radius: 10px; background: var(--danger-soft); color: var(--danger); font-size: 14px; text-align: left;"></div>
+      <button id="btn-logout-denied" class="btn btn-outline hidden" style="margin-top: 10px; width: 100%;">เปลี่ยนบัญชี</button>
     </div>
   </div>
 
   <!-- 2. หน้าจอหลัก -->
   <div id="app-screen" class="hidden">
-    <nav class="card navbar">
+    <header class="card topbar">
       <div class="brand">
         <div class="brand-icon">DW</div>
         <div class="brand-text">
@@ -240,21 +222,21 @@
           <span id="ui-sync-time">อัปเดตล่าสุด: -</span>
         </div>
       </div>
+
+      <div class="nav-tabs">
+        <button class="tab-btn active" data-tab="dashboard">📊 ภาพรวม</button>
+        <button class="tab-btn" data-tab="verify">
+          ✅ รอตรวจสอบ
+          <span id="tab-alert-badge" class="tab-badge hidden">0</span>
+        </button>
+      </div>
+
       <div class="user-panel">
         <span id="ui-role-badge" class="role-pill">ADMIN</span>
         <span id="ui-user-email" class="user-email">-</span>
         <button id="btn-logout" class="btn btn-outline btn-sm">ออก</button>
       </div>
-    </nav>
-
-    <!-- แถบสลับหน้า -->
-    <div class="nav-tabs">
-      <button class="tab-btn active" data-tab="dashboard">📊 ภาพรวม</button>
-      <button class="tab-btn" data-tab="verify">
-        ✅ รอตรวจสอบ
-        <span id="tab-alert-badge" class="tab-badge hidden">0</span>
-      </button>
-    </div>
+    </header>
 
     <!-- ตัวกรอง -->
     <section class="card filter-bar">
@@ -307,7 +289,7 @@
             <span><span class="legend-dot" style="background: #0284c7;"></span>OT</span>
           </div>
         </div>
-        <div id="svg-chart-container" style="width: 100%; overflow-x: auto;"></div>
+        <div id="svg-chart-container" style="width: 100%;"></div>
       </section>
 
       <section class="card section-card">
@@ -372,7 +354,7 @@
     <div class="drawer">
       <div class="drawer-header">
         <div>
-          <h3 id="drawer-title" style="font-size: 20px; font-weight: 700;">รายละเอียด</h3>
+          <h3 id="drawer-title" style="font-size: 19px; font-weight: 700;">รายละเอียด</h3>
           <span id="drawer-subtitle" style="font-size: 14px; color: var(--text-muted);">-</span>
         </div>
         <button id="btn-close-drawer" class="btn btn-outline btn-sm">✕</button>
@@ -381,11 +363,11 @@
       <div class="info-box" id="drawer-info"></div>
 
       <div>
-        <div style="font-size: 14px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px;">เวลาสแกนดิบ:</div>
+        <div style="font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 5px;">เวลาสแกนดิบ:</div>
         <div class="logs-box" id="drawer-logs">-</div>
       </div>
 
-      <form id="drawer-form" style="display: flex; flex-direction: column; gap: 14px;">
+      <form id="drawer-form" style="display: flex; flex-direction: column; gap: 12px;">
         <div class="form-row">
           <div class="form-field">
             <label>วันที่เข้า</label>
@@ -411,11 +393,11 @@
           <textarea id="edit-note" rows="2" placeholder="ระบุเหตุผลสั้นๆ..."></textarea>
         </div>
 
-        <div id="drawer-readonly-msg" class="hidden" style="padding: 12px; background: var(--warning-soft); color: var(--warning); border-radius: 12px; font-size: 14px; font-weight: 500;">
+        <div id="drawer-readonly-msg" class="hidden" style="padding: 10px; background: var(--warning-soft); color: var(--warning); border-radius: 10px; font-size: 14px; font-weight: 500;">
           สิทธิ์ดูอย่างเดียว (แก้ไขไม่ได้)
         </div>
 
-        <button type="submit" id="btn-save-adjustment" class="btn btn-primary" style="height: 50px; font-size: 16px;">
+        <button type="submit" id="btn-save-adjustment" class="btn btn-primary" style="height: 48px; font-size: 16px;">
           บันทึกและยืนยัน
         </button>
       </form>
@@ -459,6 +441,27 @@
     let verifyFilter = "pending";
 
     const normalizeDepot = (name) => String(name || "").replace(/^คลัง/, "").trim();
+
+    // ฟังก์ชันแปลงวันที่เป็น dd/mm/yyyy
+    function formatDateDMY(isoDate) {
+      if (!isoDate) return "-";
+      const parts = String(isoDate).split(" ")[0].split("-");
+      if (parts.length !== 3) return isoDate;
+      return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+
+    function formatDateTimeDMY(isoDateTime) {
+      if (!isoDateTime) return "-";
+      const [dPart, tPart] = String(isoDateTime).split(" ");
+      const dmy = formatDateDMY(dPart);
+      return tPart ? `${dmy} ${tPart.slice(0, 5)}` : dmy;
+    }
+
+    function formatMonthMY(isoMonth) {
+      if (!isoMonth) return "-";
+      const [y, m] = String(isoMonth).split("-");
+      return m && y ? `${m}/${y}` : isoMonth;
+    }
 
     function calculateStrictHours(inDate, inTime, outDate, outTime, flag) {
       if (!inTime && outTime) return { total: 0, normal: 0, ot: 0, status: "missing", label: "ขาดเข้า", issueType: "missing_in", needsReview: true };
@@ -576,7 +579,7 @@
     // 2. Load Data
     async function loadAllData() {
       const selectedMonth = document.getElementById("filter-month").value;
-      setLoading(true, `กำลังโหลดเดือน ${selectedMonth}...`);
+      setLoading(true, `กำลังโหลดข้อมูลเดือน ${formatMonthMY(selectedMonth)}...`);
 
       try {
         const snapQuery = query(collection(db, "attendance_snapshots"), where("month", "==", selectedMonth));
@@ -605,7 +608,7 @@
         confirmationsMap = {};
         confSnap.forEach(docSnap => { confirmationsMap[docSnap.id] = docSnap.data(); });
 
-        if (lastUpdated) document.getElementById("ui-sync-time").textContent = `อัปเดตล่าสุด: ${lastUpdated}`;
+        if (lastUpdated) document.getElementById("ui-sync-time").textContent = `อัปเดตล่าสุด: ${formatDateTimeDMY(lastUpdated)}`;
 
         renderAll();
         showToast(`โหลดสำเร็จ (${attendanceData.length} รายการ)`);
@@ -683,28 +686,30 @@
       renderMatrixTable(emps);
     }
 
+    // Responsive Full-Width SVG Chart (ไม่เกิด Scrollbar แนวนอน)
     function renderSvgChart(dailyStats) {
       const container = document.getElementById("svg-chart-container");
       const maxVal = Math.max(12, ...Object.values(dailyStats).map(d => d.normal + d.ot));
-      const barW = 24, gap = 14, height = 175, padB = 28;
-      const width = Math.max(760, 31 * (barW + gap) + 20);
+      const viewW = 1240, height = 160, padB = 26;
+      const colW = viewW / 31;
+      const barW = colW * 0.56;
 
       let bars = "";
       for (let d = 1; d <= 31; d++) {
         const st = dailyStats[d] || { normal: 0, ot: 0 };
-        const x = 10 + (d - 1) * (barW + gap);
+        const x = (d - 1) * colW + (colW - barW) / 2;
         const hNorm = (st.normal / maxVal) * (height - padB - 10);
         const hOt = (st.ot / maxVal) * (height - padB - 10);
         const yNorm = height - padB - hNorm;
         const yOt = yNorm - hOt;
 
         bars += `
-          <rect x="${x}" y="${yNorm}" width="${barW}" height="${hNorm}" rx="5" fill="#10b981"><title>วันที่ ${d}: ปกติ ${st.normal.toFixed(1)} ชม.</title></rect>
-          <rect x="${x}" y="${yOt}" width="${barW}" height="${hOt}" rx="5" fill="#0284c7"><title>วันที่ ${d}: OT ${st.ot.toFixed(1)} ชม.</title></rect>
-          <text x="${x + barW/2}" y="${height - 8}" text-anchor="middle" font-size="12" font-weight="500" fill="#64748b">${String(d).padStart(2,'0')}</text>
+          <rect x="${x}" y="${yNorm}" width="${barW}" height="${hNorm}" rx="4" fill="#10b981"><title>วันที่ ${d}: ปกติ ${st.normal.toFixed(1)} ชม.</title></rect>
+          <rect x="${x}" y="${yOt}" width="${barW}" height="${hOt}" rx="4" fill="#0284c7"><title>วันที่ ${d}: OT ${st.ot.toFixed(1)} ชม.</title></rect>
+          <text x="${x + barW/2}" y="${height - 6}" text-anchor="middle" font-size="13" font-weight="500" fill="#64748b">${String(d).padStart(2,'0')}</text>
         `;
       }
-      container.innerHTML = `<svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">${bars}</svg>`;
+      container.innerHTML = `<svg width="100%" height="${height}" viewBox="0 0 ${viewW} ${height}" preserveAspectRatio="none" style="display:block;">${bars}</svg>`;
     }
 
     function renderMatrixTable(emps) {
@@ -717,21 +722,21 @@
       thead.innerHTML = headHtml;
 
       if (emps.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="32" style="padding: 40px; color: var(--text-muted); font-size: 16px;">ไม่พบข้อมูล</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="32" style="padding: 36px; color: var(--text-muted); font-size: 16px;">ไม่พบข้อมูล</td></tr>`;
         return;
       }
 
       tbody.innerHTML = emps.map(emp => {
-        let row = `<tr><td class="emp-col"><b>${emp.empId} ${emp.name}</b><br><small style="color:var(--text-muted); font-size:13px;">${emp.depot}</small></td>`;
+        let row = `<tr><td class="emp-col" title="${emp.empId} ${emp.name} (${emp.depot})"><b>${emp.empId} ${emp.name}</b><br><small style="color:var(--text-muted); font-size:12px;">${emp.depot}</small></td>`;
         for (let d = 1; d <= 31; d++) {
           const recs = emp.days[d];
           if (!recs || recs.length === 0) {
-            row += `<td style="color:#cbd5e1;">-</td>`;
+            row += `<td style="color:#cbd5e1; font-size:12px;">-</td>`;
           } else {
             const badges = recs.map(rec => {
               const cls = rec.adj ? "st-confirmed" : `st-${rec.calc.status}`;
               const txt = rec.adj ? `${rec.calc.total.toFixed(1)}` : rec.calc.label;
-              return `<div class="cell-badge ${cls}" data-uid="${rec._uid}">${txt}</div>`;
+              return `<div class="cell-badge ${cls}" data-uid="${rec._uid}" title="${formatDateDMY(rec.date)}: ${rec.flagText || txt}">${txt}</div>`;
             }).join("");
             row += `<td><div class="cell-stack">${badges}</div></td>`;
           }
@@ -746,6 +751,7 @@
     function renderVerificationPage(records) {
       const selectedDepot = document.getElementById("filter-depot").value;
       const selectedMonth = document.getElementById("filter-month").value;
+      const displayMonth = formatMonthMY(selectedMonth);
       const signoffEl = document.getElementById("signoff-container");
 
       const allIssues = records.filter(r => r.origCalc.needsReview || r.adj);
@@ -760,19 +766,19 @@
           return `
             <div class="depot-status-item ${conf ? 'done' : ''}">
               <div style="display:flex; justify-content:space-between; align-items:center;">
-                <b style="font-size:15px;">${depotName}</b>
+                <b>${depotName}</b>
                 <span style="color:${conf ? '#15803d' : '#d97706'}; font-weight:700;">${conf ? '✓ ยืนยันแล้ว' : 'รอยืนยัน'}</span>
               </div>
-              <div style="color:var(--text-muted); font-size:13px;">${conf ? conf.confirmed_by : '-'}</div>
+              <div style="color:var(--text-muted); font-size:12px;">${conf ? conf.confirmed_by : '-'}</div>
             </div>
           `;
         }).join("");
 
         signoffEl.innerHTML = `
           <div style="width:100%;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
-              <h3 style="font-size:18px;">สถานะยืนยันเดือน ${selectedMonth}</h3>
-              <span style="font-size:16px; font-weight:700; color:var(--primary);">${Object.keys(confirmationsMap).length} / ${ALL_DEPOTS.length} คลัง</span>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+              <h3 style="font-size:17px;">สถานะยืนยันเดือน ${displayMonth}</h3>
+              <span style="font-size:15px; font-weight:700; color:var(--primary);">${Object.keys(confirmationsMap).length} / ${ALL_DEPOTS.length} คลัง</span>
             </div>
             <div class="depot-status-grid">${cardsHtml}</div>
           </div>
@@ -784,14 +790,14 @@
 
         signoffEl.innerHTML = `
           <div style="flex:1; min-width:260px;">
-            <h3 style="font-size:19px; margin-bottom:4px;">${selectedDepot} (${selectedMonth})</h3>
+            <h3 style="font-size:18px; margin-bottom:4px;">${selectedDepot} (${displayMonth})</h3>
             <div style="font-size:15px; color:var(--text-muted);">
               ตรวจแล้ว <b>${confirmedItems.length}/${allIssues.length}</b> (${donePct}%) • ค้าง <b style="color:var(--danger);">${pendingItems.length}</b>
             </div>
             <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${donePct}%;"></div></div>
             ${conf ? `<div style="margin-top:8px; font-size:14px; color:#15803d; font-weight:600;">✓ ยืนยันแล้ว โดย ${conf.confirmed_by}</div>` : ''}
           </div>
-          <button id="btn-confirm-depot" class="btn btn-primary" style="height:50px; padding:0 24px; font-size:16px;" ${!canEdit ? 'disabled' : ''}>
+          <button id="btn-confirm-depot" class="btn btn-primary" style="height:48px; padding:0 22px;" ${!canEdit ? 'disabled' : ''}>
             ${conf ? 'อัปเดตการยืนยัน' : '✓ ยืนยันยอดเดือนนี้'}
           </button>
         `;
@@ -810,7 +816,7 @@
 
       const tbody = document.getElementById("verify-tbody");
       if (list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:40px; color:var(--text-muted); font-size:16px;">🎉 ไม่มีรายการค้าง</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:36px; color:var(--text-muted); font-size:16px;">🎉 ไม่มีรายการค้าง</td></tr>`;
         return;
       }
 
@@ -821,11 +827,11 @@
 
         return `
           <tr>
-            <td style="white-space:nowrap;"><b>${r.date}</b></td>
+            <td style="white-space:nowrap;"><b>${formatDateDMY(r.date)}</b></td>
             <td><b>${r.empId} ${r.name}</b><br><small style="color:var(--text-muted);">${r.position}</small></td>
             <td style="white-space:nowrap;">${r.depot}</td>
             <td><span class="flag-tag ${tagClass}">${tagText}</span></td>
-            <td style="font-size:14px; color:#475569;">${r.logs ? r.logs.join("<br>") : `${r.inTime || "-"} / ${r.outTime || "-"}`}</td>
+            <td style="font-size:13px; color:#475569;">${r.logs ? r.logs.join("<br>") : `${r.inTime || "-"} / ${r.outTime || "-"}`}</td>
             <td>${confirmedText}</td>
             <td style="text-align:center;">
               <button class="btn btn-outline btn-sm btn-open-verify" data-uid="${r._uid}">${r.adj ? 'แก้' : 'ตรวจ'}</button>
@@ -845,11 +851,13 @@
 
       try {
         const confKey = `${month}_${normalizeDepot(depotName)}`;
+        const now = new Date();
+        const dmyNow = `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
         const payload = {
           month, depot: depotName, status: "confirmed",
           pending_count_at_confirm: pendingCount,
           confirmed_by: currentUser.email.toLowerCase(),
-          confirmed_at_text: new Date().toLocaleString("th-TH", { timeZone: "Asia/Bangkok" }),
+          confirmed_at_text: dmyNow,
           confirmed_at: serverTimestamp()
         };
         await setDoc(doc(db, "depot_confirmations", confKey), payload);
@@ -880,7 +888,7 @@
 
       activeEditContext = { ...raw, adjKey };
       document.getElementById("drawer-title").textContent = `${raw.empId} ${raw.name}`;
-      document.getElementById("drawer-subtitle").textContent = `${raw.depot} • ${raw.date}`;
+      document.getElementById("drawer-subtitle").textContent = `${raw.depot} • ${formatDateDMY(raw.date)}`;
 
       const inDate = adj?.in_date || raw.date;
       const outDate = adj?.out_date || raw.outDate || raw.date;
