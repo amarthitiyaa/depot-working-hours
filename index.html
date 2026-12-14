@@ -110,7 +110,6 @@
     }
     .filter-group select:focus, .filter-group input:focus { border-color: var(--primary); }
 
-    /* Loading Banner */
     .loading-bar {
       padding: 14px 20px; margin-bottom: 16px; border-radius: 12px;
       background: var(--info-soft); color: var(--info); font-size: 14px; font-weight: 500;
@@ -209,7 +208,7 @@
         <div class="brand-icon">DW</div>
         <div class="brand-text">
           <h2>ระบบติดตามชั่วโมงทำงานคลังสินค้า</h2>
-          <span>Strict Pairing • ปกติ 8 ชม. + OT สูงสุด 4 ชม. (เพดาน 12 ชม./วัน)</span>
+          <span id="ui-sync-time">Strict Pairing • ปกติ 8 ชม. + OT สูงสุด 4 ชม. (เพดาน 12 ชม./วัน)</span>
         </div>
       </div>
       <div class="user-panel">
@@ -239,7 +238,7 @@
 
     <div id="loading-bar" class="loading-bar hidden">
       <div class="spinner"></div>
-      <span id="loading-text">กำลังดึงข้อมูลจาก Google Sheets (9 คลัง) และ Firestore...</span>
+      <span id="loading-text">กำลังโหลดข้อมูลจาก Firestore...</span>
     </div>
 
     <section class="kpi-grid">
@@ -334,9 +333,8 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, doc, getDoc, collection, getDocs, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, collection, getDocs, setDoc, serverTimestamp, query, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // ตั้งค่า Firebase & Google Sheets Web App API
     const firebaseConfig = {
       apiKey: "AIzaSyDzDPUCfYY6r4xicO0_ttHlzGUwMZe2k00",
       authDomain: "depot-working-hours.firebaseapp.com",
@@ -345,8 +343,6 @@
       messagingSenderId: "473177044955",
       appId: "1:473177044955:web:496a8e58e957f7ff9e99fe"
     };
-
-    const SHEET_API_URL = "https://script.google.com/macros/s/AKfycby1cqTfPZa4yWOL3DHXdFCKCMqPw3EfofG9xbRfr6NCyTaS0rz47yvQ17PqXtwKoVk/exec";
 
     const ALL_DEPOTS = [
       "คลังแม่กลอง", "คลังชุมพร", "คลังขอนแก่น", "คลังลำปาง",
@@ -360,11 +356,10 @@
 
     let currentUser = null;
     let userRoleData = null;
-    let attendanceData = []; // ข้อมูลจริงจาก Google Sheets API
-    let adjustmentsMap = {}; // ข้อมูลการแก้ไขจาก Firestore
+    let attendanceData = [];
+    let adjustmentsMap = {};
     let activeEditContext = null;
 
-    // ฟังก์ชันเปรียบเทียบชื่อคลัง (รองรับทั้ง "พิษณุโลก" และ "คลังพิษณุโลก")
     const normalizeDepot = (name) => String(name || "").replace(/^คลัง/, "").trim();
 
     function calculateStrictHours(inTime, outTime) {
@@ -396,7 +391,7 @@
       setTimeout(() => el.classList.add("hidden"), 3200);
     }
 
-    function setLoading(isLoading, text = "กำลังดึงข้อมูลจาก Google Sheets และ Firestore...") {
+    function setLoading(isLoading, text = "กำลังโหลดข้อมูลจาก Firestore...") {
       const bar = document.getElementById("loading-bar");
       document.getElementById("loading-text").textContent = text;
       bar.classList.toggle("hidden", !isLoading);
@@ -479,26 +474,41 @@
       }
     }
 
-    // 2. โหลดข้อมูลจริงจาก Google Sheets API + Firestore
+    // 2. โหลดข้อมูลจาก Firestore ล้วนๆ (เร็ว < 1 วินาที)
     async function loadAllData() {
       const selectedMonth = document.getElementById("filter-month").value;
-      setLoading(true, `กำลังดึงข้อมูลเดือน ${selectedMonth} จาก Google Sheets และ Firestore...`);
+      setLoading(true, `กำลังโหลดข้อมูลเดือน ${selectedMonth} จาก Firestore...`);
 
       try {
-        const [sheetRes, adjSnap] = await Promise.all([
-          fetch(`${SHEET_API_URL}?month=${encodeURIComponent(selectedMonth)}&depot=ALL`).then(r => r.json()),
+        const snapQuery = query(
+          collection(db, "attendance_snapshots"),
+          where("month", "==", selectedMonth)
+        );
+
+        const [attSnap, adjSnap] = await Promise.all([
+          getDocs(snapQuery),
           getDocs(collection(db, "adjustments"))
         ]);
 
-        if (!sheetRes.ok) {
-          throw new Error(sheetRes.error || "ไม่สามารถอ่านข้อมูลจาก Google Sheets ได้");
-        }
+        attendanceData = [];
+        let lastUpdated = "";
+        attSnap.forEach(docSnap => {
+          const d = docSnap.data();
+          if (d.updated_at && d.updated_at > lastUpdated) lastUpdated = d.updated_at;
+          if (d.records_json) {
+            attendanceData = attendanceData.concat(JSON.parse(d.records_json));
+          }
+        });
 
-        attendanceData = sheetRes.data || [];
         adjustmentsMap = {};
         adjSnap.forEach(docSnap => {
           adjustmentsMap[docSnap.id] = docSnap.data();
         });
+
+        if (lastUpdated) {
+          document.getElementById("ui-sync-time").textContent =
+            `ซิงก์ข้อมูลล่าสุด: ${lastUpdated} • ปกติ 8 ชม. + OT สูงสุด 4 ชม.`;
+        }
 
         renderDashboard();
         showToast(`โหลดข้อมูลสำเร็จ (${attendanceData.length} รายการ)`);
