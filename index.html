@@ -230,6 +230,16 @@
     .mini-box .lbl { font-size: 14px; color: var(--text-muted); }
     .mini-box .num { font-size: 24px; font-weight: 700; color: var(--text); margin-top: 2px; }
 
+    /* Top / Bottom 10 Average Split */
+    .avg-split { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .rank-badge {
+      width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700; background: var(--green-soft); color: var(--forest); flex-shrink: 0;
+    }
+    .rank-badge.low { background: #f1f5f9; color: var(--text-secondary); }
+    .avg-val-hi { font-size: 16px; font-weight: 700; color: var(--green); white-space: nowrap; }
+    .avg-val-lo { font-size: 16px; font-weight: 700; color: var(--text-secondary); white-space: nowrap; }
+
     /* Verification 2-Column Split */
     .verify-split { display: grid; grid-template-columns: 270px 1fr; gap: 22px; align-items: start; }
     .verify-sidebar { display: flex; flex-direction: column; gap: 12px; }
@@ -317,7 +327,12 @@
     .form-field input:focus, .form-field textarea:focus { border-color: var(--green); }
     .toast { position: fixed; bottom: 24px; right: 24px; padding: 12px 22px; border-radius: var(--radius-pill); background: var(--forest); color: #fff; font-size: 15px; font-weight: 500; z-index: 100; }
 
-    @media (max-width: 1150px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } .verify-split { grid-template-columns: 1fr; } .mini-stats { grid-template-columns: 1fr; } }
+    @media (max-width: 1150px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .verify-split { grid-template-columns: 1fr; }
+      .mini-stats { grid-template-columns: 1fr; }
+      .avg-split { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -468,6 +483,49 @@
         </div>
 
         <div id="svg-chart-container" style="width:100%;"></div>
+      </section>
+
+      <!-- กล่องซ้าย: สูงสุด 10 อันดับเฉลี่ย/วัน | กล่องขวา: น้อยสุด 10 อันดับเฉลี่ย/วัน -->
+      <section class="avg-split">
+        <div class="card section-card">
+          <div class="section-head">
+            <div class="section-title">ชั่วโมงทำงานเฉลี่ย/วัน มากที่สุด (10 อันดับ)</div>
+            <span style="font-size:13px; color:var(--text-muted);">ชม./วันทำงาน</span>
+          </div>
+          <div class="table-wrapper">
+            <table class="clean-table">
+              <thead>
+                <tr>
+                  <th style="width:56px;">อันดับ</th>
+                  <th>พนักงาน</th>
+                  <th>คลัง / ตำแหน่ง</th>
+                  <th style="text-align:right;">เฉลี่ย/วัน</th>
+                </tr>
+              </thead>
+              <tbody id="top-avg-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card section-card">
+          <div class="section-head">
+            <div class="section-title">ชั่วโมงทำงานเฉลี่ย/วัน น้อยที่สุด (10 อันดับ)</div>
+            <span style="font-size:13px; color:var(--text-muted);">ชม./วันทำงาน</span>
+          </div>
+          <div class="table-wrapper">
+            <table class="clean-table">
+              <thead>
+                <tr>
+                  <th style="width:56px;">อันดับ</th>
+                  <th>พนักงาน</th>
+                  <th>คลัง / ตำแหน่ง</th>
+                  <th style="text-align:right;">เฉลี่ย/วัน</th>
+                </tr>
+              </thead>
+              <tbody id="low-avg-tbody"></tbody>
+            </table>
+          </div>
+        </div>
       </section>
     </div>
 
@@ -647,9 +705,9 @@
     let lastFetchedMonthsKey = "";
 
     let availableDepots = [];
-    let selectedDepots = new Set(); // ว่าง = ทั้งหมด
+    let selectedDepots = new Set();
     let availablePositions = [];
-    let selectedPositions = new Set(); // ว่าง = ทั้งหมด
+    let selectedPositions = new Set();
 
     function initCurrentMonthRange() {
       const now = new Date();
@@ -705,7 +763,6 @@
     };
     const getMillis = (ts) => ts?.toMillis ? ts.toMillis() : (typeof ts === "number" ? ts : 0);
 
-    // Multi-Select UI Helpers
     function renderMultiSelect(btnId, menuId, items, selectedSet, defaultText, onChange) {
       const btn = document.getElementById(btnId);
       const menu = document.getElementById(menuId);
@@ -1025,9 +1082,16 @@
         if (!dailyStats[d]) dailyStats[d] = { normal: 0, ot: 0 };
         dailyStats[d].normal += r.calc.normal; dailyStats[d].ot += r.calc.ot;
 
-        if (!empMap[r.empId]) empMap[r.empId] = { empId: r.empId, name: r.name, position: r.position, depot: r.depot, sumNorm: 0, sumOt: 0, days: {} };
+        if (!empMap[r.empId]) {
+          empMap[r.empId] = {
+            empId: r.empId, name: r.name, position: r.position, depot: r.depot,
+            sumNorm: 0, sumOt: 0, totalHrs: 0, workDays: 0, days: {}, firstUid: r._uid
+          };
+        }
         empMap[r.empId].sumNorm += r.calc.normal;
         empMap[r.empId].sumOt += r.calc.ot;
+        empMap[r.empId].totalHrs += r.calc.total;
+        if (r.calc.total > 0) empMap[r.empId].workDays += 1;
         if (!empMap[r.empId].days[d]) empMap[r.empId].days[d] = [];
         empMap[r.empId].days[d].push(r);
       });
@@ -1044,7 +1108,41 @@
       document.getElementById("mini-pending").textContent = currentPendingList.length.toLocaleString();
 
       renderSvgChart(dailyStats);
+      renderAvgLeaderboard(emps);
       renderMatrixTable(emps);
+    }
+
+    function renderAvgLeaderboard(emps) {
+      const topBody = document.getElementById("top-avg-tbody");
+      const lowBody = document.getElementById("low-avg-tbody");
+
+      const validEmps = emps
+        .filter(e => e.workDays > 0)
+        .map(e => ({ ...e, avgPerDay: e.totalHrs / e.workDays }));
+
+      const top10 = [...validEmps].sort((a, b) => b.avgPerDay - a.avgPerDay || a.empId.localeCompare(b.empId)).slice(0, 10);
+      const low10 = [...validEmps].sort((a, b) => a.avgPerDay - b.avgPerDay || a.empId.localeCompare(b.empId)).slice(0, 10);
+
+      const renderRows = (list, isLow) => {
+        if (!list.length) {
+          return `<tr><td colspan="4" style="text-align:center; padding:28px; color:var(--text-muted);">ไม่มีข้อมูลชั่วโมงทำงาน</td></tr>`;
+        }
+        return list.map((emp, idx) => `
+          <tr class="clickable" data-uid="${emp.firstUid}">
+            <td><span class="rank-badge ${isLow ? 'low' : ''}">${idx + 1}</span></td>
+            <td><b>${emp.name}</b><br><small style="color:var(--text-muted); font-size:13px;">${emp.empId}</small></td>
+            <td><span style="font-size:14px;">${normalizeDepot(emp.depot)}</span><br><small style="color:var(--text-muted); font-size:12.5px;">${emp.position || "-"} • ${emp.workDays} วัน</small></td>
+            <td style="text-align:right;"><span class="${isLow ? 'avg-val-lo' : 'avg-val-hi'}">${emp.avgPerDay.toFixed(1)} ชม.</span></td>
+          </tr>
+        `).join("");
+      };
+
+      topBody.innerHTML = renderRows(top10, false);
+      lowBody.innerHTML = renderRows(low10, true);
+
+      document.querySelectorAll("#top-avg-tbody tr.clickable, #low-avg-tbody tr.clickable").forEach(tr => {
+        tr.addEventListener("click", () => openDrawer(tr.dataset.uid));
+      });
     }
 
     function renderSvgChart(dailyStats) {
