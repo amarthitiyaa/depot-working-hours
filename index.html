@@ -3,809 +3,683 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Depot Working Hours Dashboard</title>
+  <title>Depot Working Hours Dashboard — ตัวอย่างการทำงาน</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Prompt -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Prompt', 'sans-serif'] },
+          colors: {
+            forest: '#0f3d2e',
+            brand: '#198754',
+            brandHover: '#146c43',
+            mintSoft: '#eaf5ef',
+            mintHead: '#f2f8f5',
+            pageBg: '#f6f8f7'
+          }
+        }
+      }
+    }
+  </script>
   <style>
-    :root {
-      --bg: #f6f8f7;
-      --surface: #ffffff;
-      --border: #e5ece8;
-      --forest: #0f3d2e;
-      --green: #198754;
-      --green-hover: #146c43;
-      --green-soft: #eaf5ef;
-      --mint-head: #f2f8f5;
-      --text: #111827;
-      --text-secondary: #374151;
-      --text-muted: #6b7280;
-      --danger: #dc2626;
-      --danger-soft: #fef2f2;
-      --warn: #d97706;
-      --warn-soft: #fffbeb;
-      --radius-lg: 18px;
-      --radius-pill: 999px;
-      --shadow: 0 4px 18px rgba(15, 61, 46, 0.05);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Prompt', sans-serif; }
-    body { background: var(--bg); color: var(--text); font-size: 16px; min-height: 100vh; }
-    .hidden { display: none !important; }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow);
-    }
-
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      height: 46px; padding: 0 22px; border-radius: var(--radius-pill); border: 1px solid transparent;
-      cursor: pointer; font-size: 15px; font-weight: 600; transition: all 0.16s ease; white-space: nowrap;
-    }
-    .btn-green { background: var(--green); color: #fff; box-shadow: 0 4px 12px rgba(25, 135, 84, 0.22); }
-    .btn-green:hover { background: var(--green-hover); }
-    .btn-forest { background: var(--forest); color: #fff; }
-    .btn-forest:hover { background: #0a2b20; }
-    .btn-outline { background: #fff; color: var(--text-secondary); border-color: #d1d5db; }
-    .btn-outline:hover { border-color: var(--green); color: var(--green); }
-    .btn-sm { height: 36px; padding: 0 16px; font-size: 14px; }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    /* Auth */
-    #auth-screen {
-      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
-      background: linear-gradient(135deg, #eef6f2 0%, #f6f8f7 100%);
-    }
-    .auth-card { width: 100%; max-width: 440px; padding: 44px 36px; text-align: center; }
-    .logo-circle {
-      width: 62px; height: 62px; border-radius: 50%; background: var(--green-soft);
-      color: var(--green); display: flex; align-items: center; justify-content: center;
-      font-size: 22px; font-weight: 700; margin: 0 auto 18px; border: 1px solid #cce7d8;
-    }
-    .auth-card h1 { font-size: 25px; font-weight: 700; margin-bottom: 8px; }
-    .auth-card p { font-size: 15px; color: var(--text-muted); margin-bottom: 28px; }
-    .btn-google { width: 100%; height: 52px; font-size: 16px; background: #fff; border: 1px solid #d1d5db; color: var(--text); }
-    .btn-google:hover { background: #f9fafb; border-color: var(--green); }
-
-    /* Full-Width Main Container (100%) */
-    #app-screen { width: 100%; max-width: 100%; margin: 0 auto; padding: 18px 22px 36px; display: flex; flex-direction: column; gap: 18px; }
-
-    /* Row 1: Header */
-    .header-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-    .header-left { display: flex; align-items: center; gap: 16px; }
-    .header-icon {
-      width: 50px; height: 50px; border-radius: 50%; background: #fff; border: 1px solid var(--border);
-      color: var(--green); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px;
-      box-shadow: var(--shadow);
-    }
-    .header-title-wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .header-title-wrap h1 { font-size: 26px; font-weight: 700; color: var(--text); line-height: 1.2; }
-    .depot-badge-top {
-      padding: 4px 14px; border-radius: var(--radius-pill); background: #e8eef0;
-      color: var(--text-secondary); font-size: 14px; font-weight: 600;
-    }
-    .header-sub { font-size: 14px; color: var(--text-muted); margin-top: 3px; }
-
-    .header-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .user-pill {
-      display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 16px;
-      background: #fff; border: 1px solid var(--border); border-radius: var(--radius-pill); font-size: 15px;
-    }
-    .role-tag { font-size: 12px; font-weight: 700; color: var(--green); background: var(--green-soft); padding: 3px 10px; border-radius: 999px; }
-
-    /* Row 2: Dark Green Pill Nav + Inline Filters */
-    .nav-filter-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .forest-nav {
-      display: inline-flex; align-items: center; gap: 6px; padding: 6px;
-      background: var(--forest); border-radius: var(--radius-pill);
-      box-shadow: 0 6px 16px rgba(15, 61, 46, 0.16); flex-wrap: wrap;
-    }
-    .nav-pill {
-      height: 44px; padding: 0 18px; border-radius: var(--radius-pill); border: none;
-      background: transparent; color: #d1e7dd; font-size: 15.5px; font-weight: 500;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.15s;
-    }
-    .nav-pill:hover { color: #fff; background: rgba(255,255,255,0.08); }
-    .nav-pill.active { background: var(--green); color: #fff; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
-    .nav-pill-count {
-      padding: 2px 9px; border-radius: 999px; font-size: 13px; font-weight: 700;
-      background: rgba(255,255,255,0.2); color: #fff;
-    }
-    .nav-pill-count.warn { background: #ef4444; color: #fff; }
-
-    .inline-filters { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; flex: 1; }
-    .filter-label { font-size: 15px; font-weight: 600; color: var(--text-secondary); }
-
-    /* Multi-Select Dropdown */
-    .ms-wrap { position: relative; }
-    .ms-btn {
-      height: 44px; padding: 0 16px; border-radius: var(--radius-pill); border: 1px solid var(--border);
-      background: #fff; font-size: 15px; font-weight: 500; color: var(--text); cursor: pointer;
-      display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.02);
-      white-space: nowrap; transition: all 0.15s;
-    }
-    .ms-btn:hover, .ms-btn.has-sel { border-color: var(--green); }
-    .ms-btn.has-sel { background: var(--green-soft); color: var(--forest); font-weight: 600; }
-    .ms-menu {
-      position: absolute; top: calc(100% + 8px); left: 0; min-width: 240px; max-height: 320px;
-      overflow-y: auto; background: #fff; border: 1px solid var(--border); border-radius: 16px;
-      box-shadow: 0 12px 28px rgba(15, 61, 46, 0.14); padding: 8px; z-index: 40;
-    }
-    .ms-toolbar {
-      display: flex; justify-content: space-between; padding: 4px 8px 8px;
-      border-bottom: 1px solid #f1f5f3; margin-bottom: 6px; font-size: 13px;
-    }
-    .ms-action { background: none; border: none; color: var(--green); font-weight: 600; cursor: pointer; font-size: 13px; }
-    .ms-action:hover { text-decoration: underline; }
-    .ms-option {
-      display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px;
-      cursor: pointer; font-size: 15px; color: var(--text); user-select: none;
-    }
-    .ms-option:hover { background: #f6f8f7; }
-    .ms-option input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--green); cursor: pointer; }
-
-    /* Employee Filter Pill Input */
-    .emp-filter-pill {
-      display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px;
-      border-radius: var(--radius-pill); border: 1px solid var(--border); background: #fff;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.02); min-width: 220px; flex: 1; max-width: 300px;
-    }
-    .emp-filter-pill:focus-within { border-color: var(--green); }
-    .emp-filter-pill input {
-      border: none; background: transparent; font-size: 15px; color: var(--text); outline: none; width: 100%;
-    }
-    .clear-x {
-      background: none; border: none; color: var(--text-muted); font-size: 15px; cursor: pointer; padding: 0 2px;
-    }
-    .clear-x:hover { color: var(--text); }
-
-    .range-group {
-      display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px;
-      border-radius: var(--radius-pill); border: 1px solid var(--border); background: #fff;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
-    }
-    .range-date-input {
-      border: none; background: transparent; font-size: 14.5px; font-weight: 500;
-      color: var(--text); outline: none; cursor: pointer;
-    }
-    .range-sep { color: var(--text-muted); font-weight: 600; }
-
-    /* Formula Info Strip */
-    .formula-strip {
-      background: var(--mint-head); border: 1px solid #cce7d8; border-radius: 14px;
-      padding: 12px 18px; display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; flex-wrap: wrap; font-size: 14.5px; color: var(--text-secondary);
-    }
-    .formula-pill {
-      background: #fff; border: 1px solid #b7e4c7; color: var(--forest); font-weight: 700;
-      padding: 4px 14px; border-radius: var(--radius-pill); font-size: 14px;
-    }
-
-    /* Loading */
-    .loading-bar {
-      padding: 12px 20px; border-radius: var(--radius-pill); background: var(--green-soft); color: var(--forest);
-      font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; gap: 10px; width: fit-content;
-    }
-    .spinner { width: 18px; height: 18px; border: 2.5px solid #a7f3d0; border-top-color: var(--green); border-radius: 50%; animation: spin 0.8s linear infinite; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    /* KPI Row */
-    .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
-    .kpi-card {
-      padding: 22px 24px; border-radius: var(--radius-lg); background: #fff;
-      border: 1px solid var(--border); box-shadow: var(--shadow);
-      display: flex; flex-direction: column; justify-content: space-between; min-height: 128px;
-      position: relative; transition: transform 0.15s;
-    }
-    .kpi-card.clickable { cursor: pointer; }
-    .kpi-card.clickable:hover { transform: translateY(-2px); border-color: var(--green); }
-    .kpi-card.hero {
-      background: linear-gradient(135deg, #126643 0%, #0a3d28 100%);
-      border-color: #0a3d28; color: #fff;
-    }
-    .kpi-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .kpi-label { font-size: 15px; font-weight: 500; color: var(--text-muted); line-height: 1.3; }
-    .kpi-card.hero .kpi-label { color: #d1fae5; }
-    .kpi-ico {
-      width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
-      background: var(--green-soft); color: var(--green);
-      display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700;
-    }
-    .kpi-card.hero .kpi-ico { background: rgba(255,255,255,0.16); color: #fff; }
-    .kpi-val { font-size: 36px; font-weight: 700; color: var(--text); line-height: 1.1; margin-top: 12px; }
-    .kpi-card.hero .kpi-val { color: #fff; }
-    .kpi-val.green { color: var(--green); }
-    .kpi-val.danger { color: var(--danger); }
-    .kpi-sub { font-size: 12.5px; color: var(--text-muted); margin-top: 6px; }
-    .kpi-card.hero .kpi-sub { color: #a7f3d0; }
-
-    /* Section Card */
-    .section-card { padding: 24px 26px; }
-    .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 12px; }
-    .section-title {
-      display: flex; align-items: center; gap: 12px; font-size: 19px; font-weight: 700; color: var(--text);
-    }
-    .section-title::before {
-      content: ""; width: 5px; height: 22px; border-radius: 999px; background: var(--green); display: inline-block;
-    }
-    .legend { display: flex; gap: 18px; font-size: 14px; color: var(--text-muted); align-items: center; flex-wrap: wrap; }
-    .leg-dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; margin-right: 6px; }
-
-    /* Summary Strip */
-    .mini-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
-    .mini-box {
-      padding: 16px 20px; border-radius: 14px; background: #fafcfb; border: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-    }
-    .mini-box .lbl { font-size: 14px; color: var(--text-muted); }
-    .mini-box .num { font-size: 24px; font-weight: 700; color: var(--text); margin-top: 2px; }
-
-    /* Inline Filter Controls inside Section Header */
-    .sec-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .mini-select {
-      height: 38px; padding: 0 14px; border-radius: var(--radius-pill); border: 1px solid #d1d5db;
-      background: #fff; font-size: 14px; font-weight: 500; color: var(--text); outline: none; cursor: pointer;
-    }
-    .mini-select:focus { border-color: var(--green); }
-    .over-badge {
-      padding: 4px 12px; border-radius: var(--radius-pill); background: var(--danger-soft);
-      color: var(--danger); font-size: 13.5px; font-weight: 700;
-    }
-
-    /* Top / Bottom 10 Average Split */
-    .avg-split { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .rank-badge {
-      width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
-      font-size: 13px; font-weight: 700; background: var(--green-soft); color: var(--forest); flex-shrink: 0;
-    }
-    .rank-badge.low { background: #f1f5f9; color: var(--text-secondary); }
-    .avg-val-hi { font-size: 16px; font-weight: 700; color: var(--green); white-space: nowrap; }
-    .avg-val-lo { font-size: 16px; font-weight: 700; color: var(--text-secondary); white-space: nowrap; }
-
-    /* Verification 2-Column Split */
-    .verify-split { display: grid; grid-template-columns: 270px 1fr; gap: 22px; align-items: start; }
-    .verify-sidebar { display: flex; flex-direction: column; gap: 12px; }
-    .side-filter-btn {
-      height: 46px; padding: 0 16px; border-radius: var(--radius-pill); border: 1px solid var(--border);
-      background: #fff; color: var(--text-secondary); font-size: 15px; font-weight: 500;
-      display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: all 0.15s;
-    }
-    .side-filter-btn:hover { border-color: var(--green); color: var(--green); }
-    .side-filter-btn.active { background: var(--green-soft); border-color: var(--green); color: var(--forest); font-weight: 600; }
-    .count-circle {
-      min-width: 28px; height: 26px; padding: 0 9px; border-radius: 999px;
-      background: var(--forest); color: #fff; font-size: 13px; font-weight: 700;
-      display: inline-flex; align-items: center; justify-content: center;
-    }
-    .side-filter-btn.active .count-circle { background: var(--green); }
-
-    /* Clean Table */
-    .table-wrapper { width: 100%; overflow-x: auto; }
-    .clean-table { width: 100%; border-collapse: collapse; font-size: 15.5px; }
-    .clean-table thead th {
-      background: var(--mint-head); color: var(--text-secondary); font-size: 14px; font-weight: 600;
-      text-align: left; padding: 14px 16px; white-space: nowrap;
-    }
-    .clean-table thead th:first-child { border-radius: 12px 0 0 12px; }
-    .clean-table thead th:last-child { border-radius: 0 12px 12px 0; }
-    .clean-table tbody td { padding: 14px 16px; border-bottom: 1px solid #f1f5f3; vertical-align: middle; }
-    .clean-table tbody tr:hover td { background: #fafdfb; }
-    .clean-table tbody tr.clickable { cursor: pointer; }
-
-    .st-text-ok { color: var(--green); font-weight: 600; }
-    .st-text-warn { color: var(--warn); font-weight: 600; }
-    .st-text-danger { color: var(--danger); font-weight: 600; }
-
-    .tbl-btn {
-      height: 34px; padding: 0 16px; border-radius: var(--radius-pill); border: 1px solid #d1d5db;
-      background: #fff; color: var(--text-secondary); font-size: 14px; font-weight: 500; cursor: pointer;
-    }
-    .tbl-btn:hover { border-color: var(--green); color: var(--green); background: var(--green-soft); }
-
-    /* Matrix Table */
-    #matrix-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
-    @media (max-width: 1300px) { #matrix-table { min-width: 1280px; } }
-    #matrix-table th, #matrix-table td { padding: 7px 2px; text-align: center; border-bottom: 1px solid #f1f5f3; }
-    #matrix-table th { background: var(--mint-head); color: var(--text-secondary); font-size: 13px; font-weight: 600; }
-    #matrix-table th.emp-col, #matrix-table td.emp-col {
-      width: 240px; text-align: left; padding: 10px 12px; border-right: 1px solid var(--border);
-      overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px;
-    }
-    #matrix-table th.sum-col, #matrix-table td.sum-col { width: 58px; font-weight: 700; background: #fafcfb; border-left: 1px solid var(--border); font-size: 13px; }
-    .cell-stack { display: flex; flex-direction: column; gap: 3px; align-items: center; }
-    .cell-badge {
-      display: flex; align-items: center; justify-content: center; width: 100%; max-width: 44px; height: 30px;
-      border-radius: 7px; cursor: pointer; font-size: 12px; font-weight: 600;
-    }
-    .cell-badge:hover { outline: 1.5px solid var(--green); }
-    .c-normal { background: #f3f7f5; color: var(--text-secondary); }
-    .c-ot { background: var(--green-soft); color: var(--forest); }
-    .c-over { background: var(--danger-soft); color: var(--danger); }
-    .c-missing { background: var(--warn-soft); color: var(--warn); }
-    .c-confirmed { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
-
-    /* Depot Sign-off Grid */
-    .depot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; width: 100%; }
-    .depot-item { padding: 12px 16px; border-radius: 12px; background: #fafcfb; border: 1px solid var(--border); font-size: 15px; }
-    .depot-item.done { background: var(--green-soft); border-color: #b7e4c7; }
-
-    /* Drawer */
-    .drawer-backdrop { position: fixed; inset: 0; background: rgba(15, 61, 46, 0.28); z-index: 50; display: flex; justify-content: flex-end; }
-    .drawer { width: 100%; max-width: 480px; height: 100%; background: #fff; padding: 28px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; box-shadow: -8px 0 30px rgba(0,0,0,0.12); }
-    .drawer-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
-    .live-calc { display: flex; justify-content: space-around; background: var(--mint-head); border-radius: 14px; padding: 14px; text-align: center; }
-    .live-calc span { font-size: 13px; color: var(--text-muted); display: block; }
-    .live-calc b { font-size: 22px; color: var(--forest); }
-    .logs-box { background: #f8faf9; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; font-size: 14px; font-family: monospace; color: var(--text-secondary); max-height: 130px; overflow-y: auto; line-height: 1.6; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .form-field { display: flex; flex-direction: column; gap: 6px; }
-    .form-field label { font-size: 14px; font-weight: 600; color: var(--text-secondary); }
-    .form-field input, .form-field textarea { padding: 11px 14px; border-radius: 10px; border: 1px solid #d1d5db; font-size: 16px; color: var(--text); outline: none; }
-    .form-field input:focus, .form-field textarea:focus { border-color: var(--green); }
-    .toast { position: fixed; bottom: 24px; right: 24px; padding: 12px 22px; border-radius: var(--radius-pill); background: var(--forest); color: #fff; font-size: 15px; font-weight: 500; z-index: 100; }
-
-    @media (max-width: 1150px) {
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-      .verify-split { grid-template-columns: 1fr; }
-      .mini-stats { grid-template-columns: 1fr; }
-      .avg-split { grid-template-columns: 1fr; }
-    }
+    body { font-family: 'Prompt', sans-serif; background-color: #f6f8f7; color: #111827; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #eef3f0; }
+    ::-webkit-scrollbar-thumb { background: #a7d7be; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #198754; }
   </style>
 </head>
-<body>
+<body class="min-h-screen text-[15.5px] antialiased">
 
-  <!-- 1. เข้าสู่ระบบ -->
-  <div id="auth-screen">
-    <div class="card auth-card">
-      <div class="logo-circle">DW</div>
-      <h1>Depot Working Hours</h1>
-      <p>ระบบติดตามชั่วโมงทำงานและตรวจสอบเวลาเข้า-ออก</p>
-      <button id="btn-login-google" class="btn btn-google">
-        <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
-        เข้าสู่ระบบด้วย Google
-      </button>
-      <div id="auth-error" class="hidden" style="margin-top: 16px; padding: 12px; border-radius: 10px; background: var(--danger-soft); color: var(--danger); font-size: 14px;"></div>
-      <button id="btn-logout-denied" class="btn btn-outline hidden" style="margin-top: 10px; width: 100%;">เปลี่ยนบัญชี</button>
-    </div>
-  </div>
+  <!-- Main Full-Width Container -->
+  <div class="w-full max-w-full mx-auto px-4 sm:px-6 py-5 pb-12 flex flex-col gap-5">
 
-  <!-- 2. หน้าหลัก -->
-  <div id="app-screen" class="hidden">
-    <!-- Row 1: Header -->
-    <header class="header-row">
-      <div class="header-left">
-        <div class="header-icon">DW</div>
+    <!-- ================= ROW 1: HEADER ================= -->
+    <header class="flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-full bg-white border border-emerald-100 text-brand flex items-center justify-center font-bold text-lg shadow-sm shrink-0">
+          DW
+        </div>
         <div>
-          <div class="header-title-wrap">
-            <h1>Depot Working Hours</h1>
-            <span class="depot-badge-top" id="ui-depot-badge">ทุกคลัง</span>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <h1 class="text-2xl sm:text-[26px] font-bold text-gray-900 leading-tight">Depot Working Hours</h1>
+            <span id="ui-depot-badge" class="px-3.5 py-1 rounded-full bg-slate-200/80 text-slate-700 text-sm font-semibold">ทุกคลัง</span>
+            <span class="px-3 py-0.5 rounded-full bg-mintSoft text-forest border border-emerald-200 text-xs font-semibold">โหมดตัวอย่าง (โต้ตอบได้จริง)</span>
           </div>
-          <div class="header-sub" id="ui-sync-time">ปกติ 8 ชม. + OT 4 ชม. (รวมเกณฑ์ 12 ชม./วัน) • อัปเดตล่าสุด: -</div>
+          <p id="ui-sync-time" class="text-sm text-gray-500 mt-0.5">
+            ปกติ 8 ชม. + OT 4 ชม. (รวมเกณฑ์ 12 ชม./วัน) • อัปเดตล่าสุด: 15/12/2026 11:20
+          </p>
         </div>
       </div>
-      <div class="header-right">
-        <div class="user-pill">
-          <span class="role-tag" id="ui-role-badge">ADMIN</span>
-          <span id="ui-user-email">-</span>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="flex items-center gap-2.5 h-11 px-4 bg-white border border-emerald-100 rounded-full text-sm shadow-sm">
+          <span class="px-2.5 py-0.5 rounded-full bg-mintSoft text-brand text-xs font-bold">ADMIN</span>
+          <span class="text-gray-700 font-medium hidden sm:inline">manager@depot.co.th</span>
         </div>
-        <button id="btn-refresh" class="btn btn-green">รีเฟรชข้อมูล</button>
-        <button id="btn-logout" class="btn btn-outline">ออก</button>
+        <button id="btn-reset-demo" type="button" class="h-11 px-5 rounded-full bg-brand hover:bg-brandHover text-white text-sm font-semibold shadow-sm transition cursor-pointer">
+          รีเซ็ตข้อมูลตัวอย่าง
+        </button>
       </div>
     </header>
 
-    <!-- Row 2: Dark Green Pill Nav + Inline Filters -->
-    <div class="nav-filter-row">
-      <nav class="forest-nav">
-        <button class="nav-pill active" data-tab="dashboard">ภาพรวม</button>
-        <button class="nav-pill" data-tab="verify">
-          ตรวจสอบข้อมูล
-          <span id="tab-alert-badge" class="nav-pill-count warn hidden">0</span>
+    <!-- ================= ROW 2: NAV PILLS + MULTI-SELECT FILTERS ================= -->
+    <div class="flex flex-wrap items-center gap-3">
+      <!-- Forest Green Pill Navigation -->
+      <nav class="inline-flex flex-wrap items-center gap-1.5 p-1.5 bg-forest rounded-full shadow-md">
+        <button type="button" class="nav-pill active h-11 px-5 rounded-full text-[15px] font-semibold transition flex items-center gap-2 cursor-pointer bg-brand text-white" data-tab="dashboard">
+          ภาพรวม
         </button>
-        <button class="nav-pill" data-tab="matrix">ตารางรายเดือน</button>
-        <button class="nav-pill" data-tab="history">
-          ประวัติการยืนยัน
-          <span id="tab-history-badge" class="nav-pill-count hidden">0</span>
+        <button type="button" class="nav-pill h-11 px-5 rounded-full text-[15px] font-medium transition flex items-center gap-2 cursor-pointer text-emerald-100 hover:bg-white/10" data-tab="verify">
+          <span>ตรวจสอบข้อมูล</span>
+          <span id="tab-alert-badge" class="px-2 py-0.5 rounded-full text-xs font-bold bg-red-500 text-white tabular-nums">0</span>
+        </button>
+        <button type="button" class="nav-pill h-11 px-5 rounded-full text-[15px] font-medium transition flex items-center gap-2 cursor-pointer text-emerald-100 hover:bg-white/10" data-tab="matrix">
+          ตารางรายเดือน
+        </button>
+        <button type="button" class="nav-pill h-11 px-5 rounded-full text-[15px] font-medium transition flex items-center gap-2 cursor-pointer text-emerald-100 hover:bg-white/10" data-tab="history">
+          <span>ประวัติการยืนยัน</span>
+          <span id="tab-history-badge" class="hidden px-2 py-0.5 rounded-full text-xs font-bold bg-white/20 text-white tabular-nums">0</span>
         </button>
       </nav>
 
-      <div class="inline-filters">
-        <span class="filter-label">ตัวกรอง</span>
+      <!-- Inline Filter Bar -->
+      <div class="flex flex-wrap items-center gap-2.5 flex-1">
+        <span class="text-sm font-semibold text-gray-600 ml-1">ตัวกรอง</span>
 
         <!-- Multi-Select คลัง -->
-        <div class="ms-wrap" id="ms-depot-wrap">
-          <button type="button" class="ms-btn" id="ms-depot-btn">
-            <span>ทุกคลัง</span>
-            <span>▾</span>
+        <div class="relative" id="ms-depot-wrap">
+          <button type="button" id="ms-depot-btn" class="h-11 px-4 rounded-full border border-emerald-100 bg-white hover:border-brand text-[15px] font-medium text-gray-800 inline-flex items-center gap-2 shadow-sm transition cursor-pointer whitespace-nowrap">
+            <span>ทุกคลัง</span><span>▾</span>
           </button>
-          <div class="ms-menu hidden" id="ms-depot-menu"></div>
+          <div id="ms-depot-menu" class="hidden absolute left-0 top-[calc(100%+8px)] min-w-[230px] max-h-80 overflow-y-auto bg-white border border-emerald-100 rounded-2xl shadow-xl p-2 z-40"></div>
         </div>
 
         <!-- Multi-Select ตำแหน่ง -->
-        <div class="ms-wrap" id="ms-pos-wrap">
-          <button type="button" class="ms-btn" id="ms-pos-btn">
-            <span>ทุกตำแหน่ง</span>
-            <span>▾</span>
+        <div class="relative" id="ms-pos-wrap">
+          <button type="button" id="ms-pos-btn" class="h-11 px-4 rounded-full border border-emerald-100 bg-white hover:border-brand text-[15px] font-medium text-gray-800 inline-flex items-center gap-2 shadow-sm transition cursor-pointer whitespace-nowrap">
+            <span>ทุกตำแหน่ง</span><span>▾</span>
           </button>
-          <div class="ms-menu hidden" id="ms-pos-menu"></div>
+          <div id="ms-pos-menu" class="hidden absolute left-0 top-[calc(100%+8px)] min-w-[230px] max-h-80 overflow-y-auto bg-white border border-emerald-100 rounded-2xl shadow-xl p-2 z-40"></div>
         </div>
 
-        <!-- กรองชื่อหรือรหัสพนักงาน -->
-        <div class="emp-filter-pill">
-          <input type="text" id="filter-search" placeholder="ชื่อ หรือ รหัสพนักงาน..." />
-          <button type="button" class="clear-x hidden" id="btn-clear-search" title="ล้างคำค้นหา">✕</button>
+        <!-- ชื่อ หรือ รหัสพนักงาน -->
+        <div class="flex items-center gap-2 h-11 px-4 rounded-full border border-emerald-100 bg-white focus-within:border-brand shadow-sm min-w-[210px] flex-1 max-w-[290px]">
+          <input type="text" id="filter-search" placeholder="ชื่อ หรือ รหัสพนักงาน..." class="w-full bg-transparent outline-none text-[15px] text-gray-800" />
+          <button type="button" id="btn-clear-search" class="hidden text-gray-400 hover:text-gray-700 text-sm cursor-pointer">✕</button>
         </div>
 
-        <!-- ช่วงวันที่ 1 - วันปัจจุบัน/สิ้นเดือน -->
-        <div class="range-group" title="ช่วงวันที่เริ่มต้นถึงสิ้นสุด (จำนวนวันตัวหารคำนวณจากช่วงวันที่นี้)">
-          <span style="font-size:13px; color:var(--text-muted); font-weight:600;">ช่วงวันที่</span>
-          <input type="date" id="filter-date-start" class="range-date-input" />
-          <span class="range-sep">–</span>
-          <input type="date" id="filter-date-end" class="range-date-input" />
+        <!-- ช่วงวันที่ 1 - วันปัจจุบัน -->
+        <div class="inline-flex items-center gap-2 h-11 px-4 rounded-full border border-emerald-100 bg-white shadow-sm">
+          <span class="text-xs font-semibold text-gray-500">ช่วงวันที่</span>
+          <input type="date" id="filter-date-start" value="2026-12-01" class="bg-transparent text-sm font-medium text-gray-800 outline-none cursor-pointer" />
+          <span class="text-gray-400 font-bold">–</span>
+          <input type="date" id="filter-date-end" value="2026-12-15" class="bg-transparent text-sm font-medium text-gray-800 outline-none cursor-pointer" />
         </div>
       </div>
     </div>
 
-    <div class="formula-strip">
+    <!-- Formula Info Banner -->
+    <div class="bg-mintHead border border-emerald-200/80 rounded-2xl px-5 py-3 flex flex-wrap items-center justify-between gap-3 text-sm text-gray-700">
       <div>
-        <b>เกณฑ์ค่าเฉลี่ยรายกลุ่ม/รายคน:</b> ชั่วโมงทำงานสะสม ÷ จำนวนคน (แยกตามคลัง + ตำแหน่ง) ÷ จำนวนวันในช่วงที่เลือก
+        <strong class="text-forest">สูตรคำนวณค่าเฉลี่ยรายคน:</strong>
+        ชั่วโมงทำงานสะสมรายคน ÷ จำนวนคนใน (คลังเดียวกัน + ตำแหน่งเดียวกัน) ÷ จำนวนวัน
       </div>
-      <div class="formula-pill" id="formula-days-pill">ตัวหาร: 15 วัน</div>
+      <span id="formula-days-pill" class="bg-white border border-emerald-200 text-forest font-bold px-3.5 py-1 rounded-full text-sm tabular-nums">
+        จำนวนวันตัวหาร: 15 วัน (01/12/2026 – 15/12/2026)
+      </span>
     </div>
 
-    <div id="loading-bar" class="loading-bar hidden">
-      <div class="spinner"></div>
-      <span id="loading-text">กำลังโหลดข้อมูล...</span>
-    </div>
-
-    <!-- TAB 1: ภาพรวม -->
-    <div id="view-dashboard" style="display:flex; flex-direction:column; gap:18px;">
-      <section class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-top"><span class="kpi-label">จำนวนพนักงาน</span><div class="kpi-ico">คน</div></div>
-          <div class="kpi-val" id="kpi-emps">0</div>
-          <div class="kpi-sub">แยกตามคลังและตำแหน่ง</div>
-        </div>
-        <div class="kpi-card hero">
-          <div class="kpi-top"><span class="kpi-label">เฉลี่ยรวมตามสูตร (ชม./คน/วัน)</span><div class="kpi-ico">AVG</div></div>
-          <div class="kpi-val" id="kpi-avg-formula">0.0</div>
-          <div class="kpi-sub" id="kpi-avg-formula-sub">สะสม 0 ชม. ÷ 0 คน ÷ 0 วัน</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-top"><span class="kpi-label">เวลาปกติ (≤ 8 ชม.)</span><div class="kpi-ico">✓</div></div>
-          <div class="kpi-val green" id="kpi-normal">0</div>
-          <div class="kpi-sub">ชั่วโมงปกติสะสมรวม</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-top"><span class="kpi-label">ล่วงเวลา OT (ชม.)</span><div class="kpi-ico">OT</div></div>
-          <div class="kpi-val" id="kpi-ot">0</div>
-          <div class="kpi-sub">ชั่วโมง OT สะสมรวม</div>
-        </div>
-        <div class="kpi-card clickable" id="kpi-alert-card">
-          <div class="kpi-top"><span class="kpi-label">รายการต้องตรวจสอบ</span><div class="kpi-ico" style="background:var(--danger-soft); color:var(--danger);">!</div></div>
-          <div class="kpi-val danger" id="kpi-alerts">0</div>
-          <div class="kpi-sub">คลิกเพื่อไปหน้าตรวจสอบ</div>
-        </div>
-      </section>
-
-      <!-- กราฟรายวัน -->
-      <section class="card section-card">
-        <div class="section-head">
-          <div class="section-title" id="chart-section-title">ชั่วโมงทำงานประจำวัน (ปกติ + OT)</div>
-          <div class="legend">
-            <span><span class="leg-dot" style="background:#198754;"></span>เวลาปกติ</span>
-            <span><span class="leg-dot" style="background:#6ee7b7;"></span>OT</span>
+    <!-- =========================================================
+         TAB 1: ภาพรวม (DASHBOARD)
+         ========================================================= -->
+    <section id="view-dashboard" class="flex flex-col gap-5">
+      <!-- 5 KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="bg-white border border-emerald-100 rounded-[18px] p-5 shadow-sm flex flex-col justify-between min-h-[128px]">
+          <div class="flex justify-between items-start gap-2">
+            <span class="text-[15px] font-medium text-gray-500">จำนวนพนักงาน</span>
+            <span class="w-9 h-9 rounded-full bg-mintSoft text-brand flex items-center justify-center text-sm font-bold">คน</span>
+          </div>
+          <div>
+            <div id="kpi-emps" class="text-4xl font-bold text-gray-900 tabular-nums mt-2">0</div>
+            <div class="text-xs text-gray-400 mt-1">แยกตามคลังและตำแหน่ง</div>
           </div>
         </div>
 
-        <div class="mini-stats">
-          <div class="mini-box">
-            <div><div class="lbl">รายการยืนยันแล้ว</div><div class="num" id="mini-confirmed" style="color:var(--green);">0</div></div>
-            <button class="tbl-btn" id="btn-go-history">ดูประวัติ</button>
+        <div class="rounded-[18px] p-5 shadow-md flex flex-col justify-between min-h-[128px] text-white" style="background: linear-gradient(135deg, #126643 0%, #0a3d28 100%);">
+          <div class="flex justify-between items-start gap-2">
+            <span class="text-[15px] font-medium text-emerald-100">ชั่วโมงทำงานสะสมรวม</span>
+            <span class="w-9 h-9 rounded-full bg-white/15 text-white flex items-center justify-center text-sm font-bold">ชม.</span>
           </div>
-          <div class="mini-box">
-            <div><div class="lbl">คลังที่ปิดยอดแล้ว</div><div class="num" id="mini-depots">0 / 9</div></div>
-            <button class="tbl-btn" id="btn-go-verify">จัดการปิดยอด</button>
-          </div>
-          <div class="mini-box">
-            <div><div class="lbl">ค้างตรวจสอบ</div><div class="num" id="mini-pending" style="color:var(--danger);">0</div></div>
-            <button class="btn btn-green btn-sm" id="btn-start-check">เริ่มตรวจ →</button>
+          <div>
+            <div id="kpi-total-hrs" class="text-4xl font-bold tabular-nums mt-2">0</div>
+            <div id="kpi-total-sub" class="text-xs text-emerald-200 mt-1">ตัวหารช่วงเวลา 15 วัน</div>
           </div>
         </div>
 
-        <div id="svg-chart-container" style="width:100%;"></div>
-      </section>
-
-      <!-- กราฟแท่งเปรียบเทียบรายคลัง (เฉลี่ย ชม./คน/วัน แยก สิบล้อ vs เทรลเลอร์) -->
-      <section class="card section-card">
-        <div class="section-head">
-          <div class="section-title">ชั่วโมงทำงานเฉลี่ยต่อคนต่อวัน รายคลัง (สิบล้อ vs เทรลเลอร์)</div>
-          <div class="legend">
-            <span><span class="leg-dot" style="background:#0f3d2e;"></span>สิบล้อ (Truck Driver)</span>
-            <span><span class="leg-dot" style="background:#198754;"></span>เทรลเลอร์ (Trailer Driver)</span>
-            <span style="color:var(--danger); font-weight:600;">--- เกณฑ์ 12 ชม./วัน (ปกติ 8 + OT 4)</span>
+        <div class="bg-white border border-emerald-100 rounded-[18px] p-5 shadow-sm flex flex-col justify-between min-h-[128px]">
+          <div class="flex justify-between items-start gap-2">
+            <span class="text-[15px] font-medium text-gray-500">เวลาปกติ (≤ 8 ชม.)</span>
+            <span class="w-9 h-9 rounded-full bg-mintSoft text-brand flex items-center justify-center text-sm font-bold">✓</span>
+          </div>
+          <div>
+            <div id="kpi-normal" class="text-4xl font-bold text-brand tabular-nums mt-2">0</div>
+            <div class="text-xs text-gray-400 mt-1">ชั่วโมงปกติสะสมรวม</div>
           </div>
         </div>
-        <div id="depot-avg-chart-container" style="width:100%; overflow-x:auto;"></div>
-      </section>
 
-      <!-- ตารางพนักงานที่ทำงานเกิน 12 ชั่วโมง/วัน (เลือกดูรายคลัง + แยกสิบล้อ/เทรลเลอร์) -->
-      <section class="card section-card">
-        <div class="section-head">
-          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-            <div class="section-title">พนักงานที่ทำงานเกิน 12 ชั่วโมง/วัน</div>
-            <span class="over-badge" id="over12-emp-count">0 คน</span>
+        <div class="bg-white border border-emerald-100 rounded-[18px] p-5 shadow-sm flex flex-col justify-between min-h-[128px]">
+          <div class="flex justify-between items-start gap-2">
+            <span class="text-[15px] font-medium text-gray-500">ล่วงเวลา OT (ชม.)</span>
+            <span class="w-9 h-9 rounded-full bg-mintSoft text-brand flex items-center justify-center text-sm font-bold">OT</span>
           </div>
-          <div class="sec-controls">
-            <select id="over12-depot-select" class="mini-select">
-              <option value="ALL">แสดงทุกคลัง</option>
-            </select>
-            <select id="over12-pos-select" class="mini-select">
-              <option value="ALL">ทุกตำแหน่ง (สิบล้อ + เทรลเลอร์)</option>
-              <option value="TRUCK">เฉพาะ สิบล้อ (Truck Driver)</option>
-              <option value="TRAILER">เฉพาะ เทรลเลอร์ (Trailer Driver)</option>
-            </select>
+          <div>
+            <div id="kpi-ot" class="text-4xl font-bold text-gray-900 tabular-nums mt-2">0</div>
+            <div class="text-xs text-gray-400 mt-1">ชั่วโมง OT สะสมรวม</div>
           </div>
         </div>
-        <div class="table-wrapper">
-          <table class="clean-table">
+
+        <div id="kpi-alert-card" class="bg-white border border-emerald-100 hover:border-brand rounded-[18px] p-5 shadow-sm flex flex-col justify-between min-h-[128px] cursor-pointer transition hover:-translate-y-0.5">
+          <div class="flex justify-between items-start gap-2">
+            <span class="text-[15px] font-medium text-gray-500">รายการต้องตรวจสอบ</span>
+            <span class="w-9 h-9 rounded-full bg-red-50 text-red-600 flex items-center justify-center text-sm font-bold">!</span>
+          </div>
+          <div>
+            <div id="kpi-alerts" class="text-4xl font-bold text-red-600 tabular-nums mt-2">0</div>
+            <div class="text-xs text-gray-400 mt-1">คลิกเพื่อไปหน้าตรวจสอบ</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Hours Chart -->
+      <div class="bg-white border border-emerald-100 rounded-[18px] p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-3">
+            <span class="w-1.5 h-5 rounded-full bg-brand"></span>
+            <h2 id="chart-section-title" class="text-lg sm:text-[19px] font-bold text-gray-900">ชั่วโมงทำงานประจำวัน</h2>
+          </div>
+          <div class="flex items-center gap-4 text-sm text-gray-500">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-brand inline-block"></span>เวลาปกติ</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-300 inline-block"></span>OT</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 mb-5">
+          <div class="p-4 rounded-2xl bg-[#fafcfb] border border-emerald-100 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-sm text-gray-500">รายการยืนยันแล้ว</div>
+              <div id="mini-confirmed" class="text-2xl font-bold text-brand tabular-nums">0</div>
+            </div>
+            <button id="btn-go-history" type="button" class="h-9 px-4 rounded-full border border-gray-300 bg-white hover:border-brand hover:text-brand text-sm font-medium cursor-pointer transition">ดูประวัติ</button>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-[#fafcfb] border border-emerald-100 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-sm text-gray-500">คลังที่ปิดยอดแล้ว</div>
+              <div id="mini-depots" class="text-2xl font-bold text-gray-900 tabular-nums">0 / 9</div>
+            </div>
+            <button id="btn-go-verify" type="button" class="h-9 px-4 rounded-full border border-gray-300 bg-white hover:border-brand hover:text-brand text-sm font-medium cursor-pointer transition">จัดการปิดยอด</button>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-[#fafcfb] border border-emerald-100 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-sm text-gray-500">ค้างตรวจสอบ</div>
+              <div id="mini-pending" class="text-2xl font-bold text-red-600 tabular-nums">0</div>
+            </div>
+            <button id="btn-start-check" type="button" class="h-9 px-4 rounded-full bg-brand hover:bg-brandHover text-white text-sm font-semibold cursor-pointer transition">เริ่มตรวจ →</button>
+          </div>
+        </div>
+
+        <div id="svg-chart-container" class="w-full overflow-x-auto"></div>
+      </div>
+
+      <!-- Top 10 Highest & Bottom 10 Lowest Side-by-Side -->
+      <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
+        <!-- Top 10 -->
+        <div class="bg-white border border-emerald-100 rounded-[18px] p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-3">
+              <span class="w-1.5 h-5 rounded-full bg-brand"></span>
+              <h2 class="text-lg font-bold text-gray-900">ชั่วโมงทำงานมากที่สุด (10 อันดับ)</h2>
+            </div>
+            <span id="top10-days-label" class="text-xs font-medium text-gray-500">สะสม ÷ คนในกลุ่ม ÷ 15 วัน</span>
+          </div>
+          <div class="w-full overflow-x-auto">
+            <table class="w-full border-collapse text-[15px]">
+              <thead>
+                <tr class="bg-mintHead text-gray-700 text-sm font-semibold">
+                  <th class="text-left py-3 px-3 rounded-l-xl w-12">#</th>
+                  <th class="text-left py-3 px-3">พนักงาน</th>
+                  <th class="text-left py-3 px-3">คลัง / ตำแหน่ง (คนในกลุ่ม)</th>
+                  <th class="text-right py-3 px-3">สะสม</th>
+                  <th class="text-right py-3 px-3 rounded-r-xl">ค่าเฉลี่ย</th>
+                </tr>
+              </thead>
+              <tbody id="top-avg-tbody" class="divide-y divide-emerald-50"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Bottom 10 -->
+        <div class="bg-white border border-emerald-100 rounded-[18px] p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-3">
+              <span class="w-1.5 h-5 rounded-full bg-gray-400"></span>
+              <h2 class="text-lg font-bold text-gray-900">ชั่วโมงทำงานน้อยที่สุด (10 อันดับ)</h2>
+            </div>
+            <span id="low10-days-label" class="text-xs font-medium text-gray-500">สะสม ÷ คนในกลุ่ม ÷ 15 วัน</span>
+          </div>
+          <div class="w-full overflow-x-auto">
+            <table class="w-full border-collapse text-[15px]">
+              <thead>
+                <tr class="bg-mintHead text-gray-700 text-sm font-semibold">
+                  <th class="text-left py-3 px-3 rounded-l-xl w-12">#</th>
+                  <th class="text-left py-3 px-3">พนักงาน</th>
+                  <th class="text-left py-3 px-3">คลัง / ตำแหน่ง (คนในกลุ่ม)</th>
+                  <th class="text-right py-3 px-3">สะสม</th>
+                  <th class="text-right py-3 px-3 rounded-r-xl">ค่าเฉลี่ย</th>
+                </tr>
+              </thead>
+              <tbody id="low-avg-tbody" class="divide-y divide-emerald-50"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 2: ตรวจสอบข้อมูล (VERIFICATION)
+         ========================================================= -->
+    <section id="view-verify" class="hidden flex flex-col gap-5">
+      <div id="signoff-container" class="bg-white border border-emerald-100 rounded-[18px] p-6 shadow-sm"></div>
+
+      <div class="bg-white border border-emerald-100 rounded-[18px] p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div class="flex items-center gap-3">
+            <span class="w-1.5 h-5 rounded-full bg-brand"></span>
+            <h2 class="text-lg sm:text-[19px] font-bold text-gray-900">ตรวจสอบเวลาเข้า-ออกงาน</h2>
+          </div>
+          <span id="verify-summary-text" class="text-sm font-semibold text-gray-500">-</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-5 items-start">
+          <!-- Left Filter Sidebar -->
+          <div class="flex flex-col gap-2.5">
+            <button type="button" class="side-filter-btn active h-11 px-4 rounded-full border border-brand bg-mintSoft text-forest font-semibold text-[15px] flex items-center justify-between cursor-pointer transition" data-vfilter="pending">
+              <span>ต้องตรวจสอบ</span><span id="cnt-pending" class="min-w-[28px] h-6 px-2 rounded-full bg-brand text-white text-xs font-bold inline-flex items-center justify-center tabular-nums">0</span>
+            </button>
+            <button type="button" class="side-filter-btn h-11 px-4 rounded-full border border-emerald-100 bg-white text-gray-700 font-medium text-[15px] flex items-center justify-between hover:border-brand cursor-pointer transition" data-vfilter="missing_in">
+              <span>ลืมสแกนเข้า</span><span id="cnt-missing_in" class="min-w-[28px] h-6 px-2 rounded-full bg-forest text-white text-xs font-bold inline-flex items-center justify-center tabular-nums">0</span>
+            </button>
+            <button type="button" class="side-filter-btn h-11 px-4 rounded-full border border-emerald-100 bg-white text-gray-700 font-medium text-[15px] flex items-center justify-between hover:border-brand cursor-pointer transition" data-vfilter="missing_out">
+              <span>ลืมสแกนออก</span><span id="cnt-missing_out" class="min-w-[28px] h-6 px-2 rounded-full bg-forest text-white text-xs font-bold inline-flex items-center justify-center tabular-nums">0</span>
+            </button>
+            <button type="button" class="side-filter-btn h-11 px-4 rounded-full border border-emerald-100 bg-white text-gray-700 font-medium text-[15px] flex items-center justify-between hover:border-brand cursor-pointer transition" data-vfilter="long_cross_day">
+              <span>งานข้ามวัน</span><span id="cnt-long_cross_day" class="min-w-[28px] h-6 px-2 rounded-full bg-forest text-white text-xs font-bold inline-flex items-center justify-center tabular-nums">0</span>
+            </button>
+            <button type="button" class="side-filter-btn h-11 px-4 rounded-full border border-emerald-100 bg-white text-gray-700 font-medium text-[15px] flex items-center justify-between hover:border-brand cursor-pointer transition" data-vfilter="over_12">
+              <span>เกิน 12 ชม.</span><span id="cnt-over_12" class="min-w-[28px] h-6 px-2 rounded-full bg-forest text-white text-xs font-bold inline-flex items-center justify-center tabular-nums">0</span>
+            </button>
+            <button type="button" class="side-filter-btn h-11 px-4 rounded-full border border-emerald-100 bg-white text-gray-700 font-medium text-[15px] flex items-center justify-between hover:border-brand cursor-pointer transition" data-vfilter="confirmed">
+              <span>ยืนยันแล้ว</span><span id="cnt-confirmed" class="min-w-[28px] h-6 px-2 rounded-full bg-forest text-white text-xs font-bold inline-flex items-center justify-center tabular-nums">0</span>
+            </button>
+          </div>
+
+          <!-- Right Table -->
+          <div class="w-full overflow-x-auto">
+            <table class="w-full border-collapse text-[15px]">
+              <thead>
+                <tr class="bg-mintHead text-gray-700 text-sm font-semibold">
+                  <th class="text-left py-3.5 px-4 rounded-l-xl whitespace-nowrap">พนักงาน</th>
+                  <th class="text-left py-3.5 px-4 whitespace-nowrap">ตำแหน่ง</th>
+                  <th class="text-left py-3.5 px-4 whitespace-nowrap">คลัง</th>
+                  <th class="text-left py-3.5 px-4 whitespace-nowrap">เริ่มงาน</th>
+                  <th class="text-left py-3.5 px-4 whitespace-nowrap">จบงาน</th>
+                  <th class="text-left py-3.5 px-4 whitespace-nowrap">ชั่วโมง</th>
+                  <th class="text-left py-3.5 px-4 whitespace-nowrap">สถานะ</th>
+                  <th class="text-center py-3.5 px-4 rounded-r-xl whitespace-nowrap">จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="verify-tbody" class="divide-y divide-emerald-50"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 3: ตารางรายเดือน (MATRIX)
+         ========================================================= -->
+    <section id="view-matrix" class="hidden">
+      <div class="bg-white border border-emerald-100 rounded-[18px] p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-3">
+            <span class="w-1.5 h-5 rounded-full bg-brand"></span>
+            <h2 class="text-lg sm:text-[19px] font-bold text-gray-900">ตารางลงเวลารายเดือน (คลิกที่ช่องเพื่อแก้ไข)</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-4 text-sm text-gray-500">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#f3f7f5] border border-gray-300 inline-block"></span>ปกติ</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-mintSoft border border-emerald-200 inline-block"></span>OT</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-50 border border-amber-300 inline-block"></span>ลืมสแกน</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-red-50 border border-red-200 inline-block"></span>ข้ามวัน / &gt;12 ชม.</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-green-100 border border-green-400 inline-block"></span>ยืนยันแล้ว</span>
+          </div>
+        </div>
+        <div class="w-full overflow-x-auto">
+          <table id="matrix-table" class="w-full min-w-[1220px] border-collapse text-center text-xs">
+            <thead id="matrix-head"></thead>
+            <tbody id="matrix-body" class="divide-y divide-emerald-50"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 4: ประวัติการยืนยัน (HISTORY)
+         ========================================================= -->
+    <section id="view-history" class="hidden flex flex-col gap-5">
+      <div class="bg-white border border-emerald-100 rounded-[18px] p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-3">
+            <span class="w-1.5 h-5 rounded-full bg-brand"></span>
+            <h2 class="text-lg font-bold text-gray-900">ประวัติการปิดยอดประจำเดือน</h2>
+          </div>
+          <span id="history-depot-count" class="text-sm font-bold text-brand">-</span>
+        </div>
+        <div class="w-full overflow-x-auto">
+          <table class="w-full border-collapse text-[15px]">
             <thead>
-              <tr>
-                <th>พนักงาน</th>
-                <th>ตำแหน่ง</th>
-                <th>คลัง</th>
-                <th style="text-align:center;">วันที่เกิน 12 ชม.</th>
-                <th style="text-align:right;">เฉลี่ยตามสูตร</th>
-                <th style="text-align:right;">สูงสุดใน 1 วัน</th>
-                <th style="text-align:center;">จัดการ</th>
+              <tr class="bg-mintHead text-gray-700 text-sm font-semibold">
+                <th class="text-left py-3.5 px-4 rounded-l-xl">วัน-เวลา</th>
+                <th class="text-left py-3.5 px-4">คลัง</th>
+                <th class="text-left py-3.5 px-4">เดือน</th>
+                <th class="text-left py-3.5 px-4">ผู้ยืนยัน</th>
+                <th class="text-left py-3.5 px-4 rounded-r-xl">สถานะ</th>
               </tr>
             </thead>
-            <tbody id="over12-emp-tbody"></tbody>
+            <tbody id="history-depot-tbody" class="divide-y divide-emerald-50"></tbody>
           </table>
         </div>
-      </section>
+      </div>
 
-      <!-- กล่องซ้าย: สูงสุด 10 อันดับเฉลี่ย/วัน | กล่องขวา: น้อยสุด 10 อันดับเฉลี่ย/วัน -->
-      <section class="avg-split">
-        <div class="card section-card">
-          <div class="section-head">
-            <div class="section-title">ชั่วโมงทำงานมากที่สุด (10 อันดับ)</div>
-            <span style="font-size:13px; color:var(--text-muted);" id="top10-days-label">หารตามจำนวนวันจริง</span>
+      <div class="bg-white border border-emerald-100 rounded-[18px] p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-3">
+            <span class="w-1.5 h-5 rounded-full bg-brand"></span>
+            <h2 class="text-lg font-bold text-gray-900">ประวัติการยืนยันรายบุคคล</h2>
           </div>
-          <div class="table-wrapper">
-            <table class="clean-table">
-              <thead>
-                <tr>
-                  <th style="width:56px;">อันดับ</th>
-                  <th>พนักงาน</th>
-                  <th>คลัง / ตำแหน่ง</th>
-                  <th style="text-align:right;">สะสม</th>
-                  <th style="text-align:right;">เฉลี่ย/วัน</th>
-                </tr>
-              </thead>
-              <tbody id="top-avg-tbody"></tbody>
-            </table>
-          </div>
+          <span id="history-adj-count" class="text-sm font-semibold text-gray-500">-</span>
         </div>
-
-        <div class="card section-card">
-          <div class="section-head">
-            <div class="section-title">ชั่วโมงทำงานน้อยที่สุด (10 อันดับ)</div>
-            <span style="font-size:13px; color:var(--text-muted);" id="low10-days-label">หารตามจำนวนวันจริง</span>
-          </div>
-          <div class="table-wrapper">
-            <table class="clean-table">
-              <thead>
-                <tr>
-                  <th style="width:56px;">อันดับ</th>
-                  <th>พนักงาน</th>
-                  <th>คลัง / ตำแหน่ง</th>
-                  <th style="text-align:right;">สะสม</th>
-                  <th style="text-align:right;">เฉลี่ย/วัน</th>
-                </tr>
-              </thead>
-              <tbody id="low-avg-tbody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- TAB 2: ตรวจสอบข้อมูล -->
-    <div id="view-verify" class="hidden" style="display:flex; flex-direction:column; gap:18px;">
-      <section class="card section-card" id="signoff-container"></section>
-
-      <section class="card section-card">
-        <div class="section-head">
-          <div class="section-title">ตรวจสอบเวลาเข้า-ออกงาน</div>
-          <span id="verify-summary-text" style="font-size:15px; font-weight:600; color:var(--text-muted);">-</span>
-        </div>
-
-        <div class="verify-split">
-          <div class="verify-sidebar">
-            <button class="side-filter-btn active" data-vfilter="pending"><span>ต้องตรวจสอบ</span><span class="count-circle" id="cnt-pending">0</span></button>
-            <button class="side-filter-btn" data-vfilter="missing_in"><span>ลืมสแกนเข้า</span><span class="count-circle" id="cnt-missing_in">0</span></button>
-            <button class="side-filter-btn" data-vfilter="missing_out"><span>ลืมสแกนออก</span><span class="count-circle" id="cnt-missing_out">0</span></button>
-            <button class="side-filter-btn" data-vfilter="long_cross_day"><span>งานข้ามวัน</span><span class="count-circle" id="cnt-long_cross_day">0</span></button>
-            <button class="side-filter-btn" data-vfilter="over_12"><span>เกิน 12 ชม.</span><span class="count-circle" id="cnt-over_12">0</span></button>
-            <button class="side-filter-btn" data-vfilter="confirmed"><span>ยืนยันแล้ว</span><span class="count-circle" id="cnt-confirmed">0</span></button>
-          </div>
-
-          <div class="table-wrapper">
-            <table class="clean-table">
-              <thead>
-                <tr>
-                  <th>พนักงาน</th>
-                  <th>ตำแหน่ง</th>
-                  <th>คลัง</th>
-                  <th>เริ่มงาน</th>
-                  <th>จบงาน</th>
-                  <th>ชั่วโมง</th>
-                  <th>สถานะ</th>
-                  <th>จัดการ</th>
-                </tr>
-              </thead>
-              <tbody id="verify-tbody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- TAB 3: ตารางรายเดือน -->
-    <div id="view-matrix" class="hidden">
-      <section class="card section-card">
-        <div class="section-head">
-          <div class="section-title">ตารางลงเวลารายเดือน</div>
-          <div class="legend">
-            <span><span class="leg-dot" style="background:#f3f7f5; border:1px solid #d1d5db;"></span>ปกติ</span>
-            <span><span class="leg-dot" style="background:#eaf5ef; border:1px solid #a7f3d0;"></span>OT</span>
-            <span><span class="leg-dot" style="background:#fffbeb; border:1px solid #fde68a;"></span>ลืมสแกน</span>
-            <span><span class="leg-dot" style="background:#fef2f2; border:1px solid #fecaca;"></span>ข้ามวัน / &gt;12 ชม.</span>
-            <span><span class="leg-dot" style="background:#dcfce7; border:1px solid #86efac;"></span>ยืนยันแล้ว</span>
-          </div>
-        </div>
-        <div class="table-wrapper">
-          <table id="matrix-table">
-            <thead id="matrix-head"></thead>
-            <tbody id="matrix-body"></tbody>
+        <div class="w-full overflow-x-auto">
+          <table class="w-full border-collapse text-[15px]">
+            <thead>
+              <tr class="bg-mintHead text-gray-700 text-sm font-semibold">
+                <th class="text-left py-3.5 px-4 rounded-l-xl">บันทึกเมื่อ</th>
+                <th class="text-left py-3.5 px-4">วันที่</th>
+                <th class="text-left py-3.5 px-4">พนักงาน</th>
+                <th class="text-left py-3.5 px-4">ตำแหน่ง</th>
+                <th class="text-left py-3.5 px-4">คลัง</th>
+                <th class="text-left py-3.5 px-4">เวลาที่ยืนยัน</th>
+                <th class="text-left py-3.5 px-4">หมายเหตุ</th>
+                <th class="text-left py-3.5 px-4">ผู้ยืนยัน</th>
+                <th class="text-center py-3.5 px-4 rounded-r-xl">จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="history-adj-tbody" class="divide-y divide-emerald-50"></tbody>
           </table>
         </div>
-      </section>
-    </div>
-
-    <!-- TAB 4: ประวัติการยืนยัน -->
-    <div id="view-history" class="hidden" style="display:flex; flex-direction:column; gap:18px;">
-      <section class="card section-card">
-        <div class="section-head">
-          <div class="section-title">ประวัติการปิดยอดประจำเดือน</div>
-          <span id="history-depot-count" style="font-size:15px; font-weight:700; color:var(--green);">-</span>
-        </div>
-        <div class="table-wrapper">
-          <table class="clean-table">
-            <thead><tr><th>วัน-เวลา</th><th>คลัง</th><th>เดือน</th><th>ผู้ยืนยัน</th><th>สถานะ</th></tr></thead>
-            <tbody id="history-depot-tbody"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="card section-card">
-        <div class="section-head">
-          <div class="section-title">ประวัติการยืนยันรายบุคคล</div>
-          <span id="history-adj-count" style="font-size:15px; font-weight:600; color:var(--text-muted);">-</span>
-        </div>
-        <div class="table-wrapper">
-          <table class="clean-table">
-            <thead><tr><th>บันทึกเมื่อ</th><th>วันที่</th><th>พนักงาน</th><th>ตำแหน่ง</th><th>คลัง</th><th>เวลาที่ยืนยัน</th><th>หมายเหตุ</th><th>ผู้ยืนยัน</th><th>จัดการ</th></tr></thead>
-            <tbody id="history-adj-tbody"></tbody>
-          </table>
-        </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </div>
 
-  <!-- 3. Drawer -->
-  <div id="drawer-backdrop" class="drawer-backdrop hidden">
-    <div class="drawer">
-      <div class="drawer-head">
+  <!-- ================= SMART DRAWER ================= -->
+  <div id="drawer-backdrop" class="hidden fixed inset-0 bg-forest/30 backdrop-blur-[2px] z-50 flex justify-end">
+    <div class="w-full max-w-[460px] h-full bg-white p-6 sm:p-7 overflow-y-auto flex flex-col gap-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-emerald-100 pb-3.5">
         <div>
-          <h3 id="drawer-title" style="font-size: 19px; font-weight: 700;">-</h3>
-          <span id="drawer-subtitle" style="font-size: 14px; color: var(--text-muted);">-</span>
+          <h3 id="drawer-title" class="text-lg font-bold text-gray-900">-</h3>
+          <p id="drawer-subtitle" class="text-sm text-gray-500">-</p>
         </div>
-        <button id="btn-close-drawer" class="tbl-btn">ปิด</button>
+        <button id="btn-close-drawer" type="button" class="h-9 px-4 rounded-full border border-gray-300 bg-white hover:border-brand hover:text-brand text-sm font-medium cursor-pointer">ปิด</button>
       </div>
 
-      <div class="live-calc">
-        <div><span>รวม</span><b id="live-total">0.0 ชม.</b></div>
-        <div><span>ปกติ</span><b id="live-normal">0.0</b></div>
-        <div><span>OT</span><b id="live-ot">0.0</b></div>
+      <!-- Live Calculation Preview -->
+      <div class="flex justify-around bg-mintHead rounded-2xl p-3.5 text-center">
+        <div><span class="text-xs text-gray-500 block">รวม</span><b id="live-total" class="text-xl text-forest tabular-nums">0.0 ชม.</b></div>
+        <div><span class="text-xs text-gray-500 block">ปกติ</span><b id="live-normal" class="text-xl text-brand tabular-nums">0.0</b></div>
+        <div><span class="text-xs text-gray-500 block">OT</span><b id="live-ot" class="text-xl text-forest tabular-nums">0.0</b></div>
       </div>
 
-      <div id="drawer-flag-box" class="hidden" style="padding:12px 14px; border-radius:10px; background:var(--danger-soft); color:var(--danger); font-size:14px; font-weight:600;"></div>
+      <div id="drawer-flag-box" class="hidden p-3 rounded-xl bg-red-50 text-red-600 text-sm font-semibold"></div>
 
       <div>
-        <div style="font-size: 14px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px;">เวลาจากเครื่อง (ทั้งหมด):</div>
-        <div class="logs-box" id="drawer-logs">-</div>
+        <div class="text-sm font-semibold text-gray-500 mb-1.5">เวลาจากเครื่อง (ทั้งหมด):</div>
+        <div id="drawer-logs" class="bg-[#f8faf9] border border-emerald-100 rounded-xl p-3 text-sm font-mono text-gray-700 max-h-32 overflow-y-auto leading-relaxed">-</div>
       </div>
 
-      <form id="drawer-form" style="display: flex; flex-direction: column; gap: 14px;">
-        <div class="form-row">
-          <div class="form-field"><label>วันที่เข้า</label><input type="date" id="edit-in-date" required /></div>
-          <div class="form-field"><label>เวลาเข้า</label><input type="time" id="edit-in" required /></div>
+      <form id="drawer-form" class="flex flex-col gap-3.5">
+        <div class="grid grid-cols-2 gap-3">
+          <div class="flex flex-col gap-1">
+            <label class="text-sm font-semibold text-gray-700">วันที่เข้า</label>
+            <input type="date" id="edit-in-date" required class="px-3 py-2.5 rounded-xl border border-gray-300 text-[15px] outline-none focus:border-brand" />
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="text-sm font-semibold text-gray-700">เวลาเข้า</label>
+            <input type="time" id="edit-in" required class="px-3 py-2.5 rounded-xl border border-gray-300 text-[15px] outline-none focus:border-brand" />
+          </div>
         </div>
-        <div class="form-row">
-          <div class="form-field"><label>วันที่ออก</label><input type="date" id="edit-out-date" required /></div>
-          <div class="form-field"><label>เวลาออก</label><input type="time" id="edit-out" required /></div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="flex flex-col gap-1">
+            <label class="text-sm font-semibold text-gray-700">วันที่ออก</label>
+            <input type="date" id="edit-out-date" required class="px-3 py-2.5 rounded-xl border border-gray-300 text-[15px] outline-none focus:border-brand" />
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="text-sm font-semibold text-gray-700">เวลาออก</label>
+            <input type="time" id="edit-out" required class="px-3 py-2.5 rounded-xl border border-gray-300 text-[15px] outline-none focus:border-brand" />
+          </div>
         </div>
-        <div class="form-field">
-          <label>หมายเหตุ</label>
-          <textarea id="edit-note" rows="2" placeholder="ระบุเหตุผล (ถ้ามี)..."></textarea>
+        <div class="flex flex-col gap-1">
+          <label class="text-sm font-semibold text-gray-700">หมายเหตุ</label>
+          <textarea id="edit-note" rows="2" placeholder="ระบุเหตุผล (ถ้ามี)..." class="px-3 py-2.5 rounded-xl border border-gray-300 text-[15px] outline-none focus:border-brand"></textarea>
         </div>
+        <div id="drawer-error-msg" class="hidden p-2.5 rounded-xl bg-red-50 text-red-600 text-sm font-medium"></div>
 
-        <div id="drawer-readonly-msg" class="hidden" style="padding: 12px; background: var(--warn-soft); color: var(--warn); border-radius: 10px; font-size: 14px;">
-          สิทธิ์ดูอย่างเดียว
-        </div>
-
-        <div style="display:flex; gap:10px; margin-top:4px;">
-          <button type="submit" id="btn-save-adjustment" class="btn btn-outline" style="flex:1;">บันทึก</button>
-          <button type="button" id="btn-save-next" class="btn btn-green" style="flex:1;">บันทึกและถัดไป →</button>
+        <div class="flex gap-2.5 mt-1">
+          <button type="submit" class="flex-1 h-11 rounded-full border border-gray-300 bg-white hover:border-brand hover:text-brand font-semibold text-[15px] cursor-pointer transition">บันทึก</button>
+          <button type="button" id="btn-save-next" class="flex-1 h-11 rounded-full bg-brand hover:bg-brandHover text-white font-semibold text-[15px] shadow-sm cursor-pointer transition">บันทึกและถัดไป →</button>
         </div>
       </form>
     </div>
   </div>
 
-  <div id="toast" class="toast hidden"></div>
+  <!-- Custom Confirmation Modal (replaces confirm()) -->
+  <div id="confirm-modal" class="hidden fixed inset-0 bg-forest/35 backdrop-blur-[2px] z-[60] flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-emerald-100">
+      <h3 class="text-lg font-bold text-gray-900 mb-2">ยืนยันการปิดยอดประจำเดือน</h3>
+      <p id="confirm-modal-text" class="text-sm text-gray-600 mb-5"></p>
+      <div class="flex justify-end gap-2.5">
+        <button type="button" id="btn-confirm-cancel" class="h-10 px-5 rounded-full border border-gray-300 bg-white text-gray-700 text-sm font-semibold cursor-pointer hover:bg-gray-50">ยกเลิก</button>
+        <button type="button" id="btn-confirm-ok" class="h-10 px-5 rounded-full bg-brand hover:bg-brandHover text-white text-sm font-semibold cursor-pointer">ยืนยันปิดยอด</button>
+      </div>
+    </div>
+  </div>
 
-  <!-- Firebase SDK -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, doc, getDoc, collection, getDocs, setDoc, serverTimestamp, query, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-6 right-6 px-5 py-3 rounded-full bg-forest text-white text-sm font-medium shadow-xl z-[100]"></div>
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyDzDPUCfYY6r4xicO0_ttHlzGUwMZe2k00",
-      authDomain: "depot-working-hours.firebaseapp.com",
-      projectId: "depot-working-hours",
-      storageBucket: "depot-working-hours.firebasestorage.app",
-      messagingSenderId: "473177044955",
-      appId: "1:473177044955:web:496a8e58e957f7ff9e99fe"
-    };
-
+  <script>
+    // =========================================================
+    // 1. CONSTANTS & MOCK DATASET (9 คลัง, 01/12/2026 – 15/12/2026)
+    // =========================================================
     const ALL_DEPOTS = [
       "คลังแม่กลอง", "คลังชุมพร", "คลังขอนแก่น", "คลังลำปาง",
       "คลังหนองแค", "คลังปักธงชัย", "คลังพิษณุโลก", "คลังนครสวรรค์", "คลังสุรินทร์"
     ];
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-    const provider = new GoogleAuthProvider();
+    let attendanceData = [];
+    let adjustmentsMap = {};
+    let confirmationsMap = {};
+    let activeEditContext = null;
+    let currentPendingList = [];
+    let latestComputedEmps = [];
+    let latestPeriodDays = 15;
+    let verifyFilter = "pending";
+    let pendingConfirmAction = null;
 
-    let currentUser = null, userRoleData = null;
-    let attendanceData = [], adjustmentsMap = {}, confirmationsMap = {};
-    let activeEditContext = null, currentPendingList = [], verifyFilter = "pending";
-    let lastFetchedMonthsKey = "";
-    let latestFilteredRecords = [];
-    let latestPeriodDays = 1;
-
-    let availableDepots = [];
     let selectedDepots = new Set();
-    let availablePositions = [];
+    let availablePositions = ["Truck Driver", "Trailer Driver"];
     let selectedPositions = new Set();
 
-    // ค่าเริ่มต้น: วันที่ 1 ถึงวันปัจจุบันของเดือนปัจจุบัน (เช่น วันที่ 15 -> 15 วัน)
-    function initCurrentMonthRange() {
-      const now = new Date();
-      const y = now.getFullYear(), m = now.getMonth(), day = now.getDate();
+    // สร้างข้อมูลตัวอย่างที่สมจริง (รวมเคสลงเวลาครบ 15 วัน, เคสลง 1 วัน, เกิน 12 ชม., ลืมสแกน, ข้ามวัน)
+    function buildSampleData() {
+      const staff = [
+        { empId: "100101", name: "สมชาย ใจดี", depot: "คลังแม่กลอง", position: "Truck Driver", baseH: 11.8, days: 15 },
+        { empId: "100102", name: "วิชัย ลงวันเดียว", depot: "คลังแม่กลอง", position: "Truck Driver", baseH: 13.5, days: 1 },
+        { empId: "100103", name: "สาโรจน์ เจริญจิต", depot: "คลังแม่กลอง", position: "Trailer Driver", baseH: 12.6, days: 14 },
+        { empId: "100104", name: "สุวัฒน์ สาดสำอางค์", depot: "คลังแม่กลอง", position: "Trailer Driver", baseH: 11.2, days: 13 },
+
+        { empId: "100201", name: "โสภณ คงนาสร", depot: "คลังชุมพร", position: "Truck Driver", baseH: 10.4, days: 13 },
+        { empId: "100202", name: "สุรชัย แสงทอง", depot: "คลังชุมพร", position: "Trailer Driver", baseH: 11.5, days: 14 },
+        { empId: "100203", name: "ธนากร ใจมั่น", depot: "คลังชุมพร", position: "Trailer Driver", baseH: 9.8, days: 11 },
+
+        { empId: "100301", name: "นิรันดร์ พันธ์ทะออ", depot: "คลังขอนแก่น", position: "Truck Driver", baseH: 13.1, days: 15 },
+        { empId: "100302", name: "สัมภาษณ์ สุดตะคาน", depot: "คลังขอนแก่น", position: "Truck Driver", baseH: 12.4, days: 14 },
+        { empId: "100303", name: "ชยพล เสตะจันทน์", depot: "คลังขอนแก่น", position: "Trailer Driver", baseH: 12.9, days: 15 },
+        { empId: "100304", name: "รุ่งนาวี สีสัน", depot: "คลังขอนแก่น", position: "Trailer Driver", baseH: 6.5, days: 5 },
+
+        { empId: "100401", name: "ยุทธนา สุริยะชัย", depot: "คลังลำปาง", position: "Truck Driver", baseH: 12.2, days: 14 },
+        { empId: "100402", name: "เดชาธร หิตะเกษม", depot: "คลังลำปาง", position: "Truck Driver", baseH: 10.8, days: 13 },
+        { empId: "100403", name: "อำนาจ อินเผือก", depot: "คลังลำปาง", position: "Trailer Driver", baseH: 11.1, days: 14 },
+
+        { empId: "100501", name: "พีระพล ไม้ส้มซ่า", depot: "คลังหนองแค", position: "Truck Driver", baseH: 9.6, days: 12 },
+        { empId: "100502", name: "ทวี สุกใส", depot: "คลังหนองแค", position: "Trailer Driver", baseH: 12.3, days: 14 },
+
+        { empId: "100601", name: "ทองอินทร์ ประสิทธิ์", depot: "คลังปักธงชัย", position: "Truck Driver", baseH: 11.4, days: 14 },
+        { empId: "100602", name: "ไพฑูรย์ ประเสริฐ", depot: "คลังปักธงชัย", position: "Trailer Driver", baseH: 11.9, days: 13 },
+
+        { empId: "100701", name: "ประกัน พงษ์พันธ์", depot: "คลังพิษณุโลก", position: "Truck Driver", baseH: 13.4, days: 15 },
+        { empId: "100702", name: "สมศักดิ์ โหมดไทย", depot: "คลังพิษณุโลก", position: "Truck Driver", baseH: 10.1, days: 12 },
+        { empId: "100703", name: "บรรพต เรืองสุกใส", depot: "คลังพิษณุโลก", position: "Trailer Driver", baseH: 10.9, days: 13 },
+
+        { empId: "100801", name: "วิชัย ศิราศุภากร", depot: "คลังนครสวรรค์", position: "Truck Driver", baseH: 11.6, days: 14 },
+        { empId: "100802", name: "พิพัฒน์ เพ็ญรส", depot: "คลังนครสวรรค์", position: "Trailer Driver", baseH: 13.8, days: 15 },
+
+        { empId: "100901", name: "อิสระ แสวงทรัพย์", depot: "คลังสุรินทร์", position: "Truck Driver", baseH: 10.5, days: 13 },
+        { empId: "100902", name: "พงศกร ทรงวาจา", depot: "คลังสุรินทร์", position: "Trailer Driver", baseH: 12.5, days: 14 }
+      ];
+
+      const records = [];
       const pad = n => String(n).padStart(2, "0");
-      const firstDay = `${y}-${pad(m + 1)}-01`;
-      const todayStr = `${y}-${pad(m + 1)}-${pad(day)}`;
-      document.getElementById("filter-date-start").value = firstDay;
-      document.getElementById("filter-date-end").value = todayStr;
+      let uidSeq = 1;
+
+      staff.forEach((emp, idx) => {
+        for (let d = 1; d <= 15; d++) {
+          if (emp.days < 15 && d > emp.days) continue;
+          const dateStr = `2026-12-${pad(d)}`;
+          const inHour = 6 + (idx % 2);
+          const inMin = (idx * 7 + d * 5) % 50;
+          const inTime = `${pad(inHour)}:${pad(inMin)}`;
+
+          // สร้างเคสผิดปกติตัวอย่างเพื่อให้ทดลองกดตรวจได้
+          if (emp.empId === "100201" && d === 10) {
+            records.push({
+              _uid: `R_${uidSeq++}`, empId: emp.empId, name: emp.name, position: emp.position, depot: emp.depot,
+              date: dateStr, outDate: "", inTime, outTime: "", flag: "missing_out",
+              flagText: "ลืมสแกนออก (ไม่พบเวลาออกในระบบ)",
+              logs: [`${pad(d)}/12 ${inTime} IN`]
+            });
+            continue;
+          }
+          if (emp.empId === "100402" && d === 11) {
+            records.push({
+              _uid: `R_${uidSeq++}`, empId: emp.empId, name: emp.name, position: emp.position, depot: emp.depot,
+              date: dateStr, outDate: dateStr, inTime: "", outTime: "18:20", flag: "missing_in",
+              flagText: "ลืมสแกนเข้า (พบเฉพาะเวลาออก)",
+              logs: [`${pad(d)}/12 18:20 OUT`]
+            });
+            continue;
+          }
+          if (emp.empId === "100103" && d === 12) {
+            records.push({
+              _uid: `R_${uidSeq++}`, empId: emp.empId, name: emp.name, position: emp.position, depot: emp.depot,
+              date: dateStr, outDate: `2026-12-${pad(d + 1)}`, inTime: "17:05", outTime: "11:30", flag: "long_cross_day",
+              flagText: "งานข้ามวันยาว (18.4 ชม.) โปรดตรวจสอบ",
+              logs: [`${pad(d)}/12 17:05 IN`, `${pad(d + 1)}/12 11:30 OUT`]
+            });
+            continue;
+          }
+
+          // คำนวณเวลาออกปกติ/OT/เกิน 12 ชม.
+          const jitter = ((d + idx) % 3 - 1) * 0.45;
+          const hrs = Math.max(5.5, emp.baseH + jitter);
+          const totalMins = Math.round(inHour * 60 + inMin + hrs * 60);
+          const outHour = Math.floor(totalMins / 60) % 24;
+          const outMin = totalMins % 60;
+          const outTime = `${pad(outHour)}:${pad(outMin)}`;
+          const isOver12 = hrs > 12;
+
+          records.push({
+            _uid: `R_${uidSeq++}`, empId: emp.empId, name: emp.name, position: emp.position, depot: emp.depot,
+            date: dateStr, outDate: dateStr, inTime, outTime,
+            flag: isOver12 ? "over_12" : "ok",
+            flagText: isOver12 ? `ทำงานเกิน 12 ชม. (${hrs.toFixed(1)} ชม.)` : "",
+            logs: [`${pad(d)}/12 ${inTime} IN`, `${pad(d)}/12 ${outTime} OUT`]
+          });
+        }
+      });
+
+      // ตัวอย่างรายการที่ยืนยันแล้ว + ปิดยอดแล้วบางคลัง
+      adjustmentsMap = {
+        "100101_2026-12-03": {
+          emp_id: "100101", emp_name: "สมชาย ใจดี", position: "Truck Driver", depot: "คลังแม่กลอง",
+          date: "2026-12-03", in_date: "2026-12-03", in_time: "06:15", out_date: "2026-12-03", out_time: "18:00",
+          note: "ยืนยันตามบิลส่งน้ำมันจริง", updated_by: "manager@depot.co.th",
+          updated_at_text: "14/12/2026 16:40", updated_at: Date.now() - 86400000
+        }
+      };
+
+      confirmationsMap = {
+        "2026-12_ชุมพร": {
+          month: "2026-12", depot: "คลังชุมพร", status: "confirmed",
+          confirmed_by: "supervisor.cp@depot.co.th", confirmed_at_text: "15/12/2026 09:15", confirmed_at: Date.now() - 7200000
+        },
+        "2026-12_สุรินทร์": {
+          month: "2026-12", depot: "คลังสุรินทร์", status: "confirmed",
+          confirmed_by: "supervisor.sr@depot.co.th", confirmed_at_text: "15/12/2026 10:05", confirmed_at: Date.now() - 3600000
+        }
+      };
+
+      attendanceData = records;
     }
-    initCurrentMonthRange();
+
+    // =========================================================
+    // 2. HELPERS & CALCULATION ENGINE
+    // =========================================================
+    const normalizeDepot = (name) => String(name || "").replace(/^คลัง/, "").trim();
+    const classifyVehicleRole = (pos) => {
+      const p = String(pos || "").toLowerCase();
+      if (p.includes("trailer") || p.includes("เทรล")) return "TRAILER";
+      if (p.includes("truck") || p.includes("สิบล้อ")) return "TRUCK";
+      return "OTHER";
+    };
+    const formatDateDMY = (iso) => {
+      if (!iso) return "-";
+      const p = String(iso).split(" ")[0].split("-");
+      return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : iso;
+    };
+    const formatMonthMY = (m) => { const [y, mm] = String(m || "").split("-"); return mm && y ? `${mm}/${y}` : m; };
+    const formatNowDMY = () => {
+      const d = new Date(), p = n => String(n).padStart(2, "0");
+      return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;
+    };
 
     function getDaysCountInRange(startStr, endStr) {
       if (!startStr || !endStr) return 1;
@@ -814,131 +688,6 @@
       const minD = s <= e ? s : e, maxD = s <= e ? e : s;
       return Math.max(1, Math.round((maxD - minD) / 86400000) + 1);
     }
-
-    function getMonthsInRange(startStr, endStr) {
-      if (!startStr || !endStr) return [];
-      const s = new Date(`${startStr}T00:00:00`), e = new Date(`${endStr}T00:00:00`);
-      if (isNaN(s) || isNaN(e)) return [];
-      const minD = s <= e ? s : e, maxD = s <= e ? e : s;
-      const pad = n => String(n).padStart(2, "0");
-      const months = [];
-      const cur = new Date(minD.getFullYear(), minD.getMonth(), 1);
-      const endM = new Date(maxD.getFullYear(), maxD.getMonth(), 1);
-      while (cur <= endM) {
-        months.push(`${cur.getFullYear()}-${pad(cur.getMonth() + 1)}`);
-        cur.setMonth(cur.getMonth() + 1);
-      }
-      return months;
-    }
-
-    const normalizeDepot = (name) => String(name || "").replace(/^คลัง/, "").trim();
-    const classifyVehicleRole = (pos) => {
-      const p = String(pos || "").toLowerCase();
-      if (p.includes("trailer") || p.includes("เทรล")) return "TRAILER";
-      if (p.includes("truck") || p.includes("สิบล้อ")) return "TRUCK";
-      return "OTHER";
-    };
-
-    const formatDateDMY = (iso) => {
-      if (!iso) return "-";
-      const p = String(iso).split(" ")[0].split("-");
-      return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : iso;
-    };
-    const formatDateTimeDMY = (iso) => {
-      if (!iso) return "-";
-      const [d, t] = String(iso).split(" ");
-      return t ? `${formatDateDMY(d)} ${t.slice(0, 5)}` : formatDateDMY(d);
-    };
-    const formatMonthMY = (m) => { const [y, mm] = String(m || "").split("-"); return mm && y ? `${mm}/${y}` : m; };
-    const formatNowDMY = () => {
-      const d = new Date(), p = n => String(n).padStart(2, "0");
-      return `${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;
-    };
-    const formatFirestoreTime = (ts, fb) => {
-      if (fb) return fb;
-      if (ts?.toDate) {
-        const d = ts.toDate(), p = n => String(n).padStart(2, "0");
-        return `${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;
-      }
-      return "-";
-    };
-    const getMillis = (ts) => ts?.toMillis ? ts.toMillis() : (typeof ts === "number" ? ts : 0);
-
-    function renderMultiSelect(btnId, menuId, items, selectedSet, defaultText, onChange) {
-      const btn = document.getElementById(btnId);
-      const menu = document.getElementById(menuId);
-
-      const updateLabel = () => {
-        if (selectedSet.size === 0 || selectedSet.size === items.length) {
-          btn.innerHTML = `<span>${defaultText}</span><span>▾</span>`;
-          btn.classList.remove("has-sel");
-        } else {
-          const arr = Array.from(selectedSet);
-          const label = arr.length === 1 ? arr[0] : `${arr.length} รายการ`;
-          btn.innerHTML = `<span>${label}</span><span>▾</span>`;
-          btn.classList.add("has-sel");
-        }
-      };
-
-      menu.innerHTML = `
-        <div class="ms-toolbar">
-          <button type="button" class="ms-action" data-act="all">เลือกทั้งหมด</button>
-          <button type="button" class="ms-action" data-act="clear">ล้างค่า</button>
-        </div>
-        ${items.map(item => `
-          <label class="ms-option">
-            <input type="checkbox" value="${item}" ${selectedSet.has(item) ? "checked" : ""} />
-            <span>${item}</span>
-          </label>
-        `).join("")}
-      `;
-
-      menu.querySelector('[data-act="all"]').addEventListener("click", () => {
-        selectedSet.clear();
-        items.forEach(x => selectedSet.add(x));
-        menu.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = true);
-        updateLabel();
-        onChange();
-      });
-
-      menu.querySelector('[data-act="clear"]').addEventListener("click", () => {
-        selectedSet.clear();
-        menu.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
-        updateLabel();
-        onChange();
-      });
-
-      menu.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-        cb.addEventListener("change", () => {
-          if (cb.checked) selectedSet.add(cb.value);
-          else selectedSet.delete(cb.value);
-          updateLabel();
-          onChange();
-        });
-      });
-
-      updateLabel();
-    }
-
-    document.getElementById("ms-depot-btn").addEventListener("click", (e) => {
-      e.stopPropagation();
-      document.getElementById("ms-pos-menu").classList.add("hidden");
-      document.getElementById("ms-depot-menu").classList.toggle("hidden");
-    });
-
-    document.getElementById("ms-pos-btn").addEventListener("click", (e) => {
-      e.stopPropagation();
-      document.getElementById("ms-depot-menu").classList.add("hidden");
-      document.getElementById("ms-pos-menu").classList.toggle("hidden");
-    });
-
-    document.addEventListener("click", () => {
-      document.getElementById("ms-depot-menu").classList.add("hidden");
-      document.getElementById("ms-pos-menu").classList.add("hidden");
-    });
-
-    document.getElementById("ms-depot-menu").addEventListener("click", (e) => e.stopPropagation());
-    document.getElementById("ms-pos-menu").addEventListener("click", (e) => e.stopPropagation());
 
     function calculateStrictHours(inDate, inTime, outDate, outTime, flag) {
       if (!inTime && outTime) return { total: 0, normal: 0, ot: 0, status: "missing", label: "ลืมเข้า", issueType: "missing_in", needsReview: true };
@@ -960,188 +709,111 @@
       if (isCrossDay && (flag === "long_cross_day" || rawHours > 16)) {
         status = "over"; needsReview = true; label = "ข้ามวัน"; issueType = "long_cross_day";
       } else if (rawHours > 12) {
-        status = "over"; needsReview = true; label = `เกิน 12 ชม.`; issueType = "over_12";
+        status = "over"; needsReview = true; label = "เกิน 12 ชม."; issueType = "over_12";
       } else if (ot > 0) {
         status = "ot"; label = "ปกติ (OT)";
       }
-
       return { total: rawHours, normal, ot, status, label, issueType, needsReview };
     }
 
     function showToast(msg) {
       const el = document.getElementById("toast");
-      el.textContent = msg; el.classList.remove("hidden");
-      setTimeout(() => el.classList.add("hidden"), 2500);
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      setTimeout(() => el.classList.add("hidden"), 2400);
     }
 
-    function setLoading(on, text = "กำลังโหลดข้อมูล...") {
-      document.getElementById("loading-text").textContent = text;
-      document.getElementById("loading-bar").classList.toggle("hidden", !on);
-    }
+    // =========================================================
+    // 3. MULTI-SELECT DROPDOWNS
+    // =========================================================
+    function renderMultiSelect(btnId, menuId, items, selectedSet, defaultText, onChange) {
+      const btn = document.getElementById(btnId);
+      const menu = document.getElementById(menuId);
 
-    function switchTab(tabName) {
-      document.querySelectorAll(".nav-pill").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
-      ["dashboard", "verify", "matrix", "history"].forEach(t => document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tabName));
-      renderAll();
-    }
-
-    document.querySelectorAll(".nav-pill").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
-    document.getElementById("kpi-alert-card").addEventListener("click", () => switchTab("verify"));
-    document.getElementById("btn-go-history").addEventListener("click", () => switchTab("history"));
-    document.getElementById("btn-go-verify").addEventListener("click", () => switchTab("verify"));
-    document.getElementById("btn-start-check").addEventListener("click", () => {
-      if (currentPendingList.length) openDrawer(currentPendingList[0]._uid);
-      else switchTab("verify");
-    });
-
-    // Auth
-    document.getElementById("btn-login-google").addEventListener("click", async () => {
-      try { await signInWithPopup(auth, provider); }
-      catch (err) {
-        const box = document.getElementById("auth-error");
-        box.textContent = err.message; box.classList.remove("hidden");
-      }
-    });
-    const doLogout = () => signOut(auth);
-    document.getElementById("btn-logout").addEventListener("click", doLogout);
-    document.getElementById("btn-logout-denied").addEventListener("click", doLogout);
-
-    onAuthStateChanged(auth, async (user) => {
-      const authScr = document.getElementById("auth-screen"), appScr = document.getElementById("app-screen");
-      const errBox = document.getElementById("auth-error"), btnDen = document.getElementById("btn-logout-denied");
-      if (!user) {
-        currentUser = null; userRoleData = null;
-        authScr.classList.remove("hidden"); appScr.classList.add("hidden");
-        errBox.classList.add("hidden"); btnDen.classList.add("hidden");
-        return;
-      }
-      currentUser = user;
-      const email = user.email.toLowerCase();
-      try {
-        const roleSnap = await getDoc(doc(db, "user_roles", email));
-        if (!roleSnap.exists()) {
-          errBox.innerHTML = `ไม่มีสิทธิ์ใช้งาน: ${email}`; errBox.classList.remove("hidden"); btnDen.classList.remove("hidden");
-          return;
+      const updateLabel = () => {
+        if (selectedSet.size === 0 || selectedSet.size === items.length) {
+          btn.innerHTML = `<span>${defaultText}</span><span>▾</span>`;
+          btn.classList.remove("bg-mintSoft", "border-brand", "text-forest", "font-semibold");
+          btn.classList.add("bg-white", "border-emerald-100", "text-gray-800");
+        } else {
+          const arr = Array.from(selectedSet);
+          const label = arr.length === 1 ? arr[0] : `${arr.length} รายการ`;
+          btn.innerHTML = `<span>${label}</span><span>▾</span>`;
+          btn.classList.remove("bg-white", "border-emerald-100", "text-gray-800");
+          btn.classList.add("bg-mintSoft", "border-brand", "text-forest", "font-semibold");
         }
-        userRoleData = roleSnap.data();
-        document.getElementById("ui-user-email").textContent = email;
-        document.getElementById("ui-role-badge").textContent = (userRoleData.role || "USER").toUpperCase();
-        initDepotMultiSelect();
-        authScr.classList.add("hidden"); appScr.classList.remove("hidden");
-        await loadAllData(true);
-      } catch (err) {
-        errBox.innerHTML = err.message; errBox.classList.remove("hidden"); btnDen.classList.remove("hidden");
-      }
+      };
+
+      menu.innerHTML = `
+        <div class="flex justify-between px-2 pb-2 mb-1.5 border-b border-emerald-50 text-xs">
+          <button type="button" data-act="all" class="text-brand font-semibold hover:underline cursor-pointer">เลือกทั้งหมด</button>
+          <button type="button" data-act="clear" class="text-brand font-semibold hover:underline cursor-pointer">ล้างค่า</button>
+        </div>
+        ${items.map(item => `
+          <label class="flex items-center gap-2.5 px-2.5 py-2 rounded-xl hover:bg-[#f6f8f7] cursor-pointer text-[15px] text-gray-800 select-none">
+            <input type="checkbox" value="${item}" ${selectedSet.has(item) ? "checked" : ""} class="w-4 h-4 accent-[#198754] cursor-pointer" />
+            <span>${item}</span>
+          </label>
+        `).join("")}
+      `;
+
+      menu.querySelector('[data-act="all"]').addEventListener("click", () => {
+        selectedSet.clear();
+        items.forEach(x => selectedSet.add(x));
+        menu.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = true);
+        updateLabel(); onChange();
+      });
+
+      menu.querySelector('[data-act="clear"]').addEventListener("click", () => {
+        selectedSet.clear();
+        menu.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+        updateLabel(); onChange();
+      });
+
+      menu.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener("change", () => {
+          if (cb.checked) selectedSet.add(cb.value);
+          else selectedSet.delete(cb.value);
+          updateLabel(); onChange();
+        });
+      });
+
+      updateLabel();
+    }
+
+    document.getElementById("ms-depot-btn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      document.getElementById("ms-pos-menu").classList.add("hidden");
+      document.getElementById("ms-depot-menu").classList.toggle("hidden");
     });
+    document.getElementById("ms-pos-btn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      document.getElementById("ms-depot-menu").classList.add("hidden");
+      document.getElementById("ms-pos-menu").classList.toggle("hidden");
+    });
+    document.addEventListener("click", () => {
+      document.getElementById("ms-depot-menu").classList.add("hidden");
+      document.getElementById("ms-pos-menu").classList.add("hidden");
+    });
+    document.getElementById("ms-depot-menu").addEventListener("click", (e) => e.stopPropagation());
+    document.getElementById("ms-pos-menu").addEventListener("click", (e) => e.stopPropagation());
 
-    function initDepotMultiSelect() {
-      const allowed = userRoleData.depots || [];
-      if (allowed.includes("ALL")) {
-        availableDepots = [...ALL_DEPOTS];
-      } else {
-        availableDepots = allowed.map(d => d.startsWith("คลัง") ? d : `คลัง${d}`);
-      }
-      selectedDepots.clear();
-      renderMultiSelect("ms-depot-btn", "ms-depot-menu", availableDepots, selectedDepots, "ทุกคลัง", renderAll);
-
-      const overSel = document.getElementById("over12-depot-select");
-      overSel.innerHTML = `<option value="ALL">แสดงทุกคลัง</option>` + availableDepots.map(d => `<option value="${d}">${d}</option>`).join("");
-    }
-
-    function refreshPositionMultiSelect() {
-      const set = new Set();
-      attendanceData.forEach(r => {
-        const p = String(r.position || "").trim();
-        if (p && p !== "-") set.add(p);
-      });
-      availablePositions = Array.from(set).sort((a, b) => a.localeCompare(b, "th"));
-      Array.from(selectedPositions).forEach(p => {
-        if (!availablePositions.includes(p)) selectedPositions.delete(p);
-      });
-      renderMultiSelect("ms-pos-btn", "ms-pos-menu", availablePositions, selectedPositions, "ทุกตำแหน่ง", renderAll);
-    }
-
-    async function loadAllData(force = false) {
-      const startStr = document.getElementById("filter-date-start").value;
-      const endStr = document.getElementById("filter-date-end").value;
-      const months = getMonthsInRange(startStr, endStr);
-      if (!months.length) return;
-
-      const monthsKey = months.join(",");
-      if (!force && monthsKey === lastFetchedMonthsKey && attendanceData.length > 0) {
-        renderAll();
-        return;
-      }
-
-      setLoading(true, `กำลังโหลดข้อมูล (${formatDateDMY(startStr)} – ${formatDateDMY(endStr)})...`);
-      try {
-        const attPromises = months.map(m => getDocs(query(collection(db, "attendance_snapshots"), where("month", "==", m))));
-        const confPromises = months.map(m => getDocs(query(collection(db, "depot_confirmations"), where("month", "==", m))).catch(() => ({ forEach: () => {} })));
-
-        const [attSnaps, adjSnap, confSnaps] = await Promise.all([
-          Promise.all(attPromises),
-          getDocs(collection(db, "adjustments")),
-          Promise.all(confPromises)
-        ]);
-
-        attendanceData = [];
-        let lastUp = "";
-        attSnaps.forEach(snap => {
-          snap.forEach(d => {
-            const data = d.data();
-            if (data.updated_at && data.updated_at > lastUp) lastUp = data.updated_at;
-            if (data.records_json) {
-              JSON.parse(data.records_json).forEach((rec, i) => {
-                rec._uid = `${rec.empId}_${rec.date}_${i}`;
-                attendanceData.push(rec);
-              });
-            }
-          });
-        });
-
-        adjustmentsMap = {};
-        adjSnap.forEach(d => adjustmentsMap[d.id] = d.data());
-
-        confirmationsMap = {};
-        confSnaps.forEach(snap => {
-          snap.forEach(d => confirmationsMap[d.id] = d.data());
-        });
-
-        lastFetchedMonthsKey = monthsKey;
-        refreshPositionMultiSelect();
-        if (lastUp) {
-          document.getElementById("ui-sync-time").textContent = `ปกติ 8 ชม. + OT 4 ชม. (รวมเกณฑ์ 12 ชม./วัน) • อัปเดตล่าสุด: ${formatDateTimeDMY(lastUp)}`;
-        }
-        renderAll();
-      } catch (err) {
-        showToast("โหลดไม่สำเร็จ: " + err.message);
-      } finally {
-        setLoading(false);
-      }
-    }
-
+    // =========================================================
+    // 4. FILTERING & RENDERING PIPELINE
+    // =========================================================
     function getFilteredRecords() {
       const q = document.getElementById("filter-search").value.trim().toLowerCase();
       const rawStart = document.getElementById("filter-date-start").value;
       const rawEnd = document.getElementById("filter-date-end").value;
       const minDate = rawStart && rawEnd && rawStart > rawEnd ? rawEnd : rawStart;
       const maxDate = rawStart && rawEnd && rawStart > rawEnd ? rawStart : rawEnd;
-
-      const allowed = (userRoleData.depots || []).map(normalizeDepot);
-      const isAll = (userRoleData.depots || []).includes("ALL");
       const activeDepotNorms = Array.from(selectedDepots).map(normalizeDepot);
 
       return attendanceData.filter(r => {
         if (minDate && r.date < minDate) return false;
         if (maxDate && r.date > maxDate) return false;
-
-        const normD = normalizeDepot(r.depot);
-        if (!isAll && !allowed.includes(normD)) return false;
-        if (activeDepotNorms.length > 0 && !activeDepotNorms.includes(normD)) return false;
-
-        const posVal = String(r.position || "").trim();
-        if (selectedPositions.size > 0 && !selectedPositions.has(posVal)) return false;
-
+        if (activeDepotNorms.length > 0 && !activeDepotNorms.includes(normalizeDepot(r.depot))) return false;
+        if (selectedPositions.size > 0 && !selectedPositions.has(r.position)) return false;
         if (q && !`${r.empId} ${r.name}`.toLowerCase().includes(q)) return false;
         return true;
       }).map(r => {
@@ -1159,9 +831,9 @@
       const endStr = document.getElementById("filter-date-end").value;
       latestPeriodDays = getDaysCountInRange(startStr, endStr);
 
-      document.getElementById("formula-days-pill").textContent = `ตัวหาร: ${latestPeriodDays} วัน (${formatDateDMY(startStr)} – ${formatDateDMY(endStr)})`;
-      document.getElementById("top10-days-label").textContent = `สะสม ÷ ${latestPeriodDays} วัน`;
-      document.getElementById("low10-days-label").textContent = `สะสม ÷ ${latestPeriodDays} วัน`;
+      document.getElementById("formula-days-pill").textContent = `จำนวนวันตัวหาร: ${latestPeriodDays} วัน (${formatDateDMY(startStr)} – ${formatDateDMY(endStr)})`;
+      document.getElementById("top10-days-label").textContent = `สะสม ÷ คนในกลุ่ม ÷ ${latestPeriodDays} วัน`;
+      document.getElementById("low10-days-label").textContent = `สะสม ÷ คนในกลุ่ม ÷ ${latestPeriodDays} วัน`;
 
       const depotTxt = selectedDepots.size === 0 ? "ทุกคลัง" : (selectedDepots.size === 1 ? Array.from(selectedDepots)[0] : `${selectedDepots.size} คลัง`);
       const posTxt = selectedPositions.size === 0 ? "" : ` • ${selectedPositions.size === 1 ? Array.from(selectedPositions)[0] : `${selectedPositions.size} ตำแหน่ง`}`;
@@ -1169,7 +841,6 @@
       document.getElementById("chart-section-title").textContent = `ชั่วโมงทำงานประจำวัน (${formatDateDMY(startStr)} – ${formatDateDMY(endStr)})`;
 
       const records = getFilteredRecords();
-      latestFilteredRecords = records;
       currentPendingList = records.filter(r => r.isPending).sort((a, b) => a.date.localeCompare(b.date) || a.empId.localeCompare(b.empId));
 
       const alertBadge = document.getElementById("tab-alert-badge");
@@ -1182,7 +853,7 @@
     }
 
     function renderDashboard(records) {
-      const empMap = {}, dailyStats = {};
+      const empMap = {}, dailyStats = {}, cohortEmps = {};
       let totalNormal = 0, totalOt = 0, totalRawHrs = 0, confirmedCnt = 0;
 
       records.forEach(r => {
@@ -1196,11 +867,16 @@
         dailyStats[d].normal += r.calc.normal;
         dailyStats[d].ot += r.calc.ot;
 
-        // แยกตามคลัง + ตำแหน่ง + รหัสพนักงาน เพื่อไม่ให้นับคนซ้ำข้ามกลุ่ม
-        const groupKey = `${normalizeDepot(r.depot)}__${String(r.position || "-").trim()}__${r.empId}`;
+        const normD = normalizeDepot(r.depot);
+        const posStr = String(r.position || "-").trim();
+        const cohortKey = `${normD}__${posStr}`;
+        if (!cohortEmps[cohortKey]) cohortEmps[cohortKey] = new Set();
+        cohortEmps[cohortKey].add(r.empId);
+
+        const groupKey = `${cohortKey}__${r.empId}`;
         if (!empMap[groupKey]) {
           empMap[groupKey] = {
-            empId: r.empId, name: r.name, position: r.position, depot: r.depot,
+            empId: r.empId, name: r.name, position: posStr, depot: r.depot, cohortKey,
             sumNorm: 0, sumOt: 0, totalHrs: 0, over12Days: 0, maxHrs: 0,
             days: {}, firstUid: r._uid, over12Uid: r._uid
           };
@@ -1211,27 +887,26 @@
         e.totalHrs += r.calc.total;
         if (r.calc.total > 12) {
           e.over12Days += 1;
-          if (r.calc.total > e.maxHrs) {
-            e.maxHrs = r.calc.total;
-            e.over12Uid = r._uid;
-          }
+          if (r.calc.total > e.maxHrs) { e.maxHrs = r.calc.total; e.over12Uid = r._uid; }
         }
         if (!e.days[d]) e.days[d] = [];
         e.days[d].push(r);
       });
 
-      const emps = Object.values(empMap).map(e => ({
-        ...e,
-        avgPerDay: e.totalHrs / latestPeriodDays
-      }));
-
-      const formulaAvgAll = (emps.length > 0 && latestPeriodDays > 0)
-        ? (totalRawHrs / (emps.length * latestPeriodDays))
-        : 0;
+      // สูตร: ชั่วโมงสะสมรายคน ÷ จำนวนคนใน (คลังเดียวกัน + ตำแหน่งเดียวกัน) ÷ จำนวนวัน
+      const emps = Object.values(empMap).map(e => {
+        const groupHeadcount = Math.max(1, cohortEmps[e.cohortKey]?.size || 1);
+        return {
+          ...e,
+          groupHeadcount,
+          avgFormulaVal: e.totalHrs / (groupHeadcount * latestPeriodDays)
+        };
+      });
+      latestComputedEmps = emps;
 
       document.getElementById("kpi-emps").textContent = emps.length.toLocaleString();
-      document.getElementById("kpi-avg-formula").textContent = formulaAvgAll.toFixed(1);
-      document.getElementById("kpi-avg-formula-sub").textContent = `สะสม ${totalRawHrs.toFixed(0)} ชม. ÷ ${emps.length} คน ÷ ${latestPeriodDays} วัน`;
+      document.getElementById("kpi-total-hrs").textContent = totalRawHrs.toLocaleString(undefined, { maximumFractionDigits: 1 });
+      document.getElementById("kpi-total-sub").textContent = `ตัวหารช่วงเวลา ${latestPeriodDays} วัน`;
       document.getElementById("kpi-normal").textContent = totalNormal.toLocaleString(undefined, { maximumFractionDigits: 0 });
       document.getElementById("kpi-ot").textContent = totalOt.toLocaleString(undefined, { maximumFractionDigits: 0 });
       document.getElementById("kpi-alerts").textContent = currentPendingList.length.toLocaleString();
@@ -1240,197 +915,14 @@
       document.getElementById("mini-depots").textContent = `${Object.keys(confirmationsMap).length} / ${ALL_DEPOTS.length}`;
       document.getElementById("mini-pending").textContent = currentPendingList.length.toLocaleString();
 
-      renderSvgChart(dailyStats);
-      renderDepotAvgChart(records, latestPeriodDays);
-      renderOver12Section(emps);
+      renderDailyChart(dailyStats);
       renderAvgLeaderboard(emps);
-
-      const matrixMap = {};
-      emps.forEach(e => {
-        if (!matrixMap[e.empId]) matrixMap[e.empId] = { ...e, days: { ...e.days } };
-        else {
-          matrixMap[e.empId].sumNorm += e.sumNorm;
-          matrixMap[e.empId].sumOt += e.sumOt;
-          Object.keys(e.days).forEach(dk => {
-            matrixMap[e.empId].days[dk] = (matrixMap[e.empId].days[dk] || []).concat(e.days[dk]);
-          });
-        }
-      });
-      renderMatrixTable(Object.values(matrixMap).sort((a, b) => a.empId.localeCompare(b.empId)));
+      renderMatrixTable(emps.sort((a, b) => a.empId.localeCompare(b.empId)));
     }
 
-    // กราฟแท่งเปรียบเทียบรายคลัง: ชั่วโมงสะสม ÷ จำนวนคน (แยกคลัง + ตำแหน่ง) ÷ จำนวนวัน
-    function renderDepotAvgChart(records, periodDays) {
-      const container = document.getElementById("depot-avg-chart-container");
-      const depotsToShow = selectedDepots.size > 0
-        ? availableDepots.filter(d => selectedDepots.has(d))
-        : availableDepots;
-
-      const statsByDepot = {};
-      depotsToShow.forEach(d => {
-        statsByDepot[normalizeDepot(d)] = {
-          label: normalizeDepot(d),
-          truckHrs: 0, truckEmps: new Set(),
-          trailerHrs: 0, trailerEmps: new Set()
-        };
-      });
-
-      records.forEach(r => {
-        const nd = normalizeDepot(r.depot);
-        if (!statsByDepot[nd]) return;
-        const role = classifyVehicleRole(r.position);
-        if (role === "TRUCK") {
-          statsByDepot[nd].truckHrs += r.calc.total;
-          statsByDepot[nd].truckEmps.add(r.empId);
-        } else if (role === "TRAILER") {
-          statsByDepot[nd].trailerHrs += r.calc.total;
-          statsByDepot[nd].trailerEmps.add(r.empId);
-        }
-      });
-
-      const list = Object.values(statsByDepot).map(s => {
-        const tCnt = s.truckEmps.size;
-        const trCnt = s.trailerEmps.size;
-        return {
-          label: s.label,
-          truckAvg: (tCnt > 0 && periodDays > 0) ? (s.truckHrs / (tCnt * periodDays)) : 0,
-          truckHrs: s.truckHrs,
-          truckCnt: tCnt,
-          trailerAvg: (trCnt > 0 && periodDays > 0) ? (s.trailerHrs / (trCnt * periodDays)) : 0,
-          trailerHrs: s.trailerHrs,
-          trailerCnt: trCnt
-        };
-      });
-
-      if (!list.length) {
-        container.innerHTML = `<div style="padding:28px; text-align:center; color:var(--text-muted);">ไม่มีข้อมูลรายคลัง</div>`;
-        return;
-      }
-
-      const maxVal = Math.max(15, ...list.map(x => Math.max(x.truckAvg, x.trailerAvg) + 2));
-      const viewW = Math.max(1040, list.length * 150);
-      const height = 275, padT = 30, padB = 44, padL = 44, padR = 20;
-      const plotW = viewW - padL - padR;
-      const plotH = height - padT - padB;
-      const groupW = plotW / list.length;
-      const barW = Math.min(36, groupW * 0.28);
-      const barGap = 8;
-
-      const y12 = padT + plotH - (12 / maxVal) * plotH;
-      const y8 = padT + plotH - (8 / maxVal) * plotH;
-
-      let gridHtml = `
-        <line x1="${padL}" y1="${padT + plotH}" x2="${viewW - padR}" y2="${padT + plotH}" stroke="#cbd5e1" stroke-width="1" />
-        <line x1="${padL}" y1="${y8}" x2="${viewW - padR}" y2="${y8}" stroke="#e2e8f0" stroke-dasharray="4 4" stroke-width="1" />
-        <text x="${padL - 8}" y="${y8 + 4}" text-anchor="end" font-size="12" fill="#6b7280">8</text>
-        <line x1="${padL}" y1="${y12}" x2="${viewW - padR}" y2="${y12}" stroke="#dc2626" stroke-dasharray="6 4" stroke-width="1.5" />
-        <text x="${padL - 8}" y="${y12 + 4}" text-anchor="end" font-size="12" font-weight="700" fill="#dc2626">12</text>
-      `;
-
-      let barsHtml = "";
-      list.forEach((item, i) => {
-        const cx = padL + i * groupW + groupW / 2;
-        const xTruck = cx - barW - barGap / 2;
-        const xTrailer = cx + barGap / 2;
-
-        const hTruck = (item.truckAvg / maxVal) * plotH;
-        const yTruck = padT + plotH - hTruck;
-        const hTrailer = (item.trailerAvg / maxVal) * plotH;
-        const yTrailer = padT + plotH - hTrailer;
-
-        const truckColor = item.truckAvg > 12 ? "#b91c1c" : "#0f3d2e";
-        const trailerColor = item.trailerAvg > 12 ? "#dc2626" : "#198754";
-
-        barsHtml += `
-          <rect x="${xTruck}" y="${yTruck}" width="${barW}" height="${hTruck}" rx="5" fill="${truckColor}">
-            <title>${item.label} • สิบล้อ: ${item.truckAvg.toFixed(1)} ชม./คน/วัน (${item.truckHrs.toFixed(1)} ชม. ÷ ${item.truckCnt} คน ÷ ${periodDays} วัน)</title>
-          </rect>
-          ${item.truckAvg > 0 ? `<text x="${xTruck + barW / 2}" y="${yTruck - 6}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${truckColor}">${item.truckAvg.toFixed(1)}</text>` : ""}
-
-          <rect x="${xTrailer}" y="${yTrailer}" width="${barW}" height="${hTrailer}" rx="5" fill="${trailerColor}">
-            <title>${item.label} • เทรลเลอร์: ${item.trailerAvg.toFixed(1)} ชม./คน/วัน (${item.trailerHrs.toFixed(1)} ชม. ÷ ${item.trailerCnt} คน ÷ ${periodDays} วัน)</title>
-          </rect>
-          ${item.trailerAvg > 0 ? `<text x="${xTrailer + barW / 2}" y="${yTrailer - 6}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${trailerColor}">${item.trailerAvg.toFixed(1)}</text>` : ""}
-
-          <text x="${cx}" y="${height - 14}" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1f2937">${item.label}</text>
-        `;
-      });
-
-      container.innerHTML = `<svg width="100%" height="${height}" viewBox="0 0 ${viewW} ${height}" preserveAspectRatio="xMidYMid meet" style="display:block;">${gridHtml}${barsHtml}</svg>`;
-    }
-
-    function renderOver12Section(emps) {
-      const depotFilter = document.getElementById("over12-depot-select").value;
-      const posFilter = document.getElementById("over12-pos-select").value;
-      const tbody = document.getElementById("over12-emp-tbody");
-      const badge = document.getElementById("over12-emp-count");
-
-      const list = emps.filter(e => {
-        if (e.over12Days <= 0) return false;
-        if (depotFilter !== "ALL" && normalizeDepot(e.depot) !== normalizeDepot(depotFilter)) return false;
-        const role = classifyVehicleRole(e.position);
-        if (posFilter === "TRUCK" && role !== "TRUCK") return false;
-        if (posFilter === "TRAILER" && role !== "TRAILER") return false;
-        return true;
-      }).sort((a, b) => b.over12Days - a.over12Days || b.maxHrs - a.maxHrs);
-
-      badge.textContent = `${list.length} คน`;
-
-      if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:28px; color:var(--text-muted);">ไม่พบพนักงานที่ทำงานเกิน 12 ชั่วโมง/วัน ตามเงื่อนไขที่เลือก</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = list.map(e => `
-        <tr class="clickable" data-uid="${e.over12Uid}">
-          <td><b>${e.name}</b><br><small style="color:var(--text-muted); font-size:13px;">${e.empId}</small></td>
-          <td style="white-space:nowrap;">${e.position || "-"}</td>
-          <td>${normalizeDepot(e.depot)}</td>
-          <td style="text-align:center;"><span class="st-text-danger">${e.over12Days} วัน</span></td>
-          <td style="text-align:right;"><b>${e.avgPerDay.toFixed(1)} ชม.</b></td>
-          <td style="text-align:right;"><b class="st-text-danger">${e.maxHrs.toFixed(1)} ชม.</b></td>
-          <td style="text-align:center;"><button class="tbl-btn">ตรวจวันสูงสุด</button></td>
-        </tr>
-      `).join("");
-
-      tbody.querySelectorAll("tr.clickable").forEach(tr => {
-        tr.addEventListener("click", () => openDrawer(tr.dataset.uid));
-      });
-    }
-
-    function renderAvgLeaderboard(emps) {
-      const topBody = document.getElementById("top-avg-tbody");
-      const lowBody = document.getElementById("low-avg-tbody");
-
-      const top10 = [...emps].sort((a, b) => b.avgPerDay - a.avgPerDay || b.totalHrs - a.totalHrs).slice(0, 10);
-      const low10 = [...emps].sort((a, b) => a.avgPerDay - b.avgPerDay || a.totalHrs - b.totalHrs).slice(0, 10);
-
-      const renderRows = (list, isLow) => {
-        if (!list.length) {
-          return `<tr><td colspan="5" style="text-align:center; padding:28px; color:var(--text-muted);">ไม่มีข้อมูลพนักงาน</td></tr>`;
-        }
-        return list.map((emp, idx) => `
-          <tr class="clickable" data-uid="${emp.firstUid}">
-            <td><span class="rank-badge ${isLow ? 'low' : ''}">${idx + 1}</span></td>
-            <td><b>${emp.name}</b><br><small style="color:var(--text-muted); font-size:13px;">${emp.empId}</small></td>
-            <td><span style="font-size:14px;">${normalizeDepot(emp.depot)}</span><br><small style="color:var(--text-muted); font-size:12.5px;">${emp.position || "-"}</small></td>
-            <td style="text-align:right; white-space:nowrap;"><b>${emp.totalHrs.toFixed(1)}</b> <small style="color:var(--text-muted);">ชม.</small></td>
-            <td style="text-align:right; white-space:nowrap;"><span class="${isLow ? 'avg-val-lo' : 'avg-val-hi'}">${emp.avgPerDay.toFixed(1)}</span></td>
-          </tr>
-        `).join("");
-      };
-
-      topBody.innerHTML = renderRows(top10, false);
-      lowBody.innerHTML = renderRows(low10, true);
-
-      document.querySelectorAll("#top-avg-tbody tr.clickable, #low-avg-tbody tr.clickable").forEach(tr => {
-        tr.addEventListener("click", () => openDrawer(tr.dataset.uid));
-      });
-    }
-
-    function renderSvgChart(dailyStats) {
+    function renderDailyChart(dailyStats) {
       const maxVal = Math.max(12, ...Object.values(dailyStats).map(d => d.normal + d.ot));
-      const viewW = 1360, height = 240, padT = 24, padB = 28, colW = viewW / 31, barW = colW * 0.56;
+      const viewW = 1280, height = 225, padT = 24, padB = 28, colW = viewW / 31, barW = colW * 0.56;
       const chartH = height - padT - padB;
       let bars = "";
       for (let d = 1; d <= 31; d++) {
@@ -1442,35 +934,65 @@
         bars += `
           <rect x="${x}" y="${yN}" width="${barW}" height="${hN}" rx="4" fill="#198754"><title>วันที่ ${d}: ปกติ ${st.normal.toFixed(1)} ชม.</title></rect>
           <rect x="${x}" y="${yO}" width="${barW}" height="${hO}" rx="4" fill="#6ee7b7"><title>วันที่ ${d}: OT ${st.ot.toFixed(1)} ชม.</title></rect>
-          ${tot > 0 ? `<text x="${x + barW/2}" y="${yO - 6}" text-anchor="middle" font-size="13" font-weight="600" fill="#1f2937">${Math.round(tot)}</text>` : ""}
-          <text x="${x + barW/2}" y="${height - 6}" text-anchor="middle" font-size="13" fill="#6b7280">${String(d).padStart(2,'0')}</text>
+          ${tot > 0 ? `<text x="${x + barW/2}" y="${yO - 6}" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937">${Math.round(tot)}</text>` : ""}
+          <text x="${x + barW/2}" y="${height - 6}" text-anchor="middle" font-size="12.5" fill="#6b7280">${String(d).padStart(2, '0')}</text>
         `;
       }
-      document.getElementById("svg-chart-container").innerHTML = `<svg width="100%" height="${height}" viewBox="0 0 ${viewW} ${height}" preserveAspectRatio="none" style="display:block;">${bars}</svg>`;
+      document.getElementById("svg-chart-container").innerHTML = `<svg width="100%" height="${height}" viewBox="0 0 ${viewW} ${height}" preserveAspectRatio="none" style="display:block;min-width:680px;">${bars}</svg>`;
+    }
+
+    function renderAvgLeaderboard(emps) {
+      const topBody = document.getElementById("top-avg-tbody");
+      const lowBody = document.getElementById("low-avg-tbody");
+      const top10 = [...emps].sort((a, b) => b.avgFormulaVal - a.avgFormulaVal || b.totalHrs - a.totalHrs).slice(0, 10);
+      const low10 = [...emps].sort((a, b) => a.avgFormulaVal - b.avgFormulaVal || a.totalHrs - b.totalHrs).slice(0, 10);
+
+      const renderRows = (list, isLow) => {
+        if (!list.length) return `<tr><td colspan="5" class="text-center py-7 text-gray-400">ไม่มีข้อมูลพนักงาน</td></tr>`;
+        return list.map((emp, idx) => `
+          <tr class="hover:bg-[#fafdfb] cursor-pointer transition" data-uid="${emp.firstUid}" title="${emp.totalHrs.toFixed(1)} ชม. ÷ ${emp.groupHeadcount} คน ÷ ${latestPeriodDays} วัน = ${emp.avgFormulaVal.toFixed(2)}">
+            <td class="py-3 px-3"><span class="w-7 h-7 rounded-full inline-flex items-center justify-center text-xs font-bold ${isLow ? 'bg-slate-100 text-slate-600' : 'bg-mintSoft text-forest'}">${idx + 1}</span></td>
+            <td class="py-3 px-3"><b>${emp.name}</b><br><span class="text-xs text-gray-400">${emp.empId}</span></td>
+            <td class="py-3 px-3"><span class="text-sm">${normalizeDepot(emp.depot)} • ${emp.position}</span><br><span class="text-xs text-gray-400">กลุ่ม ${emp.groupHeadcount} คน • ${latestPeriodDays} วัน</span></td>
+            <td class="py-3 px-3 text-right whitespace-nowrap tabular-nums"><b>${emp.totalHrs.toFixed(1)}</b> <span class="text-xs text-gray-400">ชม.</span></td>
+            <td class="py-3 px-3 text-right whitespace-nowrap tabular-nums font-bold ${isLow ? 'text-gray-600' : 'text-brand'}">${emp.avgFormulaVal.toFixed(2)}</td>
+          </tr>
+        `).join("");
+      };
+
+      topBody.innerHTML = renderRows(top10, false);
+      lowBody.innerHTML = renderRows(low10, true);
+      document.querySelectorAll("#top-avg-tbody tr[data-uid], #low-avg-tbody tr[data-uid]").forEach(tr => tr.addEventListener("click", () => openDrawer(tr.dataset.uid)));
     }
 
     function renderMatrixTable(emps) {
       const thead = document.getElementById("matrix-head"), tbody = document.getElementById("matrix-body");
-      let head = `<tr><th class="emp-col">พนักงาน</th>`;
-      for (let d = 1; d <= 31; d++) head += `<th>${String(d).padStart(2, '0')}</th>`;
-      thead.innerHTML = head + `<th class="sum-col">ปกติ</th><th class="sum-col">OT</th></tr>`;
+      let head = `<tr class="bg-mintHead text-gray-700"><th class="text-left py-2.5 px-3 w-[220px] border-r border-emerald-100 sticky left-0 bg-mintHead z-10">พนักงาน</th>`;
+      for (let d = 1; d <= 31; d++) head += `<th class="py-2.5 px-1">${String(d).padStart(2, '0')}</th>`;
+      thead.innerHTML = head + `<th class="py-2.5 px-2 border-l border-emerald-100 bg-[#fafcfb]">ปกติ</th><th class="py-2.5 px-2 bg-[#fafcfb]">OT</th></tr>`;
 
-      if (!emps.length) { tbody.innerHTML = `<tr><td colspan="34" style="padding:36px; color:var(--text-muted); font-size:16px;">ไม่พบข้อมูล</td></tr>`; return; }
+      if (!emps.length) { tbody.innerHTML = `<tr><td colspan="34" class="py-10 text-gray-400 text-base">ไม่พบข้อมูล</td></tr>`; return; }
       tbody.innerHTML = emps.map(emp => {
-        let row = `<tr><td class="emp-col" title="${emp.empId} ${emp.name} (${emp.position || '-'})"><b>${emp.empId} ${emp.name}</b><br><small style="color:var(--text-muted); font-size:12px;">${emp.position || "-"} • ${emp.depot}</small></td>`;
+        let row = `<tr class="hover:bg-[#fafdfb]"><td class="text-left py-2.5 px-3 border-r border-emerald-100 sticky left-0 bg-white"><b class="text-sm text-gray-900">${emp.empId} ${emp.name}</b><br><span class="text-[11.5px] text-gray-400">${emp.position} • ${normalizeDepot(emp.depot)}</span></td>`;
         for (let d = 1; d <= 31; d++) {
           const recs = emp.days[d];
-          if (!recs?.length) row += `<td style="color:#d1d5db; font-size:12px;">-</td>`;
+          if (!recs?.length) row += `<td class="text-gray-300">-</td>`;
           else {
-            row += `<td><div class="cell-stack">${recs.map(rec => {
-              const cls = rec.adj ? "c-confirmed" : `c-${rec.calc.status}`;
-              const txt = rec.adj ? `${rec.calc.total.toFixed(1)}` : (rec.calc.status === "missing" ? rec.calc.label.replace("ลืม", "") : rec.calc.total.toFixed(1));
-              return `<div class="cell-badge ${cls}" data-uid="${rec._uid}">${txt}</div>`;
+            row += `<td class="p-1"><div class="flex flex-col gap-1 items-center">${recs.map(rec => {
+              const cls = rec.adj
+                ? "bg-green-100 text-green-800 border border-green-400"
+                : rec.calc.status === "over" ? "bg-red-50 text-red-600"
+                : rec.calc.status === "missing" ? "bg-amber-50 text-amber-700"
+                : rec.calc.status === "ot" ? "bg-mintSoft text-forest"
+                : "bg-[#f3f7f5] text-gray-700";
+              const txt = rec.adj ? rec.calc.total.toFixed(1) : (rec.calc.status === "missing" ? rec.calc.label.replace("ลืม", "") : rec.calc.total.toFixed(1));
+              return `<button type="button" class="cell-badge w-10 h-7 rounded-md font-semibold text-[11.5px] cursor-pointer hover:ring-2 hover:ring-brand ${cls}" data-uid="${rec._uid}">${txt}</button>`;
             }).join("")}</div></td>`;
           }
         }
-        return row + `<td class="sum-col" style="color:var(--green);">${emp.sumNorm.toFixed(0)}</td><td class="sum-col">${emp.sumOt.toFixed(0)}</td></tr>`;
+        return row + `<td class="font-bold text-brand border-l border-emerald-100 bg-[#fafcfb] tabular-nums">${emp.sumNorm.toFixed(0)}</td><td class="font-bold text-gray-700 bg-[#fafcfb] tabular-nums">${emp.sumOt.toFixed(0)}</td></tr>`;
       }).join("");
+
       tbody.querySelectorAll(".cell-badge").forEach(el => el.addEventListener("click", () => openDrawer(el.dataset.uid)));
     }
 
@@ -1494,53 +1016,62 @@
       if (selectedDepots.size !== 1) {
         const titleD = selectedDepots.size === 0 ? "ทุกคลัง" : `${selectedDepots.size} คลังที่เลือก`;
         signoffEl.innerHTML = `
-          <div class="section-head" style="margin-bottom:12px;">
-            <div class="section-title">สถานะปิดยอด ${titleD} (${rangeLabel})</div>
-            <span style="font-size:16px; font-weight:700; color:var(--green);">${Object.keys(confirmationsMap).length} / ${ALL_DEPOTS.length} คลัง</span>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-3"><span class="w-1.5 h-5 rounded-full bg-brand"></span><h3 class="text-lg font-bold text-gray-900">สถานะปิดยอด ${titleD} (${rangeLabel})</h3></div>
+            <span class="font-bold text-brand">${Object.keys(confirmationsMap).length} / ${ALL_DEPOTS.length} คลัง</span>
           </div>
-          <div class="depot-grid">${ALL_DEPOTS.map(d => {
-            const c = confirmationsMap[`${activeMonth}_${normalizeDepot(d)}`];
-            return `<div class="depot-item ${c ? 'done' : ''}"><div style="display:flex; justify-content:space-between;"><b>${d}</b><span class="${c ? 'st-text-ok' : ''}" style="font-size:14px;">${c ? 'ยืนยันแล้ว' : 'รอยืนยัน'}</span></div><div style="color:var(--text-muted); font-size:13px; margin-top:2px;">${c ? c.confirmed_by : '-'}</div></div>`;
-          }).join("")}</div>`;
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3">
+            ${ALL_DEPOTS.map(d => {
+              const c = confirmationsMap[`${activeMonth}_${normalizeDepot(d)}`];
+              return `<div class="p-3.5 rounded-xl border text-sm ${c ? 'bg-mintSoft border-emerald-300' : 'bg-[#fafcfb] border-emerald-100'}">
+                <div class="flex justify-between items-center"><b>${d}</b><span class="${c ? 'text-brand font-semibold' : 'text-gray-400'}">${c ? 'ยืนยันแล้ว' : 'รอยืนยัน'}</span></div>
+                <div class="text-xs text-gray-500 mt-1 truncate">${c ? c.confirmed_by : '-'}</div>
+              </div>`;
+            }).join("")}
+          </div>`;
       } else {
         const onlyDepot = Array.from(selectedDepots)[0];
-        const c = confirmationsMap[`${activeMonth}_${normalizeDepot(onlyDepot)}`], canEdit = Boolean(userRoleData?.can_edit);
+        const c = confirmationsMap[`${activeMonth}_${normalizeDepot(onlyDepot)}`];
         signoffEl.innerHTML = `
-          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px;">
+          <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <div class="section-title">${onlyDepot} (${rangeLabel})</div>
-              <div style="font-size:15px; color:var(--text-muted); margin-top:6px;">ตรวจแล้ว <b>${confirmedItems.length}/${allIssues.length}</b> • ค้าง <b style="color:var(--danger);">${currentPendingList.length}</b>${c ? ` • <span class="st-text-ok">ปิดยอดแล้วโดย ${c.confirmed_by}</span>` : ''}</div>
+              <div class="flex items-center gap-3"><span class="w-1.5 h-5 rounded-full bg-brand"></span><h3 class="text-lg font-bold text-gray-900">${onlyDepot} (${rangeLabel})</h3></div>
+              <p class="text-sm text-gray-500 mt-1.5">ตรวจแล้ว <b>${confirmedItems.length}/${allIssues.length}</b> • ค้าง <b class="text-red-600">${currentPendingList.length}</b>${c ? ` • <span class="text-brand font-semibold">ปิดยอดแล้วโดย ${c.confirmed_by}</span>` : ''}</p>
             </div>
-            <button id="btn-confirm-depot" class="btn btn-green" ${!canEdit ? 'disabled' : ''}>${c ? 'อัปเดตปิดยอด' : 'ยืนยันปิดยอดประจำเดือน'}</button>
+            <button id="btn-confirm-depot" type="button" class="h-11 px-5 rounded-full bg-brand hover:bg-brandHover text-white font-semibold text-sm cursor-pointer transition">${c ? 'อัปเดตปิดยอด' : 'ยืนยันปิดยอดประจำเดือน'}</button>
           </div>`;
-        const b = document.getElementById("btn-confirm-depot");
-        if (b && canEdit) b.addEventListener("click", () => handleDepotConfirm(activeMonth, onlyDepot, currentPendingList.length));
+        document.getElementById("btn-confirm-depot").addEventListener("click", () => openConfirmModal(activeMonth, onlyDepot, currentPendingList.length));
       }
 
       let list = verifyFilter === "pending" ? currentPendingList : verifyFilter === "confirmed" ? confirmedItems : currentPendingList.filter(r => r.calc.issueType === verifyFilter);
       document.getElementById("verify-summary-text").textContent = `${list.length} รายการ`;
       const tbody = document.getElementById("verify-tbody");
-      if (!list.length) { tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:36px; color:var(--text-muted); font-size:16px;">ไม่มีรายการ</td></tr>`; return; }
+
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="8" class="text-center py-9 text-gray-400">ไม่มีรายการ</td></tr>`;
+        return;
+      }
 
       tbody.innerHTML = list.map(r => {
-        const stCls = r.adj ? "st-text-ok" : r.calc.status === "missing" ? "st-text-warn" : "st-text-danger";
+        const stCls = r.adj ? "text-brand font-semibold" : r.calc.status === "missing" ? "text-amber-600 font-semibold" : "text-red-600 font-semibold";
         const stTxt = r.adj ? "ยืนยันแล้ว" : r.calc.label;
         const startTxt = r.inTime ? `${formatDateDMY(r.inDate)} ${r.inTime}` : "-";
         const endTxt = r.outTime ? `${formatDateDMY(r.outDate)} ${r.outTime}` : "-";
         const hrsTxt = r.calc.total > 0 ? `${r.calc.total.toFixed(1)} ชม.` : "-";
         return `
-          <tr class="clickable" data-uid="${r._uid}">
-            <td><b>${r.name}</b><br><small style="color:var(--text-muted); font-size:13px;">${r.empId}</small></td>
-            <td style="white-space:nowrap;">${r.position || "-"}</td>
-            <td>${normalizeDepot(r.depot)}</td>
-            <td style="white-space:nowrap;">${startTxt}</td>
-            <td style="white-space:nowrap;">${endTxt}</td>
-            <td style="white-space:nowrap;"><b>${hrsTxt}</b></td>
-            <td><span class="${stCls}">${stTxt}</span></td>
-            <td><button class="tbl-btn">${r.adj ? 'แก้ไข' : 'ตรวจ'}</button></td>
+          <tr class="hover:bg-[#fafdfb] cursor-pointer transition" data-uid="${r._uid}">
+            <td class="py-3.5 px-4"><b>${r.name}</b><br><span class="text-xs text-gray-400">${r.empId}</span></td>
+            <td class="py-3.5 px-4 whitespace-nowrap">${r.position}</td>
+            <td class="py-3.5 px-4">${normalizeDepot(r.depot)}</td>
+            <td class="py-3.5 px-4 whitespace-nowrap tabular-nums">${startTxt}</td>
+            <td class="py-3.5 px-4 whitespace-nowrap tabular-nums">${endTxt}</td>
+            <td class="py-3.5 px-4 whitespace-nowrap tabular-nums"><b>${hrsTxt}</b></td>
+            <td class="py-3.5 px-4 whitespace-nowrap"><span class="${stCls}">${stTxt}</span></td>
+            <td class="py-3.5 px-4 text-center"><button type="button" class="h-8 px-4 rounded-full border border-gray-300 bg-white hover:border-brand hover:text-brand text-xs font-medium cursor-pointer">${r.adj ? 'แก้ไข' : 'ตรวจ'}</button></td>
           </tr>`;
       }).join("");
-      tbody.querySelectorAll("tr.clickable").forEach(tr => tr.addEventListener("click", () => openDrawer(tr.dataset.uid)));
+
+      tbody.querySelectorAll("tr[data-uid]").forEach(tr => tr.addEventListener("click", () => openDrawer(tr.dataset.uid)));
     }
 
     function renderHistoryPage() {
@@ -1549,78 +1080,59 @@
       const rawEnd = document.getElementById("filter-date-end").value;
       const minDate = rawStart && rawEnd && rawStart > rawEnd ? rawEnd : rawStart;
       const maxDate = rawStart && rawEnd && rawStart > rawEnd ? rawStart : rawEnd;
-
-      const allowed = (userRoleData.depots || []).map(normalizeDepot), isAll = (userRoleData.depots || []).includes("ALL");
       const activeDepotNorms = Array.from(selectedDepots).map(normalizeDepot);
-      const empInfo = {}, uidMap = {};
-      attendanceData.forEach(r => {
-        empInfo[r.empId] = { name: r.name, position: r.position };
-        uidMap[`${r.empId}_${r.date}`] = r._uid;
-      });
+
+      const uidMap = {};
+      attendanceData.forEach(r => uidMap[`${r.empId}_${r.date}`] = r._uid);
 
       const depotLogs = Object.values(confirmationsMap).filter(c => {
         const nd = normalizeDepot(c.depot);
-        if (!isAll && !allowed.includes(nd)) return false;
         if (activeDepotNorms.length > 0 && !activeDepotNorms.includes(nd)) return false;
         return !q || `${c.depot} ${c.confirmed_by}`.toLowerCase().includes(q);
-      }).sort((a, b) => getMillis(b.confirmed_at) - getMillis(a.confirmed_at));
+      }).sort((a, b) => (b.confirmed_at || 0) - (a.confirmed_at || 0));
 
       document.getElementById("history-depot-count").textContent = `${depotLogs.length} คลัง`;
       document.getElementById("history-depot-tbody").innerHTML = !depotLogs.length
-        ? `<tr><td colspan="5" style="text-align:center; padding:28px; color:var(--text-muted);">ยังไม่มีประวัติ</td></tr>`
-        : depotLogs.map(c => `<tr><td><b>${formatFirestoreTime(c.confirmed_at, c.confirmed_at_text)}</b></td><td>${c.depot}</td><td>${formatMonthMY(c.month)}</td><td>${c.confirmed_by || "-"}</td><td><span class="st-text-ok">ยืนยันแล้ว</span></td></tr>`).join("");
+        ? `<tr><td colspan="5" class="text-center py-7 text-gray-400">ยังไม่มีประวัติ</td></tr>`
+        : depotLogs.map(c => `<tr><td class="py-3.5 px-4 font-semibold">${c.confirmed_at_text}</td><td class="py-3.5 px-4">${c.depot}</td><td class="py-3.5 px-4">${formatMonthMY(c.month)}</td><td class="py-3.5 px-4">${c.confirmed_by}</td><td class="py-3.5 px-4 text-brand font-semibold">ยืนยันแล้ว</td></tr>`).join("");
 
-      const adjLogs = Object.entries(adjustmentsMap).map(([id, a]) => {
-        const info = empInfo[a.emp_id] || {};
-        return {
-          id, ...a,
-          empName: a.emp_name || info.name || "",
-          posName: a.position || info.position || "-",
-          uid: uidMap[id] || ""
-        };
-      }).filter(a => {
+      const adjLogs = Object.entries(adjustmentsMap).map(([id, a]) => ({ id, ...a, uid: uidMap[id] || "" })).filter(a => {
         if (minDate && a.date < minDate) return false;
         if (maxDate && a.date > maxDate) return false;
-        const nd = normalizeDepot(a.depot);
-        if (!isAll && !allowed.includes(nd)) return false;
-        if (activeDepotNorms.length > 0 && !activeDepotNorms.includes(nd)) return false;
-        if (selectedPositions.size > 0 && !selectedPositions.has(String(a.posName || "").trim())) return false;
-        return !q || `${a.emp_id} ${a.empName}`.toLowerCase().includes(q);
-      }).sort((a, b) => getMillis(b.updated_at) - getMillis(a.updated_at));
+        if (activeDepotNorms.length > 0 && !activeDepotNorms.includes(normalizeDepot(a.depot))) return false;
+        if (selectedPositions.size > 0 && !selectedPositions.has(a.position)) return false;
+        return !q || `${a.emp_id} ${a.emp_name}`.toLowerCase().includes(q);
+      }).sort((a, b) => (b.updated_at || 0) - (a.updated_at || 0));
 
       const hb = document.getElementById("tab-history-badge");
-      hb.textContent = adjLogs.length; hb.classList.toggle("hidden", !adjLogs.length);
+      hb.textContent = adjLogs.length;
+      hb.classList.toggle("hidden", !adjLogs.length);
 
       document.getElementById("history-adj-count").textContent = `${adjLogs.length} รายการ`;
       const adjTbody = document.getElementById("history-adj-tbody");
       adjTbody.innerHTML = !adjLogs.length
-        ? `<tr><td colspan="9" style="text-align:center; padding:28px; color:var(--text-muted);">ยังไม่มีประวัติ</td></tr>`
+        ? `<tr><td colspan="9" class="text-center py-7 text-gray-400">ยังไม่มีประวัติ</td></tr>`
         : adjLogs.map(a => {
             const c = calculateStrictHours(a.in_date || a.date, a.in_time, a.out_date || a.date, a.out_time, "ok");
-            return `<tr><td style="font-size:14px; color:var(--text-muted);">${formatFirestoreTime(a.updated_at, a.updated_at_text)}</td><td><b>${formatDateDMY(a.date)}</b></td><td><b>${a.emp_id} ${a.empName}</b></td><td>${a.posName || "-"}</td><td>${normalizeDepot(a.depot)}</td><td><b>${a.in_time} – ${a.out_time}</b> (${c.total.toFixed(1)} ชม.)</td><td>${a.note || "-"}</td><td style="font-size:14px; color:var(--text-muted);">${a.updated_by || "-"}</td><td>${a.uid ? `<button class="tbl-btn btn-open-hist" data-uid="${a.uid}">แก้ไข</button>` : "-"}</td></tr>`;
+            return `<tr>
+              <td class="py-3.5 px-4 text-sm text-gray-500">${a.updated_at_text}</td>
+              <td class="py-3.5 px-4 font-semibold">${formatDateDMY(a.date)}</td>
+              <td class="py-3.5 px-4 font-semibold">${a.emp_id} ${a.emp_name}</td>
+              <td class="py-3.5 px-4">${a.position}</td>
+              <td class="py-3.5 px-4">${normalizeDepot(a.depot)}</td>
+              <td class="py-3.5 px-4 font-semibold tabular-nums">${a.in_time} – ${a.out_time} <span class="text-xs text-gray-400">(${c.total.toFixed(1)} ชม.)</span></td>
+              <td class="py-3.5 px-4">${a.note || "-"}</td>
+              <td class="py-3.5 px-4 text-sm text-gray-500">${a.updated_by}</td>
+              <td class="py-3.5 px-4 text-center">${a.uid ? `<button type="button" class="btn-open-hist h-8 px-4 rounded-full border border-gray-300 bg-white hover:border-brand hover:text-brand text-xs font-medium cursor-pointer" data-uid="${a.uid}">แก้ไข</button>` : "-"}</td>
+            </tr>`;
           }).join("");
+
       adjTbody.querySelectorAll(".btn-open-hist").forEach(b => b.addEventListener("click", () => openDrawer(b.dataset.uid)));
     }
 
-    async function handleDepotConfirm(month, depotName, pendingCount) {
-      if (!month) return;
-      if (pendingCount > 0 && !confirm(`ค้างตรวจ ${pendingCount} รายการ ยืนยันปิดยอดเลยหรือไม่?`)) return;
-      try {
-        const key = `${month}_${normalizeDepot(depotName)}`;
-        const payload = { month, depot: depotName, status: "confirmed", pending_count_at_confirm: pendingCount, confirmed_by: currentUser.email.toLowerCase(), confirmed_at_text: formatNowDMY(), confirmed_at: serverTimestamp() };
-        await setDoc(doc(db, "depot_confirmations", key), payload);
-        confirmationsMap[key] = { ...payload, confirmed_at: Date.now() };
-        renderAll();
-        showToast(`ปิดยอด ${depotName} เรียบร้อย`);
-      } catch (err) { alert("ไม่สำเร็จ: " + err.message); }
-    }
-
-    document.querySelectorAll(".side-filter-btn").forEach(b => b.addEventListener("click", () => {
-      verifyFilter = b.dataset.vfilter;
-      document.querySelectorAll(".side-filter-btn").forEach(x => x.classList.toggle("active", x === b));
-      renderAll();
-    }));
-
+    // =========================================================
+    // 5. SMART DRAWER & CUSTOM CONFIRMATION MODAL
+    // =========================================================
     function updateLivePreview() {
       const c = calculateStrictHours(
         document.getElementById("edit-in-date").value, document.getElementById("edit-in").value,
@@ -1631,7 +1143,9 @@
       document.getElementById("live-ot").textContent = c.ot.toFixed(1);
     }
 
-    ["edit-in-date", "edit-in", "edit-out-date", "edit-out"].forEach(id => document.getElementById(id).addEventListener("input", updateLivePreview));
+    ["edit-in-date", "edit-in", "edit-out-date", "edit-out"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateLivePreview);
+    });
 
     function openDrawer(uid) {
       const raw = attendanceData.find(r => r._uid === uid);
@@ -1640,15 +1154,14 @@
       activeEditContext = { ...raw, adjKey };
 
       document.getElementById("drawer-title").textContent = `${raw.empId} ${raw.name}`;
-      document.getElementById("drawer-subtitle").textContent = `${raw.position || "-"} • ${raw.depot} • ${formatDateDMY(raw.date)}`;
+      document.getElementById("drawer-subtitle").textContent = `${raw.position} • ${raw.depot} • ${formatDateDMY(raw.date)}`;
+      document.getElementById("drawer-error-msg").classList.add("hidden");
 
       const flagBox = document.getElementById("drawer-flag-box");
       if (raw.flagText) { flagBox.textContent = raw.flagText; flagBox.classList.remove("hidden"); }
       else flagBox.classList.add("hidden");
 
-      const logs = raw.logs?.length ? raw.logs : [`เข้า: ${raw.inTime || "-"} / ออก: ${raw.outTime || "-"}`];
-      document.getElementById("drawer-logs").innerHTML = logs.map(l => `<div>• ${l}</div>`).join("");
-
+      document.getElementById("drawer-logs").innerHTML = (raw.logs || []).map(l => `<div>• ${l}</div>`).join("");
       document.getElementById("edit-in-date").value = adj?.in_date || raw.date;
       document.getElementById("edit-in").value = adj ? adj.in_time : (raw.inTime || "");
       document.getElementById("edit-out-date").value = adj?.out_date || raw.outDate || raw.date;
@@ -1656,43 +1169,111 @@
       document.getElementById("edit-note").value = adj?.note || "";
       updateLivePreview();
 
-      const canEdit = Boolean(userRoleData?.can_edit);
-      document.getElementById("btn-save-adjustment").disabled = !canEdit;
-      document.getElementById("btn-save-next").disabled = !canEdit;
-      document.getElementById("drawer-readonly-msg").classList.toggle("hidden", canEdit);
       document.getElementById("drawer-backdrop").classList.remove("hidden");
     }
 
-    document.getElementById("btn-close-drawer").addEventListener("click", () => document.getElementById("drawer-backdrop").classList.add("hidden"));
+    function saveAdjustment(goNext) {
+      if (!activeEditContext) return;
+      const inTime = document.getElementById("edit-in").value;
+      const outTime = document.getElementById("edit-out").value;
+      const errBox = document.getElementById("drawer-error-msg");
 
-    async function saveAdjustment(goNext) {
-      if (!activeEditContext || !userRoleData?.can_edit) return;
-      const inTime = document.getElementById("edit-in").value, outTime = document.getElementById("edit-out").value;
-      if (!inTime || !outTime) { alert("กรุณาระบุเวลาเข้าและเวลาออก"); return; }
+      if (!inTime || !outTime) {
+        errBox.textContent = "กรุณาระบุเวลาเข้าและเวลาออกให้ครบถ้วน";
+        errBox.classList.remove("hidden");
+        return;
+      }
+      errBox.classList.add("hidden");
 
-      const btn1 = document.getElementById("btn-save-adjustment"), btn2 = document.getElementById("btn-save-next");
-      btn1.disabled = true; btn2.disabled = true;
+      adjustmentsMap[activeEditContext.adjKey] = {
+        emp_id: activeEditContext.empId, emp_name: activeEditContext.name, position: activeEditContext.position,
+        date: activeEditContext.date, depot: activeEditContext.depot,
+        in_date: document.getElementById("edit-in-date").value, in_time: inTime,
+        out_date: document.getElementById("edit-out-date").value, out_time: outTime,
+        note: document.getElementById("edit-note").value.trim(),
+        updated_by: "manager@depot.co.th", updated_at_text: formatNowDMY(), updated_at: Date.now()
+      };
 
-      try {
-        const payload = {
-          emp_id: activeEditContext.empId, emp_name: activeEditContext.name || "", position: activeEditContext.position || "",
-          date: activeEditContext.date, depot: activeEditContext.depot,
-          in_date: document.getElementById("edit-in-date").value, in_time: inTime,
-          out_date: document.getElementById("edit-out-date").value, out_time: outTime,
-          note: document.getElementById("edit-note").value.trim(),
-          updated_by: currentUser.email.toLowerCase(), updated_at_text: formatNowDMY(), updated_at: serverTimestamp()
-        };
-        await setDoc(doc(db, "adjustments", activeEditContext.adjKey), payload);
-        adjustmentsMap[activeEditContext.adjKey] = { ...payload, updated_at: Date.now() };
-        renderAll();
-        showToast("บันทึกเรียบร้อย");
+      renderAll();
+      showToast("บันทึกข้อมูลเรียบร้อย");
 
-        if (goNext && currentPendingList.length > 0) openDrawer(currentPendingList[0]._uid);
-        else document.getElementById("drawer-backdrop").classList.add("hidden");
-      } catch (err) { alert("บันทึกไม่สำเร็จ: " + err.message); }
-      finally { btn1.disabled = false; btn2.disabled = false; }
+      if (goNext && currentPendingList.length > 0) openDrawer(currentPendingList[0]._uid);
+      else document.getElementById("drawer-backdrop").classList.add("hidden");
     }
 
+    function openConfirmModal(month, depotName, pendingCount) {
+      document.getElementById("confirm-modal-text").textContent = pendingCount > 0
+        ? `คลัง ${depotName} ยังมีรายการค้างตรวจ ${pendingCount} รายการ ต้องการยืนยันปิดยอดเดือน ${formatMonthMY(month)} เลยหรือไม่?`
+        : `ยืนยันปิดยอดประจำเดือน ${formatMonthMY(month)} ของ ${depotName} ใช่หรือไม่?`;
+      pendingConfirmAction = () => {
+        const key = `${month}_${normalizeDepot(depotName)}`;
+        confirmationsMap[key] = {
+          month, depot: depotName, status: "confirmed",
+          confirmed_by: "manager@depot.co.th", confirmed_at_text: formatNowDMY(), confirmed_at: Date.now()
+        };
+        renderAll();
+        showToast(`ปิดยอด ${depotName} เรียบร้อย`);
+      };
+      document.getElementById("confirm-modal").classList.remove("hidden");
+    }
+
+    document.getElementById("btn-confirm-cancel").addEventListener("click", () => {
+      pendingConfirmAction = null;
+      document.getElementById("confirm-modal").classList.add("hidden");
+    });
+    document.getElementById("btn-confirm-ok").addEventListener("click", () => {
+      if (pendingConfirmAction) pendingConfirmAction();
+      pendingConfirmAction = null;
+      document.getElementById("confirm-modal").classList.add("hidden");
+    });
+
+    // =========================================================
+    // 6. NAVIGATION & EVENT LISTENERS
+    // =========================================================
+    function switchTab(tabName) {
+      document.querySelectorAll(".nav-pill").forEach(b => {
+        const isAct = b.dataset.tab === tabName;
+        b.classList.toggle("bg-brand", isAct);
+        b.classList.toggle("text-white", isAct);
+        b.classList.toggle("font-semibold", isAct);
+        b.classList.toggle("text-emerald-100", !isAct);
+      });
+      ["dashboard", "verify", "matrix", "history"].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tabName);
+      });
+      renderAll();
+    }
+
+    document.querySelectorAll(".nav-pill").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+    document.getElementById("kpi-alert-card").addEventListener("click", () => switchTab("verify"));
+    document.getElementById("btn-go-history").addEventListener("click", () => switchTab("history"));
+    document.getElementById("btn-go-verify").addEventListener("click", () => switchTab("verify"));
+    document.getElementById("btn-start-check").addEventListener("click", () => {
+      if (currentPendingList.length) openDrawer(currentPendingList[0]._uid);
+      else switchTab("verify");
+    });
+
+    document.querySelectorAll(".side-filter-btn").forEach(b => b.addEventListener("click", () => {
+      verifyFilter = b.dataset.vfilter;
+      document.querySelectorAll(".side-filter-btn").forEach(x => {
+        const isAct = x === b;
+        x.classList.toggle("bg-mintSoft", isAct);
+        x.classList.toggle("border-brand", isAct);
+        x.classList.toggle("text-forest", isAct);
+        x.classList.toggle("font-semibold", isAct);
+        x.classList.toggle("bg-white", !isAct);
+        x.classList.toggle("border-emerald-100", !isAct);
+        x.classList.toggle("text-gray-700", !isAct);
+        const badge = x.querySelector("span:last-child");
+        if (badge) {
+          badge.classList.toggle("bg-brand", isAct);
+          badge.classList.toggle("bg-forest", !isAct);
+        }
+      });
+      renderAll();
+    }));
+
+    document.getElementById("btn-close-drawer").addEventListener("click", () => document.getElementById("drawer-backdrop").classList.add("hidden"));
     document.getElementById("drawer-form").addEventListener("submit", (e) => { e.preventDefault(); saveAdjustment(false); });
     document.getElementById("btn-save-next").addEventListener("click", () => saveAdjustment(true));
 
@@ -1708,34 +1289,32 @@
       renderAll();
     });
 
-    document.getElementById("over12-depot-select").addEventListener("change", () => renderOver12Section(
-      latestFilteredRecords.reduce((acc, r) => {
-        const key = `${normalizeDepot(r.depot)}__${String(r.position || "-").trim()}__${r.empId}`;
-        if (!acc[key]) acc[key] = { empId: r.empId, name: r.name, position: r.position, depot: r.depot, totalHrs: 0, over12Days: 0, maxHrs: 0, over12Uid: r._uid, avgPerDay: 0 };
-        acc[key].totalHrs += r.calc.total;
-        acc[key].avgPerDay = acc[key].totalHrs / latestPeriodDays;
-        if (r.calc.total > 12) {
-          acc[key].over12Days += 1;
-          if (r.calc.total > acc[key].maxHrs) { acc[key].maxHrs = r.calc.total; acc[key].over12Uid = r._uid; }
-        }
-        return acc;
-      }, {}) && Object.values(latestFilteredRecords.reduce((acc, r) => {
-        const key = `${normalizeDepot(r.depot)}__${String(r.position || "-").trim()}__${r.empId}`;
-        if (!acc[key]) acc[key] = { empId: r.empId, name: r.name, position: r.position, depot: r.depot, totalHrs: 0, over12Days: 0, maxHrs: 0, over12Uid: r._uid, avgPerDay: 0 };
-        acc[key].totalHrs += r.calc.total;
-        acc[key].avgPerDay = acc[key].totalHrs / latestPeriodDays;
-        if (r.calc.total > 12) {
-          acc[key].over12Days += 1;
-          if (r.calc.total > acc[key].maxHrs) { acc[key].maxHrs = r.calc.total; acc[key].over12Uid = r._uid; }
-        }
-        return acc;
-      }, {}))
-    ));
-    document.getElementById("over12-pos-select").addEventListener("change", () => document.getElementById("over12-depot-select").dispatchEvent(new Event("change")));
+    document.getElementById("filter-date-start").addEventListener("change", renderAll);
+    document.getElementById("filter-date-end").addEventListener("change", renderAll);
 
-    document.getElementById("filter-date-start").addEventListener("change", () => loadAllData(false));
-    document.getElementById("filter-date-end").addEventListener("change", () => loadAllData(false));
-    document.getElementById("btn-refresh").addEventListener("click", () => loadAllData(true));
+    document.getElementById("btn-reset-demo").addEventListener("click", () => {
+      buildSampleData();
+      selectedDepots.clear();
+      selectedPositions.clear();
+      searchInput.value = "";
+      clearBtn.classList.add("hidden");
+      document.getElementById("filter-date-start").value = "2026-12-01";
+      document.getElementById("filter-date-end").value = "2026-12-15";
+      renderMultiSelect("ms-depot-btn", "ms-depot-menu", ALL_DEPOTS, selectedDepots, "ทุกคลัง", renderAll);
+      renderMultiSelect("ms-pos-btn", "ms-pos-menu", availablePositions, selectedPositions, "ทุกตำแหน่ง", renderAll);
+      renderAll();
+      showToast("รีเซ็ตข้อมูลตัวอย่างเรียบร้อย");
+    });
+
+    // =========================================================
+    // 7. INITIALIZATION
+    // =========================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      buildSampleData();
+      renderMultiSelect("ms-depot-btn", "ms-depot-menu", ALL_DEPOTS, selectedDepots, "ทุกคลัง", renderAll);
+      renderMultiSelect("ms-pos-btn", "ms-pos-menu", availablePositions, selectedPositions, "ทุกตำแหน่ง", renderAll);
+      renderAll();
+    });
   </script>
 </body>
 </html>
