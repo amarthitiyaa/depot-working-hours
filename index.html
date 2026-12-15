@@ -537,6 +537,7 @@
                   <th class="text-left py-3.5 px-4">เดือน</th>
                   <th class="text-left py-3.5 px-4">ผู้ยืนยัน</th>
                   <th class="text-left py-3.5 px-4">สถานะ</th>
+                  <th class="text-center py-3.5 px-4">จัดการ</th>
                 </tr>
               </thead>
               <tbody id="history-depot-tbody" class="divide-y divide-slate-100"></tbody>
@@ -1913,7 +1914,10 @@
         uidMap[`${r.empId}_${r.date}`] = r._uid;
       });
 
-      const depotLogs = Object.values(confirmationsMap).filter(c => {
+      const canCloseMonth = Boolean(userProfile.permissions.can_close_month);
+      const canEditAdj = canUserEditDrawer();
+
+      const depotLogs = Object.entries(confirmationsMap).map(([id, c]) => ({ id, ...c })).filter(c => {
         const nd = normalizeDepot(c.depot);
         if (!userProfile.hasAllDepots && !allowedNorms.includes(nd)) return false;
         if (selectedNorms.length > 0 && !selectedNorms.includes(nd)) return false;
@@ -1921,9 +1925,32 @@
       }).sort((a, b) => getMillis(b.confirmed_at) - getMillis(a.confirmed_at));
 
       document.getElementById("history-depot-count").textContent = `${depotLogs.length} คลัง`;
-      document.getElementById("history-depot-tbody").innerHTML = !depotLogs.length
-        ? `<tr><td colspan="5" class="text-center py-7 text-slate-400">ยังไม่มีประวัติ</td></tr>`
-        : depotLogs.map(c => `<tr><td class="py-3.5 px-4 font-semibold">${formatFirestoreTime(c.confirmed_at, c.confirmed_at_text)}</td><td class="py-3.5 px-4">${c.depot}</td><td class="py-3.5 px-4">${formatMonthMY(c.month)}</td><td class="py-3.5 px-4">${c.confirmed_by || "-"}</td><td class="py-3.5 px-4 text-emerald-600 font-semibold">ยืนยันแล้ว</td></tr>`).join("");
+      const depotTbody = document.getElementById("history-depot-tbody");
+      depotTbody.innerHTML = !depotLogs.length
+        ? `<tr><td colspan="6" class="text-center py-7 text-slate-400">ยังไม่มีประวัติ</td></tr>`
+        : depotLogs.map(c => `
+            <tr>
+              <td class="py-3.5 px-4 font-semibold">${formatFirestoreTime(c.confirmed_at, c.confirmed_at_text)}</td>
+              <td class="py-3.5 px-4">${c.depot}</td>
+              <td class="py-3.5 px-4">${formatMonthMY(c.month)}</td>
+              <td class="py-3.5 px-4">${c.confirmed_by || "-"}</td>
+              <td class="py-3.5 px-4 text-emerald-600 font-semibold">ยืนยันแล้ว</td>
+              <td class="py-3.5 px-4 text-center">
+                ${canCloseMonth ? `<button type="button" class="btn-revert-depot h-8 px-3 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold cursor-pointer transition" data-id="${escapeAttr(c.id)}" data-depot="${escapeAttr(c.depot)}" data-month="${escapeAttr(c.month)}">ยกเลิกปิดยอด</button>` : "-"}
+              </td>
+            </tr>
+          `).join("");
+
+      depotTbody.querySelectorAll(".btn-revert-depot").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const { id, depot, month } = btn.dataset;
+          openConfirmModal(
+            "ยืนยันยกเลิกการปิดยอด",
+            `ต้องการยกเลิกการปิดยอดประจำเดือน ${formatMonthMY(month)} ของ ${depot} ใช่หรือไม่?`,
+            () => revertDepotConfirm(id, depot)
+          );
+        });
+      });
 
       const adjLogs = Object.entries(adjustmentsMap).map(([id, a]) => {
         const info = empInfo[a.emp_id] || {};
@@ -1963,11 +1990,51 @@
               <td class="py-3.5 px-4 font-semibold tabular-nums">${a.in_time} – ${a.out_time} ${splitBadge}</td>
               <td class="py-3.5 px-4">${a.note || "-"}</td>
               <td class="py-3.5 px-4 text-xs text-slate-500">${a.updated_by || "-"}</td>
-              <td class="py-3.5 px-4 text-center">${a.uid ? `<button type="button" class="btn-open-hist h-8 px-3.5 rounded-lg border border-slate-200 bg-white hover:border-emerald-600 hover:text-emerald-700 text-xs font-semibold cursor-pointer" data-uid="${a.uid}">ดู / แก้ไข</button>` : "-"}</td>
+              <td class="py-3.5 px-4 text-center whitespace-nowrap">
+                <div class="inline-flex items-center gap-1.5">
+                  ${a.uid ? `<button type="button" class="btn-open-hist h-8 px-3 rounded-lg border border-slate-200 bg-white hover:border-emerald-600 hover:text-emerald-700 text-xs font-semibold cursor-pointer transition" data-uid="${a.uid}">ดู / แก้ไข</button>` : ""}
+                  ${canEditAdj ? `<button type="button" class="btn-revert-adj h-8 px-3 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold cursor-pointer transition" data-id="${escapeAttr(a.id)}" data-name="${escapeAttr(a.emp_id + ' ' + a.empName)}" data-date="${escapeAttr(a.date)}">คืนค่าเดิม</button>` : ""}
+                  ${!a.uid && !canEditAdj ? "-" : ""}
+                </div>
+              </td>
             </tr>`;
           }).join("");
 
       adjTbody.querySelectorAll(".btn-open-hist").forEach(b => b.addEventListener("click", () => openDrawer(b.dataset.uid)));
+      adjTbody.querySelectorAll(".btn-revert-adj").forEach(b => {
+        b.addEventListener("click", () => {
+          const { id, name, date } = b.dataset;
+          openConfirmModal(
+            "ยืนยันยกเลิกการแก้ไขและคืนค่าเดิม",
+            `ต้องการยกเลิกการแก้ไขของ ${name} (วันที่ ${formatDateDMY(date)}) และคืนค่ากลับเป็นเวลาเดิมจากเครื่องสแกนใช่หรือไม่?`,
+            () => revertAdjustment(id, name)
+          );
+        });
+      });
+    }
+
+    async function revertAdjustment(adjId, labelName) {
+      if (!adjId || !canUserEditDrawer()) return;
+      try {
+        await deleteDoc(doc(db, "adjustments", adjId));
+        delete adjustmentsMap[adjId];
+        renderAll();
+        showToast(`คืนค่าเดิมของ ${labelName} เรียบร้อยแล้ว`);
+      } catch (err) {
+        showToast("ยกเลิกการแก้ไขไม่สำเร็จ: " + err.message);
+      }
+    }
+
+    async function revertDepotConfirm(confId, depotName) {
+      if (!confId || !userProfile.permissions.can_close_month) return;
+      try {
+        await deleteDoc(doc(db, "depot_confirmations", confId));
+        delete confirmationsMap[confId];
+        renderAll();
+        showToast(`ยกเลิกการปิดยอด ${depotName} เรียบร้อยแล้ว`);
+      } catch (err) {
+        showToast("ยกเลิกปิดยอดไม่สำเร็จ: " + err.message);
+      }
     }
 
     async function handleDepotConfirm(month, depotName, pendingCount) {
