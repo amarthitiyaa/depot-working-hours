@@ -97,7 +97,7 @@
     .role-tag { font-size: 12px; font-weight: 700; color: var(--green); background: var(--green-soft); padding: 3px 10px; border-radius: 999px; }
 
     /* Row 2: Dark Green Pill Nav + Inline Filters */
-    .nav-filter-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .nav-filter-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .forest-nav {
       display: inline-flex; align-items: center; gap: 6px; padding: 6px;
       background: var(--forest); border-radius: var(--radius-pill);
@@ -116,14 +116,52 @@
     }
     .nav-pill-count.warn { background: #ef4444; color: #fff; }
 
-    .inline-filters { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .inline-filters { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; flex: 1; }
     .filter-label { font-size: 15px; font-weight: 600; color: var(--text-secondary); }
-    .pill-select {
+
+    /* Multi-Select Dropdown */
+    .ms-wrap { position: relative; }
+    .ms-btn {
       height: 44px; padding: 0 16px; border-radius: var(--radius-pill); border: 1px solid var(--border);
-      background: #fff; font-size: 15px; font-weight: 500; color: var(--text); outline: none;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.02); cursor: pointer;
+      background: #fff; font-size: 15px; font-weight: 500; color: var(--text); cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+      white-space: nowrap; transition: all 0.15s;
     }
-    .pill-select:focus { border-color: var(--green); }
+    .ms-btn:hover, .ms-btn.has-sel { border-color: var(--green); }
+    .ms-btn.has-sel { background: var(--green-soft); color: var(--forest); font-weight: 600; }
+    .ms-menu {
+      position: absolute; top: calc(100% + 8px); left: 0; min-width: 240px; max-height: 320px;
+      overflow-y: auto; background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: 0 12px 28px rgba(15, 61, 46, 0.14); padding: 8px; z-index: 40;
+    }
+    .ms-toolbar {
+      display: flex; justify-content: space-between; padding: 4px 8px 8px;
+      border-bottom: 1px solid #f1f5f3; margin-bottom: 6px; font-size: 13px;
+    }
+    .ms-action { background: none; border: none; color: var(--green); font-weight: 600; cursor: pointer; font-size: 13px; }
+    .ms-action:hover { text-decoration: underline; }
+    .ms-option {
+      display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px;
+      cursor: pointer; font-size: 15px; color: var(--text); user-select: none;
+    }
+    .ms-option:hover { background: #f6f8f7; }
+    .ms-option input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--green); cursor: pointer; }
+
+    /* Employee Filter Pill Input */
+    .emp-filter-pill {
+      display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px;
+      border-radius: var(--radius-pill); border: 1px solid var(--border); background: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02); min-width: 220px; flex: 1; max-width: 300px;
+    }
+    .emp-filter-pill:focus-within { border-color: var(--green); }
+    .emp-filter-pill input {
+      border: none; background: transparent; font-size: 15px; color: var(--text); outline: none; width: 100%;
+    }
+    .clear-x {
+      background: none; border: none; color: var(--text-muted); font-size: 15px; cursor: pointer; padding: 0 2px;
+    }
+    .clear-x:hover { color: var(--text); }
+
     .range-group {
       display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px;
       border-radius: var(--radius-pill); border: 1px solid var(--border); background: #fff;
@@ -340,10 +378,32 @@
 
       <div class="inline-filters">
         <span class="filter-label">ตัวกรอง</span>
-        <select id="filter-depot" class="pill-select"></select>
-        <select id="filter-position" class="pill-select">
-          <option value="ALL">ทุกตำแหน่ง</option>
-        </select>
+
+        <!-- Multi-Select คลัง -->
+        <div class="ms-wrap" id="ms-depot-wrap">
+          <button type="button" class="ms-btn" id="ms-depot-btn">
+            <span>ทุกคลัง</span>
+            <span>▾</span>
+          </button>
+          <div class="ms-menu hidden" id="ms-depot-menu"></div>
+        </div>
+
+        <!-- Multi-Select ตำแหน่ง -->
+        <div class="ms-wrap" id="ms-pos-wrap">
+          <button type="button" class="ms-btn" id="ms-pos-btn">
+            <span>ทุกตำแหน่ง</span>
+            <span>▾</span>
+          </button>
+          <div class="ms-menu hidden" id="ms-pos-menu"></div>
+        </div>
+
+        <!-- กรองชื่อหรือรหัสพนักงาน -->
+        <div class="emp-filter-pill">
+          <input type="text" id="filter-search" placeholder="ชื่อ หรือ รหัสพนักงาน..." />
+          <button type="button" class="clear-x hidden" id="btn-clear-search" title="ล้างคำค้นหา">✕</button>
+        </div>
+
+        <!-- ช่วงวันที่ 1 - สิ้นเดือน -->
         <div class="range-group" title="ช่วงวันที่ 1 ถึงสิ้นเดือน (ค่าเริ่มต้นคือเดือนปัจจุบัน)">
           <span style="font-size:13px; color:var(--text-muted); font-weight:600;">ช่วงวันที่</span>
           <input type="date" id="filter-date-start" class="range-date-input" />
@@ -423,7 +483,6 @@
 
         <div class="verify-split">
           <div class="verify-sidebar">
-            <input type="text" id="filter-search" class="side-search" placeholder="ค้นหารหัส หรือชื่อ..." />
             <button class="side-filter-btn active" data-vfilter="pending"><span>ต้องตรวจสอบ</span><span class="count-circle" id="cnt-pending">0</span></button>
             <button class="side-filter-btn" data-vfilter="missing_in"><span>ลืมสแกนเข้า</span><span class="count-circle" id="cnt-missing_in">0</span></button>
             <button class="side-filter-btn" data-vfilter="missing_out"><span>ลืมสแกนออก</span><span class="count-circle" id="cnt-missing_out">0</span></button>
@@ -587,11 +646,14 @@
     let activeEditContext = null, currentPendingList = [], verifyFilter = "pending";
     let lastFetchedMonthsKey = "";
 
-    // ตั้งค่าเริ่มต้น: วันที่ 1 ถึงวันสุดท้ายของเดือนปัจจุบัน
+    let availableDepots = [];
+    let selectedDepots = new Set(); // ว่าง = ทั้งหมด
+    let availablePositions = [];
+    let selectedPositions = new Set(); // ว่าง = ทั้งหมด
+
     function initCurrentMonthRange() {
       const now = new Date();
-      const y = now.getFullYear();
-      const m = now.getMonth(); // 0-indexed
+      const y = now.getFullYear(), m = now.getMonth();
       const pad = n => String(n).padStart(2, "0");
       const firstDay = `${y}-${pad(m + 1)}-01`;
       const lastDayDate = new Date(y, m + 1, 0);
@@ -603,11 +665,9 @@
 
     function getMonthsInRange(startStr, endStr) {
       if (!startStr || !endStr) return [];
-      const s = new Date(`${startStr}T00:00:00`);
-      const e = new Date(`${endStr}T00:00:00`);
+      const s = new Date(`${startStr}T00:00:00`), e = new Date(`${endStr}T00:00:00`);
       if (isNaN(s) || isNaN(e)) return [];
-      const minD = s <= e ? s : e;
-      const maxD = s <= e ? e : s;
+      const minD = s <= e ? s : e, maxD = s <= e ? e : s;
       const pad = n => String(n).padStart(2, "0");
       const months = [];
       const cur = new Date(minD.getFullYear(), minD.getMonth(), 1);
@@ -644,6 +704,83 @@
       return "-";
     };
     const getMillis = (ts) => ts?.toMillis ? ts.toMillis() : (typeof ts === "number" ? ts : 0);
+
+    // Multi-Select UI Helpers
+    function renderMultiSelect(btnId, menuId, items, selectedSet, defaultText, onChange) {
+      const btn = document.getElementById(btnId);
+      const menu = document.getElementById(menuId);
+
+      const updateLabel = () => {
+        if (selectedSet.size === 0 || selectedSet.size === items.length) {
+          btn.innerHTML = `<span>${defaultText}</span><span>▾</span>`;
+          btn.classList.remove("has-sel");
+        } else {
+          const arr = Array.from(selectedSet);
+          const label = arr.length === 1 ? arr[0] : `${arr.length} รายการ`;
+          btn.innerHTML = `<span>${label}</span><span>▾</span>`;
+          btn.classList.add("has-sel");
+        }
+      };
+
+      menu.innerHTML = `
+        <div class="ms-toolbar">
+          <button type="button" class="ms-action" data-act="all">เลือกทั้งหมด</button>
+          <button type="button" class="ms-action" data-act="clear">ล้างค่า</button>
+        </div>
+        ${items.map(item => `
+          <label class="ms-option">
+            <input type="checkbox" value="${item}" ${selectedSet.has(item) ? "checked" : ""} />
+            <span>${item}</span>
+          </label>
+        `).join("")}
+      `;
+
+      menu.querySelector('[data-act="all"]').addEventListener("click", () => {
+        selectedSet.clear();
+        items.forEach(x => selectedSet.add(x));
+        menu.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = true);
+        updateLabel();
+        onChange();
+      });
+
+      menu.querySelector('[data-act="clear"]').addEventListener("click", () => {
+        selectedSet.clear();
+        menu.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+        updateLabel();
+        onChange();
+      });
+
+      menu.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener("change", () => {
+          if (cb.checked) selectedSet.add(cb.value);
+          else selectedSet.delete(cb.value);
+          updateLabel();
+          onChange();
+        });
+      });
+
+      updateLabel();
+    }
+
+    document.getElementById("ms-depot-btn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      document.getElementById("ms-pos-menu").classList.add("hidden");
+      document.getElementById("ms-depot-menu").classList.toggle("hidden");
+    });
+
+    document.getElementById("ms-pos-btn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      document.getElementById("ms-depot-menu").classList.add("hidden");
+      document.getElementById("ms-pos-menu").classList.toggle("hidden");
+    });
+
+    document.addEventListener("click", () => {
+      document.getElementById("ms-depot-menu").classList.add("hidden");
+      document.getElementById("ms-pos-menu").classList.add("hidden");
+    });
+
+    document.getElementById("ms-depot-menu").addEventListener("click", (e) => e.stopPropagation());
+    document.getElementById("ms-pos-menu").addEventListener("click", (e) => e.stopPropagation());
 
     function calculateStrictHours(inDate, inTime, outDate, outTime, flag) {
       if (!inTime && outTime) return { total: 0, normal: 0, ot: 0, status: "missing", label: "ลืมเข้า", issueType: "missing_in", needsReview: true };
@@ -731,7 +868,7 @@
         userRoleData = roleSnap.data();
         document.getElementById("ui-user-email").textContent = email;
         document.getElementById("ui-role-badge").textContent = (userRoleData.role || "USER").toUpperCase();
-        populateDepotFilter();
+        initDepotMultiSelect();
         authScr.classList.add("hidden"); appScr.classList.remove("hidden");
         await loadAllData(true);
       } catch (err) {
@@ -739,30 +876,28 @@
       }
     });
 
-    function populateDepotFilter() {
-      const sel = document.getElementById("filter-depot");
-      sel.innerHTML = "";
+    function initDepotMultiSelect() {
       const allowed = userRoleData.depots || [];
       if (allowed.includes("ALL")) {
-        sel.innerHTML += `<option value="ALL">ทุกคลังสินค้า</option>`;
-        ALL_DEPOTS.forEach(d => sel.innerHTML += `<option value="${d}">${d}</option>`);
+        availableDepots = [...ALL_DEPOTS];
       } else {
-        allowed.forEach(d => { const l = d.startsWith("คลัง") ? d : `คลัง${d}`; sel.innerHTML += `<option value="${l}">${l}</option>`; });
+        availableDepots = allowed.map(d => d.startsWith("คลัง") ? d : `คลัง${d}`);
       }
+      selectedDepots.clear();
+      renderMultiSelect("ms-depot-btn", "ms-depot-menu", availableDepots, selectedDepots, "ทุกคลัง", renderAll);
     }
 
-    function populatePositionFilter() {
-      const posSel = document.getElementById("filter-position");
-      const prevVal = posSel.value || "ALL";
-      const positions = new Set();
+    function refreshPositionMultiSelect() {
+      const set = new Set();
       attendanceData.forEach(r => {
         const p = String(r.position || "").trim();
-        if (p && p !== "-") positions.add(p);
+        if (p && p !== "-") set.add(p);
       });
-      const sorted = Array.from(positions).sort((a, b) => a.localeCompare(b, "th"));
-      posSel.innerHTML = `<option value="ALL">ทุกตำแหน่ง</option>` + sorted.map(p => `<option value="${p}">${p}</option>`).join("");
-      if (sorted.includes(prevVal)) posSel.value = prevVal;
-      else posSel.value = "ALL";
+      availablePositions = Array.from(set).sort((a, b) => a.localeCompare(b, "th"));
+      Array.from(selectedPositions).forEach(p => {
+        if (!availablePositions.includes(p)) selectedPositions.delete(p);
+      });
+      renderMultiSelect("ms-pos-btn", "ms-pos-menu", availablePositions, selectedPositions, "ทุกตำแหน่ง", renderAll);
     }
 
     async function loadAllData(force = false) {
@@ -812,7 +947,7 @@
         });
 
         lastFetchedMonthsKey = monthsKey;
-        populatePositionFilter();
+        refreshPositionMultiSelect();
         if (lastUp) {
           document.getElementById("ui-sync-time").textContent = `ปกติ 8 ชม. + OT สูงสุด 4 ชม. • อัปเดตล่าสุด: ${formatDateTimeDMY(lastUp)}`;
         }
@@ -825,10 +960,7 @@
     }
 
     function getFilteredRecords() {
-      const selDepot = document.getElementById("filter-depot").value;
-      const selPos = document.getElementById("filter-position").value;
       const q = document.getElementById("filter-search").value.trim().toLowerCase();
-
       const rawStart = document.getElementById("filter-date-start").value;
       const rawEnd = document.getElementById("filter-date-end").value;
       const minDate = rawStart && rawEnd && rawStart > rawEnd ? rawEnd : rawStart;
@@ -836,6 +968,7 @@
 
       const allowed = (userRoleData.depots || []).map(normalizeDepot);
       const isAll = (userRoleData.depots || []).includes("ALL");
+      const activeDepotNorms = Array.from(selectedDepots).map(normalizeDepot);
 
       return attendanceData.filter(r => {
         if (minDate && r.date < minDate) return false;
@@ -843,12 +976,12 @@
 
         const normD = normalizeDepot(r.depot);
         if (!isAll && !allowed.includes(normD)) return false;
-        if (selDepot !== "ALL" && normD !== normalizeDepot(selDepot)) return false;
+        if (activeDepotNorms.length > 0 && !activeDepotNorms.includes(normD)) return false;
 
         const posVal = String(r.position || "").trim();
-        if (selPos !== "ALL" && posVal !== selPos) return false;
+        if (selectedPositions.size > 0 && !selectedPositions.has(posVal)) return false;
 
-        if (q && !`${r.empId} ${r.name} ${r.position} ${r.depot}`.toLowerCase().includes(q)) return false;
+        if (q && !`${r.empId} ${r.name}`.toLowerCase().includes(q)) return false;
         return true;
       }).map(r => {
         const adj = adjustmentsMap[`${r.empId}_${r.date}`];
@@ -861,11 +994,9 @@
     }
 
     function renderAll() {
-      const selDepot = document.getElementById("filter-depot").value;
-      const selPos = document.getElementById("filter-position").value;
-      const depotLabel = selDepot === "ALL" ? "ทุกคลัง" : selDepot;
-      const posLabel = selPos === "ALL" ? "" : ` • ${selPos}`;
-      document.getElementById("ui-depot-badge").textContent = `${depotLabel}${posLabel}`;
+      const depotTxt = selectedDepots.size === 0 ? "ทุกคลัง" : (selectedDepots.size === 1 ? Array.from(selectedDepots)[0] : `${selectedDepots.size} คลัง`);
+      const posTxt = selectedPositions.size === 0 ? "" : ` • ${selectedPositions.size === 1 ? Array.from(selectedPositions)[0] : `${selectedPositions.size} ตำแหน่ง`}`;
+      document.getElementById("ui-depot-badge").textContent = `${depotTxt}${posTxt}`;
 
       const startStr = document.getElementById("filter-date-start").value;
       const endStr = document.getElementById("filter-date-end").value;
@@ -963,7 +1094,6 @@
     }
 
     function renderVerificationPage(records) {
-      const selDepot = document.getElementById("filter-depot").value;
       const startStr = document.getElementById("filter-date-start").value;
       const endStr = document.getElementById("filter-date-end").value;
       const rangeLabel = `${formatDateDMY(startStr)} – ${formatDateDMY(endStr)}`;
@@ -980,10 +1110,11 @@
       document.getElementById("cnt-over_12").textContent = currentPendingList.filter(r => r.calc.issueType === "over_12").length;
       document.getElementById("cnt-confirmed").textContent = confirmedItems.length;
 
-      if (selDepot === "ALL") {
+      if (selectedDepots.size !== 1) {
+        const titleD = selectedDepots.size === 0 ? "ทุกคลัง" : `${selectedDepots.size} คลังที่เลือก`;
         signoffEl.innerHTML = `
           <div class="section-head" style="margin-bottom:12px;">
-            <div class="section-title">สถานะปิดยอดเดือน ${formatMonthMY(activeMonth)} (${rangeLabel})</div>
+            <div class="section-title">สถานะปิดยอด ${titleD} (${rangeLabel})</div>
             <span style="font-size:16px; font-weight:700; color:var(--green);">${Object.keys(confirmationsMap).length} / ${ALL_DEPOTS.length} คลัง</span>
           </div>
           <div class="depot-grid">${ALL_DEPOTS.map(d => {
@@ -991,17 +1122,18 @@
             return `<div class="depot-item ${c ? 'done' : ''}"><div style="display:flex; justify-content:space-between;"><b>${d}</b><span class="${c ? 'st-text-ok' : ''}" style="font-size:14px;">${c ? 'ยืนยันแล้ว' : 'รอยืนยัน'}</span></div><div style="color:var(--text-muted); font-size:13px; margin-top:2px;">${c ? c.confirmed_by : '-'}</div></div>`;
           }).join("")}</div>`;
       } else {
-        const c = confirmationsMap[`${activeMonth}_${normalizeDepot(selDepot)}`], canEdit = Boolean(userRoleData?.can_edit);
+        const onlyDepot = Array.from(selectedDepots)[0];
+        const c = confirmationsMap[`${activeMonth}_${normalizeDepot(onlyDepot)}`], canEdit = Boolean(userRoleData?.can_edit);
         signoffEl.innerHTML = `
           <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px;">
             <div>
-              <div class="section-title">${selDepot} (${rangeLabel})</div>
+              <div class="section-title">${onlyDepot} (${rangeLabel})</div>
               <div style="font-size:15px; color:var(--text-muted); margin-top:6px;">ตรวจแล้ว <b>${confirmedItems.length}/${allIssues.length}</b> • ค้าง <b style="color:var(--danger);">${currentPendingList.length}</b>${c ? ` • <span class="st-text-ok">ปิดยอดแล้วโดย ${c.confirmed_by}</span>` : ''}</div>
             </div>
             <button id="btn-confirm-depot" class="btn btn-green" ${!canEdit ? 'disabled' : ''}>${c ? 'อัปเดตปิดยอด' : 'ยืนยันปิดยอดประจำเดือน'}</button>
           </div>`;
         const b = document.getElementById("btn-confirm-depot");
-        if (b && canEdit) b.addEventListener("click", () => handleDepotConfirm(activeMonth, selDepot, currentPendingList.length));
+        if (b && canEdit) b.addEventListener("click", () => handleDepotConfirm(activeMonth, onlyDepot, currentPendingList.length));
       }
 
       let list = verifyFilter === "pending" ? currentPendingList : verifyFilter === "confirmed" ? confirmedItems : currentPendingList.filter(r => r.calc.issueType === verifyFilter);
@@ -1031,8 +1163,6 @@
     }
 
     function renderHistoryPage() {
-      const selDepot = document.getElementById("filter-depot").value;
-      const selPos = document.getElementById("filter-position").value;
       const q = document.getElementById("filter-search").value.trim().toLowerCase();
       const rawStart = document.getElementById("filter-date-start").value;
       const rawEnd = document.getElementById("filter-date-end").value;
@@ -1040,6 +1170,7 @@
       const maxDate = rawStart && rawEnd && rawStart > rawEnd ? rawStart : rawEnd;
 
       const allowed = (userRoleData.depots || []).map(normalizeDepot), isAll = (userRoleData.depots || []).includes("ALL");
+      const activeDepotNorms = Array.from(selectedDepots).map(normalizeDepot);
       const empInfo = {}, uidMap = {};
       attendanceData.forEach(r => {
         empInfo[r.empId] = { name: r.name, position: r.position };
@@ -1049,7 +1180,7 @@
       const depotLogs = Object.values(confirmationsMap).filter(c => {
         const nd = normalizeDepot(c.depot);
         if (!isAll && !allowed.includes(nd)) return false;
-        if (selDepot !== "ALL" && nd !== normalizeDepot(selDepot)) return false;
+        if (activeDepotNorms.length > 0 && !activeDepotNorms.includes(nd)) return false;
         return !q || `${c.depot} ${c.confirmed_by}`.toLowerCase().includes(q);
       }).sort((a, b) => getMillis(b.confirmed_at) - getMillis(a.confirmed_at));
 
@@ -1071,9 +1202,9 @@
         if (maxDate && a.date > maxDate) return false;
         const nd = normalizeDepot(a.depot);
         if (!isAll && !allowed.includes(nd)) return false;
-        if (selDepot !== "ALL" && nd !== normalizeDepot(selDepot)) return false;
-        if (selPos !== "ALL" && String(a.posName || "").trim() !== selPos) return false;
-        return !q || `${a.emp_id} ${a.empName} ${a.posName} ${a.depot} ${a.updated_by} ${a.note || ""}`.toLowerCase().includes(q);
+        if (activeDepotNorms.length > 0 && !activeDepotNorms.includes(nd)) return false;
+        if (selectedPositions.size > 0 && !selectedPositions.has(String(a.posName || "").trim())) return false;
+        return !q || `${a.emp_id} ${a.empName}`.toLowerCase().includes(q);
       }).sort((a, b) => getMillis(b.updated_at) - getMillis(a.updated_at));
 
       const hb = document.getElementById("tab-history-badge");
@@ -1184,11 +1315,20 @@
     document.getElementById("drawer-form").addEventListener("submit", (e) => { e.preventDefault(); saveAdjustment(false); });
     document.getElementById("btn-save-next").addEventListener("click", () => saveAdjustment(true));
 
+    const searchInput = document.getElementById("filter-search");
+    const clearBtn = document.getElementById("btn-clear-search");
+    searchInput.addEventListener("input", () => {
+      clearBtn.classList.toggle("hidden", !searchInput.value.trim());
+      renderAll();
+    });
+    clearBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      clearBtn.classList.add("hidden");
+      renderAll();
+    });
+
     document.getElementById("filter-date-start").addEventListener("change", () => loadAllData(false));
     document.getElementById("filter-date-end").addEventListener("change", () => loadAllData(false));
-    document.getElementById("filter-depot").addEventListener("change", renderAll);
-    document.getElementById("filter-position").addEventListener("change", renderAll);
-    document.getElementById("filter-search").addEventListener("input", renderAll);
     document.getElementById("btn-refresh").addEventListener("click", () => loadAllData(true));
   </script>
 </body>
