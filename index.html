@@ -173,6 +173,17 @@
     }
     .range-sep { color: var(--text-muted); font-weight: 600; }
 
+    /* Formula Info Strip */
+    .formula-strip {
+      background: var(--mint-head); border: 1px solid #cce7d8; border-radius: 14px;
+      padding: 12px 18px; display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; font-size: 14.5px; color: var(--text-secondary);
+    }
+    .formula-pill {
+      background: #fff; border: 1px solid #b7e4c7; color: var(--forest); font-weight: 700;
+      padding: 4px 14px; border-radius: var(--radius-pill); font-size: 14px;
+    }
+
     /* Loading */
     .loading-bar {
       padding: 12px 20px; border-radius: var(--radius-pill); background: var(--green-soft); color: var(--forest);
@@ -208,6 +219,8 @@
     .kpi-card.hero .kpi-val { color: #fff; }
     .kpi-val.green { color: var(--green); }
     .kpi-val.danger { color: var(--danger); }
+    .kpi-sub { font-size: 12.5px; color: var(--text-muted); margin-top: 6px; }
+    .kpi-card.hero .kpi-sub { color: #a7f3d0; }
 
     /* Section Card */
     .section-card { padding: 24px 26px; }
@@ -425,14 +438,21 @@
           <button type="button" class="clear-x hidden" id="btn-clear-search" title="ล้างคำค้นหา">✕</button>
         </div>
 
-        <!-- ช่วงวันที่ 1 - สิ้นเดือน -->
-        <div class="range-group" title="ช่วงวันที่ 1 ถึงสิ้นเดือน (ค่าเริ่มต้นคือเดือนปัจจุบัน)">
+        <!-- ช่วงวันที่ 1 - วันปัจจุบัน/สิ้นเดือน -->
+        <div class="range-group" title="ช่วงวันที่เริ่มต้นถึงสิ้นสุด (จำนวนวันตัวหารคำนวณจากช่วงวันที่นี้)">
           <span style="font-size:13px; color:var(--text-muted); font-weight:600;">ช่วงวันที่</span>
           <input type="date" id="filter-date-start" class="range-date-input" />
           <span class="range-sep">–</span>
           <input type="date" id="filter-date-end" class="range-date-input" />
         </div>
       </div>
+    </div>
+
+    <div class="formula-strip">
+      <div>
+        <b>เกณฑ์ค่าเฉลี่ยรายกลุ่ม/รายคน:</b> ชั่วโมงทำงานสะสม ÷ จำนวนคน (แยกตามคลัง + ตำแหน่ง) ÷ จำนวนวันในช่วงที่เลือก
+      </div>
+      <div class="formula-pill" id="formula-days-pill">ตัวหาร: 15 วัน</div>
     </div>
 
     <div id="loading-bar" class="loading-bar hidden">
@@ -446,22 +466,27 @@
         <div class="kpi-card">
           <div class="kpi-top"><span class="kpi-label">จำนวนพนักงาน</span><div class="kpi-ico">คน</div></div>
           <div class="kpi-val" id="kpi-emps">0</div>
+          <div class="kpi-sub">แยกตามคลังและตำแหน่ง</div>
         </div>
         <div class="kpi-card hero">
-          <div class="kpi-top"><span class="kpi-label">ชั่วโมงทำงานรวม</span><div class="kpi-ico">ชม.</div></div>
-          <div class="kpi-val" id="kpi-total-hrs">0</div>
+          <div class="kpi-top"><span class="kpi-label">เฉลี่ยรวมตามสูตร (ชม./คน/วัน)</span><div class="kpi-ico">AVG</div></div>
+          <div class="kpi-val" id="kpi-avg-formula">0.0</div>
+          <div class="kpi-sub" id="kpi-avg-formula-sub">สะสม 0 ชม. ÷ 0 คน ÷ 0 วัน</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-top"><span class="kpi-label">เวลาปกติ (≤ 8 ชม.)</span><div class="kpi-ico">✓</div></div>
           <div class="kpi-val green" id="kpi-normal">0</div>
+          <div class="kpi-sub">ชั่วโมงปกติสะสมรวม</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-top"><span class="kpi-label">ล่วงเวลา OT (ชม.)</span><div class="kpi-ico">OT</div></div>
           <div class="kpi-val" id="kpi-ot">0</div>
+          <div class="kpi-sub">ชั่วโมง OT สะสมรวม</div>
         </div>
         <div class="kpi-card clickable" id="kpi-alert-card">
           <div class="kpi-top"><span class="kpi-label">รายการต้องตรวจสอบ</span><div class="kpi-ico" style="background:var(--danger-soft); color:var(--danger);">!</div></div>
           <div class="kpi-val danger" id="kpi-alerts">0</div>
+          <div class="kpi-sub">คลิกเพื่อไปหน้าตรวจสอบ</div>
         </div>
       </section>
 
@@ -493,7 +518,7 @@
         <div id="svg-chart-container" style="width:100%;"></div>
       </section>
 
-      <!-- ใหม่: กราฟแท่งเปรียบเทียบรายคลัง (เฉลี่ย ชม./คน/วัน แยก สิบล้อ vs เทรลเลอร์) -->
+      <!-- กราฟแท่งเปรียบเทียบรายคลัง (เฉลี่ย ชม./คน/วัน แยก สิบล้อ vs เทรลเลอร์) -->
       <section class="card section-card">
         <div class="section-head">
           <div class="section-title">ชั่วโมงทำงานเฉลี่ยต่อคนต่อวัน รายคลัง (สิบล้อ vs เทรลเลอร์)</div>
@@ -506,7 +531,7 @@
         <div id="depot-avg-chart-container" style="width:100%; overflow-x:auto;"></div>
       </section>
 
-      <!-- ใหม่: ตารางพนักงานที่ทำงานเกิน 12 ชั่วโมง/วัน (เลือกดูรายคลัง + แยกสิบล้อ/เทรลเลอร์) -->
+      <!-- ตารางพนักงานที่ทำงานเกิน 12 ชั่วโมง/วัน (เลือกดูรายคลัง + แยกสิบล้อ/เทรลเลอร์) -->
       <section class="card section-card">
         <div class="section-head">
           <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
@@ -531,8 +556,8 @@
                 <th>พนักงาน</th>
                 <th>ตำแหน่ง</th>
                 <th>คลัง</th>
-                <th style="text-align:center;">จำนวนวันที่เกิน 12 ชม.</th>
-                <th style="text-align:right;">เฉลี่ย ชม./วัน</th>
+                <th style="text-align:center;">วันที่เกิน 12 ชม.</th>
+                <th style="text-align:right;">เฉลี่ยตามสูตร</th>
                 <th style="text-align:right;">สูงสุดใน 1 วัน</th>
                 <th style="text-align:center;">จัดการ</th>
               </tr>
@@ -546,8 +571,8 @@
       <section class="avg-split">
         <div class="card section-card">
           <div class="section-head">
-            <div class="section-title">ชั่วโมงทำงานเฉลี่ย/วัน มากที่สุด (10 อันดับ)</div>
-            <span style="font-size:13px; color:var(--text-muted);">ชม./วันทำงาน</span>
+            <div class="section-title">ชั่วโมงทำงานมากที่สุด (10 อันดับ)</div>
+            <span style="font-size:13px; color:var(--text-muted);" id="top10-days-label">หารตามจำนวนวันจริง</span>
           </div>
           <div class="table-wrapper">
             <table class="clean-table">
@@ -556,6 +581,7 @@
                   <th style="width:56px;">อันดับ</th>
                   <th>พนักงาน</th>
                   <th>คลัง / ตำแหน่ง</th>
+                  <th style="text-align:right;">สะสม</th>
                   <th style="text-align:right;">เฉลี่ย/วัน</th>
                 </tr>
               </thead>
@@ -566,8 +592,8 @@
 
         <div class="card section-card">
           <div class="section-head">
-            <div class="section-title">ชั่วโมงทำงานเฉลี่ย/วัน น้อยที่สุด (10 อันดับ)</div>
-            <span style="font-size:13px; color:var(--text-muted);">ชม./วันทำงาน</span>
+            <div class="section-title">ชั่วโมงทำงานน้อยที่สุด (10 อันดับ)</div>
+            <span style="font-size:13px; color:var(--text-muted);" id="low10-days-label">หารตามจำนวนวันจริง</span>
           </div>
           <div class="table-wrapper">
             <table class="clean-table">
@@ -576,6 +602,7 @@
                   <th style="width:56px;">อันดับ</th>
                   <th>พนักงาน</th>
                   <th>คลัง / ตำแหน่ง</th>
+                  <th style="text-align:right;">สะสม</th>
                   <th style="text-align:right;">เฉลี่ย/วัน</th>
                 </tr>
               </thead>
@@ -761,23 +788,32 @@
     let activeEditContext = null, currentPendingList = [], verifyFilter = "pending";
     let lastFetchedMonthsKey = "";
     let latestFilteredRecords = [];
+    let latestPeriodDays = 1;
 
     let availableDepots = [];
     let selectedDepots = new Set();
     let availablePositions = [];
     let selectedPositions = new Set();
 
+    // ค่าเริ่มต้น: วันที่ 1 ถึงวันปัจจุบันของเดือนปัจจุบัน (เช่น วันที่ 15 -> 15 วัน)
     function initCurrentMonthRange() {
       const now = new Date();
-      const y = now.getFullYear(), m = now.getMonth();
+      const y = now.getFullYear(), m = now.getMonth(), day = now.getDate();
       const pad = n => String(n).padStart(2, "0");
       const firstDay = `${y}-${pad(m + 1)}-01`;
-      const lastDayDate = new Date(y, m + 1, 0);
-      const lastDay = `${y}-${pad(m + 1)}-${pad(lastDayDate.getDate())}`;
+      const todayStr = `${y}-${pad(m + 1)}-${pad(day)}`;
       document.getElementById("filter-date-start").value = firstDay;
-      document.getElementById("filter-date-end").value = lastDay;
+      document.getElementById("filter-date-end").value = todayStr;
     }
     initCurrentMonthRange();
+
+    function getDaysCountInRange(startStr, endStr) {
+      if (!startStr || !endStr) return 1;
+      const s = new Date(`${startStr}T00:00:00`), e = new Date(`${endStr}T00:00:00`);
+      if (isNaN(s) || isNaN(e)) return 1;
+      const minD = s <= e ? s : e, maxD = s <= e ? e : s;
+      return Math.max(1, Math.round((maxD - minD) / 86400000) + 1);
+    }
 
     function getMonthsInRange(startStr, endStr) {
       if (!startStr || !endStr) return [];
@@ -1008,7 +1044,6 @@
       selectedDepots.clear();
       renderMultiSelect("ms-depot-btn", "ms-depot-menu", availableDepots, selectedDepots, "ทุกคลัง", renderAll);
 
-      // เติมตัวเลือกคลังในส่วนตารางเกิน 12 ชม.
       const overSel = document.getElementById("over12-depot-select");
       overSel.innerHTML = `<option value="ALL">แสดงทุกคลัง</option>` + availableDepots.map(d => `<option value="${d}">${d}</option>`).join("");
     }
@@ -1120,12 +1155,17 @@
     }
 
     function renderAll() {
+      const startStr = document.getElementById("filter-date-start").value;
+      const endStr = document.getElementById("filter-date-end").value;
+      latestPeriodDays = getDaysCountInRange(startStr, endStr);
+
+      document.getElementById("formula-days-pill").textContent = `ตัวหาร: ${latestPeriodDays} วัน (${formatDateDMY(startStr)} – ${formatDateDMY(endStr)})`;
+      document.getElementById("top10-days-label").textContent = `สะสม ÷ ${latestPeriodDays} วัน`;
+      document.getElementById("low10-days-label").textContent = `สะสม ÷ ${latestPeriodDays} วัน`;
+
       const depotTxt = selectedDepots.size === 0 ? "ทุกคลัง" : (selectedDepots.size === 1 ? Array.from(selectedDepots)[0] : `${selectedDepots.size} คลัง`);
       const posTxt = selectedPositions.size === 0 ? "" : ` • ${selectedPositions.size === 1 ? Array.from(selectedPositions)[0] : `${selectedPositions.size} ตำแหน่ง`}`;
       document.getElementById("ui-depot-badge").textContent = `${depotTxt}${posTxt}`;
-
-      const startStr = document.getElementById("filter-date-start").value;
-      const endStr = document.getElementById("filter-date-end").value;
       document.getElementById("chart-section-title").textContent = `ชั่วโมงทำงานประจำวัน (${formatDateDMY(startStr)} – ${formatDateDMY(endStr)})`;
 
       const records = getFilteredRecords();
@@ -1143,32 +1183,55 @@
 
     function renderDashboard(records) {
       const empMap = {}, dailyStats = {};
-      let totalNormal = 0, totalOt = 0, confirmedCnt = 0;
+      let totalNormal = 0, totalOt = 0, totalRawHrs = 0, confirmedCnt = 0;
 
       records.forEach(r => {
-        totalNormal += r.calc.normal; totalOt += r.calc.ot;
+        totalNormal += r.calc.normal;
+        totalOt += r.calc.ot;
+        totalRawHrs += r.calc.total;
         if (r.adj) confirmedCnt++;
+
         const d = parseInt(r.date.split("-")[2], 10);
         if (!dailyStats[d]) dailyStats[d] = { normal: 0, ot: 0 };
-        dailyStats[d].normal += r.calc.normal; dailyStats[d].ot += r.calc.ot;
+        dailyStats[d].normal += r.calc.normal;
+        dailyStats[d].ot += r.calc.ot;
 
-        if (!empMap[r.empId]) {
-          empMap[r.empId] = {
+        // แยกตามคลัง + ตำแหน่ง + รหัสพนักงาน เพื่อไม่ให้นับคนซ้ำข้ามกลุ่ม
+        const groupKey = `${normalizeDepot(r.depot)}__${String(r.position || "-").trim()}__${r.empId}`;
+        if (!empMap[groupKey]) {
+          empMap[groupKey] = {
             empId: r.empId, name: r.name, position: r.position, depot: r.depot,
-            sumNorm: 0, sumOt: 0, totalHrs: 0, workDays: 0, days: {}, firstUid: r._uid
+            sumNorm: 0, sumOt: 0, totalHrs: 0, over12Days: 0, maxHrs: 0,
+            days: {}, firstUid: r._uid, over12Uid: r._uid
           };
         }
-        empMap[r.empId].sumNorm += r.calc.normal;
-        empMap[r.empId].sumOt += r.calc.ot;
-        empMap[r.empId].totalHrs += r.calc.total;
-        if (r.calc.total > 0) empMap[r.empId].workDays += 1;
-        if (!empMap[r.empId].days[d]) empMap[r.empId].days[d] = [];
-        empMap[r.empId].days[d].push(r);
+        const e = empMap[groupKey];
+        e.sumNorm += r.calc.normal;
+        e.sumOt += r.calc.ot;
+        e.totalHrs += r.calc.total;
+        if (r.calc.total > 12) {
+          e.over12Days += 1;
+          if (r.calc.total > e.maxHrs) {
+            e.maxHrs = r.calc.total;
+            e.over12Uid = r._uid;
+          }
+        }
+        if (!e.days[d]) e.days[d] = [];
+        e.days[d].push(r);
       });
 
-      const emps = Object.values(empMap).sort((a, b) => a.empId.localeCompare(b.empId));
+      const emps = Object.values(empMap).map(e => ({
+        ...e,
+        avgPerDay: e.totalHrs / latestPeriodDays
+      }));
+
+      const formulaAvgAll = (emps.length > 0 && latestPeriodDays > 0)
+        ? (totalRawHrs / (emps.length * latestPeriodDays))
+        : 0;
+
       document.getElementById("kpi-emps").textContent = emps.length.toLocaleString();
-      document.getElementById("kpi-total-hrs").textContent = (totalNormal + totalOt).toLocaleString(undefined, { maximumFractionDigits: 0 });
+      document.getElementById("kpi-avg-formula").textContent = formulaAvgAll.toFixed(1);
+      document.getElementById("kpi-avg-formula-sub").textContent = `สะสม ${totalRawHrs.toFixed(0)} ชม. ÷ ${emps.length} คน ÷ ${latestPeriodDays} วัน`;
       document.getElementById("kpi-normal").textContent = totalNormal.toLocaleString(undefined, { maximumFractionDigits: 0 });
       document.getElementById("kpi-ot").textContent = totalOt.toLocaleString(undefined, { maximumFractionDigits: 0 });
       document.getElementById("kpi-alerts").textContent = currentPendingList.length.toLocaleString();
@@ -1178,14 +1241,26 @@
       document.getElementById("mini-pending").textContent = currentPendingList.length.toLocaleString();
 
       renderSvgChart(dailyStats);
-      renderDepotAvgChart(records);
-      renderOver12Section();
+      renderDepotAvgChart(records, latestPeriodDays);
+      renderOver12Section(emps);
       renderAvgLeaderboard(emps);
-      renderMatrixTable(emps);
+
+      const matrixMap = {};
+      emps.forEach(e => {
+        if (!matrixMap[e.empId]) matrixMap[e.empId] = { ...e, days: { ...e.days } };
+        else {
+          matrixMap[e.empId].sumNorm += e.sumNorm;
+          matrixMap[e.empId].sumOt += e.sumOt;
+          Object.keys(e.days).forEach(dk => {
+            matrixMap[e.empId].days[dk] = (matrixMap[e.empId].days[dk] || []).concat(e.days[dk]);
+          });
+        }
+      });
+      renderMatrixTable(Object.values(matrixMap).sort((a, b) => a.empId.localeCompare(b.empId)));
     }
 
-    // กราฟแท่งเปรียบเทียบรายคลัง (เฉลี่ย ชม./คน/วัน แยก สิบล้อ vs เทรลเลอร์)
-    function renderDepotAvgChart(records) {
+    // กราฟแท่งเปรียบเทียบรายคลัง: ชั่วโมงสะสม ÷ จำนวนคน (แยกคลัง + ตำแหน่ง) ÷ จำนวนวัน
+    function renderDepotAvgChart(records, periodDays) {
       const container = document.getElementById("depot-avg-chart-container");
       const depotsToShow = selectedDepots.size > 0
         ? availableDepots.filter(d => selectedDepots.has(d))
@@ -1195,32 +1270,37 @@
       depotsToShow.forEach(d => {
         statsByDepot[normalizeDepot(d)] = {
           label: normalizeDepot(d),
-          truckHrs: 0, truckDays: 0,
-          trailerHrs: 0, trailerDays: 0
+          truckHrs: 0, truckEmps: new Set(),
+          trailerHrs: 0, trailerEmps: new Set()
         };
       });
 
       records.forEach(r => {
-        if (r.calc.total <= 0) return;
         const nd = normalizeDepot(r.depot);
         if (!statsByDepot[nd]) return;
         const role = classifyVehicleRole(r.position);
         if (role === "TRUCK") {
           statsByDepot[nd].truckHrs += r.calc.total;
-          statsByDepot[nd].truckDays += 1;
+          statsByDepot[nd].truckEmps.add(r.empId);
         } else if (role === "TRAILER") {
           statsByDepot[nd].trailerHrs += r.calc.total;
-          statsByDepot[nd].trailerDays += 1;
+          statsByDepot[nd].trailerEmps.add(r.empId);
         }
       });
 
-      const list = Object.values(statsByDepot).map(s => ({
-        label: s.label,
-        truckAvg: s.truckDays > 0 ? s.truckHrs / s.truckDays : 0,
-        truckDays: s.truckDays,
-        trailerAvg: s.trailerDays > 0 ? s.trailerHrs / s.trailerDays : 0,
-        trailerDays: s.trailerDays
-      }));
+      const list = Object.values(statsByDepot).map(s => {
+        const tCnt = s.truckEmps.size;
+        const trCnt = s.trailerEmps.size;
+        return {
+          label: s.label,
+          truckAvg: (tCnt > 0 && periodDays > 0) ? (s.truckHrs / (tCnt * periodDays)) : 0,
+          truckHrs: s.truckHrs,
+          truckCnt: tCnt,
+          trailerAvg: (trCnt > 0 && periodDays > 0) ? (s.trailerHrs / (trCnt * periodDays)) : 0,
+          trailerHrs: s.trailerHrs,
+          trailerCnt: trCnt
+        };
+      });
 
       if (!list.length) {
         container.innerHTML = `<div style="padding:28px; text-align:center; color:var(--text-muted);">ไม่มีข้อมูลรายคลัง</div>`;
@@ -1228,15 +1308,14 @@
       }
 
       const maxVal = Math.max(15, ...list.map(x => Math.max(x.truckAvg, x.trailerAvg) + 2));
-      const viewW = Math.max(960, list.length * 145);
-      const height = 270, padT = 30, padB = 42, padL = 44, padR = 20;
+      const viewW = Math.max(1040, list.length * 150);
+      const height = 275, padT = 30, padB = 44, padL = 44, padR = 20;
       const plotW = viewW - padL - padR;
       const plotH = height - padT - padB;
       const groupW = plotW / list.length;
-      const barW = Math.min(34, groupW * 0.28);
+      const barW = Math.min(36, groupW * 0.28);
       const barGap = 8;
 
-      // เส้นประเกณฑ์ 12 ชม./วัน (ปกติ 8 + OT 4)
       const y12 = padT + plotH - (12 / maxVal) * plotH;
       const y8 = padT + plotH - (8 / maxVal) * plotH;
 
@@ -1264,12 +1343,12 @@
 
         barsHtml += `
           <rect x="${xTruck}" y="${yTruck}" width="${barW}" height="${hTruck}" rx="5" fill="${truckColor}">
-            <title>${item.label} • สิบล้อ: เฉลี่ย ${item.truckAvg.toFixed(1)} ชม./คน/วัน (${item.truckDays} คน-วัน)</title>
+            <title>${item.label} • สิบล้อ: ${item.truckAvg.toFixed(1)} ชม./คน/วัน (${item.truckHrs.toFixed(1)} ชม. ÷ ${item.truckCnt} คน ÷ ${periodDays} วัน)</title>
           </rect>
           ${item.truckAvg > 0 ? `<text x="${xTruck + barW / 2}" y="${yTruck - 6}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${truckColor}">${item.truckAvg.toFixed(1)}</text>` : ""}
 
           <rect x="${xTrailer}" y="${yTrailer}" width="${barW}" height="${hTrailer}" rx="5" fill="${trailerColor}">
-            <title>${item.label} • เทรลเลอร์: เฉลี่ย ${item.trailerAvg.toFixed(1)} ชม./คน/วัน (${item.trailerDays} คน-วัน)</title>
+            <title>${item.label} • เทรลเลอร์: ${item.trailerAvg.toFixed(1)} ชม./คน/วัน (${item.trailerHrs.toFixed(1)} ชม. ÷ ${item.trailerCnt} คน ÷ ${periodDays} วัน)</title>
           </rect>
           ${item.trailerAvg > 0 ? `<text x="${xTrailer + barW / 2}" y="${yTrailer - 6}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${trailerColor}">${item.trailerAvg.toFixed(1)}</text>` : ""}
 
@@ -1280,61 +1359,37 @@
       container.innerHTML = `<svg width="100%" height="${height}" viewBox="0 0 ${viewW} ${height}" preserveAspectRatio="xMidYMid meet" style="display:block;">${gridHtml}${barsHtml}</svg>`;
     }
 
-    // ตารางพนักงานที่ทำงานเกิน 12 ชม./วัน (กรองรายคลัง + แยกสิบล้อ/เทรลเลอร์)
-    function renderOver12Section() {
+    function renderOver12Section(emps) {
       const depotFilter = document.getElementById("over12-depot-select").value;
       const posFilter = document.getElementById("over12-pos-select").value;
       const tbody = document.getElementById("over12-emp-tbody");
       const badge = document.getElementById("over12-emp-count");
 
-      const empAgg = {};
-      latestFilteredRecords.forEach(r => {
-        if (depotFilter !== "ALL" && normalizeDepot(r.depot) !== normalizeDepot(depotFilter)) return;
-        const role = classifyVehicleRole(r.position);
-        if (posFilter === "TRUCK" && role !== "TRUCK") return;
-        if (posFilter === "TRAILER" && role !== "TRAILER") return;
+      const list = emps.filter(e => {
+        if (e.over12Days <= 0) return false;
+        if (depotFilter !== "ALL" && normalizeDepot(e.depot) !== normalizeDepot(depotFilter)) return false;
+        const role = classifyVehicleRole(e.position);
+        if (posFilter === "TRUCK" && role !== "TRUCK") return false;
+        if (posFilter === "TRAILER" && role !== "TRAILER") return false;
+        return true;
+      }).sort((a, b) => b.over12Days - a.over12Days || b.maxHrs - a.maxHrs);
 
-        if (!empAgg[r.empId]) {
-          empAgg[r.empId] = {
-            empId: r.empId, name: r.name, position: r.position, depot: r.depot,
-            totalHrs: 0, workDays: 0, over12Days: 0, maxHrs: 0, targetUid: r._uid
-          };
-        }
-        const e = empAgg[r.empId];
-        if (r.calc.total > 0) {
-          e.totalHrs += r.calc.total;
-          e.workDays += 1;
-        }
-        if (r.calc.total > 12) {
-          e.over12Days += 1;
-          if (r.calc.total > e.maxHrs) {
-            e.maxHrs = r.calc.total;
-            e.targetUid = r._uid; // ชี้ไปยังวันที่ทำงานนานที่สุด
-          }
-        }
-      });
+      badge.textContent = `${list.length} คน`;
 
-      const overList = Object.values(empAgg)
-        .filter(e => e.over12Days > 0)
-        .map(e => ({ ...e, avgPerDay: e.workDays > 0 ? e.totalHrs / e.workDays : 0 }))
-        .sort((a, b) => b.over12Days - a.over12Days || b.maxHrs - a.maxHrs);
-
-      badge.textContent = `${overList.length} คน`;
-
-      if (!overList.length) {
+      if (!list.length) {
         tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:28px; color:var(--text-muted);">ไม่พบพนักงานที่ทำงานเกิน 12 ชั่วโมง/วัน ตามเงื่อนไขที่เลือก</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = overList.map(e => `
-        <tr class="clickable" data-uid="${e.targetUid}">
+      tbody.innerHTML = list.map(e => `
+        <tr class="clickable" data-uid="${e.over12Uid}">
           <td><b>${e.name}</b><br><small style="color:var(--text-muted); font-size:13px;">${e.empId}</small></td>
           <td style="white-space:nowrap;">${e.position || "-"}</td>
           <td>${normalizeDepot(e.depot)}</td>
-          <td style="text-align:center;"><span class="st-text-danger">${e.over12Days} วัน</span> <small style="color:var(--text-muted);">/ ${e.workDays} วัน</small></td>
-          <td style="text-align:right;"><b style="color:${e.avgPerDay > 12 ? 'var(--danger)' : 'var(--text)'};">${e.avgPerDay.toFixed(1)} ชม.</b></td>
+          <td style="text-align:center;"><span class="st-text-danger">${e.over12Days} วัน</span></td>
+          <td style="text-align:right;"><b>${e.avgPerDay.toFixed(1)} ชม.</b></td>
           <td style="text-align:right;"><b class="st-text-danger">${e.maxHrs.toFixed(1)} ชม.</b></td>
-          <td style="text-align:center;"><button class="tbl-btn">ดูวันสูงสุด</button></td>
+          <td style="text-align:center;"><button class="tbl-btn">ตรวจวันสูงสุด</button></td>
         </tr>
       `).join("");
 
@@ -1347,23 +1402,20 @@
       const topBody = document.getElementById("top-avg-tbody");
       const lowBody = document.getElementById("low-avg-tbody");
 
-      const validEmps = emps
-        .filter(e => e.workDays > 0)
-        .map(e => ({ ...e, avgPerDay: e.totalHrs / e.workDays }));
-
-      const top10 = [...validEmps].sort((a, b) => b.avgPerDay - a.avgPerDay || a.empId.localeCompare(b.empId)).slice(0, 10);
-      const low10 = [...validEmps].sort((a, b) => a.avgPerDay - b.avgPerDay || a.empId.localeCompare(b.empId)).slice(0, 10);
+      const top10 = [...emps].sort((a, b) => b.avgPerDay - a.avgPerDay || b.totalHrs - a.totalHrs).slice(0, 10);
+      const low10 = [...emps].sort((a, b) => a.avgPerDay - b.avgPerDay || a.totalHrs - b.totalHrs).slice(0, 10);
 
       const renderRows = (list, isLow) => {
         if (!list.length) {
-          return `<tr><td colspan="4" style="text-align:center; padding:28px; color:var(--text-muted);">ไม่มีข้อมูลชั่วโมงทำงาน</td></tr>`;
+          return `<tr><td colspan="5" style="text-align:center; padding:28px; color:var(--text-muted);">ไม่มีข้อมูลพนักงาน</td></tr>`;
         }
         return list.map((emp, idx) => `
           <tr class="clickable" data-uid="${emp.firstUid}">
             <td><span class="rank-badge ${isLow ? 'low' : ''}">${idx + 1}</span></td>
             <td><b>${emp.name}</b><br><small style="color:var(--text-muted); font-size:13px;">${emp.empId}</small></td>
-            <td><span style="font-size:14px;">${normalizeDepot(emp.depot)}</span><br><small style="color:var(--text-muted); font-size:12.5px;">${emp.position || "-"} • ${emp.workDays} วัน</small></td>
-            <td style="text-align:right;"><span class="${isLow ? 'avg-val-lo' : 'avg-val-hi'}">${emp.avgPerDay.toFixed(1)} ชม.</span></td>
+            <td><span style="font-size:14px;">${normalizeDepot(emp.depot)}</span><br><small style="color:var(--text-muted); font-size:12.5px;">${emp.position || "-"}</small></td>
+            <td style="text-align:right; white-space:nowrap;"><b>${emp.totalHrs.toFixed(1)}</b> <small style="color:var(--text-muted);">ชม.</small></td>
+            <td style="text-align:right; white-space:nowrap;"><span class="${isLow ? 'avg-val-lo' : 'avg-val-hi'}">${emp.avgPerDay.toFixed(1)}</span></td>
           </tr>
         `).join("");
       };
@@ -1656,8 +1708,30 @@
       renderAll();
     });
 
-    document.getElementById("over12-depot-select").addEventListener("change", renderOver12Section);
-    document.getElementById("over12-pos-select").addEventListener("change", renderOver12Section);
+    document.getElementById("over12-depot-select").addEventListener("change", () => renderOver12Section(
+      latestFilteredRecords.reduce((acc, r) => {
+        const key = `${normalizeDepot(r.depot)}__${String(r.position || "-").trim()}__${r.empId}`;
+        if (!acc[key]) acc[key] = { empId: r.empId, name: r.name, position: r.position, depot: r.depot, totalHrs: 0, over12Days: 0, maxHrs: 0, over12Uid: r._uid, avgPerDay: 0 };
+        acc[key].totalHrs += r.calc.total;
+        acc[key].avgPerDay = acc[key].totalHrs / latestPeriodDays;
+        if (r.calc.total > 12) {
+          acc[key].over12Days += 1;
+          if (r.calc.total > acc[key].maxHrs) { acc[key].maxHrs = r.calc.total; acc[key].over12Uid = r._uid; }
+        }
+        return acc;
+      }, {}) && Object.values(latestFilteredRecords.reduce((acc, r) => {
+        const key = `${normalizeDepot(r.depot)}__${String(r.position || "-").trim()}__${r.empId}`;
+        if (!acc[key]) acc[key] = { empId: r.empId, name: r.name, position: r.position, depot: r.depot, totalHrs: 0, over12Days: 0, maxHrs: 0, over12Uid: r._uid, avgPerDay: 0 };
+        acc[key].totalHrs += r.calc.total;
+        acc[key].avgPerDay = acc[key].totalHrs / latestPeriodDays;
+        if (r.calc.total > 12) {
+          acc[key].over12Days += 1;
+          if (r.calc.total > acc[key].maxHrs) { acc[key].maxHrs = r.calc.total; acc[key].over12Uid = r._uid; }
+        }
+        return acc;
+      }, {}))
+    ));
+    document.getElementById("over12-pos-select").addEventListener("change", () => document.getElementById("over12-depot-select").dispatchEvent(new Event("change")));
 
     document.getElementById("filter-date-start").addEventListener("change", () => loadAllData(false));
     document.getElementById("filter-date-end").addEventListener("change", () => loadAllData(false));
