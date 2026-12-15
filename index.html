@@ -609,12 +609,15 @@
 
               <!-- Preset บทบาทสำเร็จรูป -->
               <div class="flex flex-col gap-1.5">
-                <label class="text-xs font-semibold text-slate-700">บทบาทหลัก (เลือกเพื่อตั้งค่าเริ่มต้น แล้วปรับแต่งติ๊กเพิ่ม/ลดด้านล่างได้)</label>
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <label class="text-xs font-semibold text-slate-700">บทบาทหลัก (เลือกเพื่อตั้งค่าเริ่มต้น แล้วปรับแต่งติ๊กเพิ่ม/ลดด้านล่างได้)</label>
+                  <span id="rf-role-active-badge" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">กำลังเลือก: เจ้าหน้าที่คลัง</span>
+                </div>
                 <div class="grid grid-cols-2 gap-2">
-                  <button type="button" class="preset-btn h-9 rounded-xl border border-slate-200 bg-white hover:border-emerald-600 text-xs font-semibold text-slate-700 cursor-pointer" data-preset="depot">เจ้าหน้าที่คลัง</button>
-                  <button type="button" class="preset-btn h-9 rounded-xl border border-slate-200 bg-white hover:border-indigo-600 text-xs font-semibold text-indigo-700 cursor-pointer" data-preset="officer">เจ้าหน้าที่ค่าเที่ยว</button>
-                  <button type="button" class="preset-btn h-9 rounded-xl border border-slate-200 bg-white hover:border-slate-500 text-xs font-semibold text-slate-600 cursor-pointer" data-preset="viewer">ผู้บริหาร (ดูอย่างเดียว)</button>
-                  <button type="button" class="preset-btn h-9 rounded-xl border border-slate-200 bg-white hover:border-forest text-xs font-semibold text-forest cursor-pointer" data-preset="admin">ผู้ดูแลระบบ (Admin)</button>
+                  <button type="button" class="preset-btn h-10 px-3 rounded-xl border-2 border-slate-200 bg-white hover:border-emerald-600 text-xs font-semibold text-slate-700 cursor-pointer transition inline-flex items-center justify-center gap-1.5" data-preset="depot" data-label="เจ้าหน้าที่คลัง">เจ้าหน้าที่คลัง</button>
+                  <button type="button" class="preset-btn h-10 px-3 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-600 text-xs font-semibold text-indigo-700 cursor-pointer transition inline-flex items-center justify-center gap-1.5" data-preset="officer" data-label="เจ้าหน้าที่ค่าเที่ยว">เจ้าหน้าที่ค่าเที่ยว</button>
+                  <button type="button" class="preset-btn h-10 px-3 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-500 text-xs font-semibold text-slate-600 cursor-pointer transition inline-flex items-center justify-center gap-1.5" data-preset="viewer" data-label="ผู้บริหาร (ดูอย่างเดียว)">ผู้บริหาร (ดูอย่างเดียว)</button>
+                  <button type="button" class="preset-btn h-10 px-3 rounded-xl border-2 border-slate-200 bg-white hover:border-forest text-xs font-semibold text-forest cursor-pointer transition inline-flex items-center justify-center gap-1.5" data-preset="admin" data-label="ผู้ดูแลระบบ (Admin)">ผู้ดูแลระบบ (Admin)</button>
                 </div>
                 <input type="hidden" id="rf-role-key" value="depot" />
               </div>
@@ -665,7 +668,7 @@
                   </label>
                 </div>
               </div>
-
+              <div id="rf-success" class="hidden p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold"></div>
               <div id="rf-error" class="hidden p-2.5 rounded-xl bg-rose-50 text-rose-600 text-xs font-medium"></div>
 
               <div class="flex items-center gap-2 pt-1">
@@ -2144,6 +2147,49 @@
     // =========================================================
     // 9. ADMIN: ROLE & PERMISSION MANAGER (FIRESTORE user_roles)
     // =========================================================
+    const ROLE_PRESET_STYLES = {
+      depot: { label: "เจ้าหน้าที่คลัง", active: ["bg-emerald-600", "border-emerald-600", "text-white", "shadow-sm"], badge: "bg-emerald-100 text-emerald-800" },
+      officer: { label: "เจ้าหน้าที่ค่าเที่ยว", active: ["bg-indigo-600", "border-indigo-600", "text-white", "shadow-sm"], badge: "bg-indigo-100 text-indigo-800" },
+      viewer: { label: "ผู้บริหาร (ดูอย่างเดียว)", active: ["bg-slate-700", "border-slate-700", "text-white", "shadow-sm"], badge: "bg-slate-200 text-slate-800" },
+      admin: { label: "ผู้ดูแลระบบ (Admin)", active: ["bg-forest", "border-forest", "text-white", "shadow-sm"], badge: "bg-emerald-900 text-white" }
+    };
+
+    function updatePresetButtonsUI(activeKey) {
+      const normalizedKey = ROLE_PRESET_STYLES[activeKey] ? activeKey : "depot";
+      const badgeEl = document.getElementById("rf-role-active-badge");
+      if (badgeEl) {
+        const meta = ROLE_PRESET_STYLES[normalizedKey];
+        badgeEl.textContent = `กำลังเลือก: ${meta.label}`;
+        badgeEl.className = `px-2.5 py-0.5 rounded-full text-[11px] font-bold ${meta.badge}`;
+      }
+
+      document.querySelectorAll(".preset-btn").forEach(btn => {
+        const key = btn.dataset.preset;
+        const baseLabel = btn.dataset.label || btn.textContent.replace(/^✓\s*/, "");
+        const isAct = key === normalizedKey;
+
+        // ล้างคลาส active เดิมทั้งหมดก่อน
+        btn.classList.remove(
+          "bg-emerald-600", "border-emerald-600", "bg-indigo-600", "border-indigo-600",
+          "bg-slate-700", "border-slate-700", "bg-forest", "border-forest",
+          "text-white", "shadow-sm", "bg-white", "border-slate-200",
+          "text-slate-700", "text-indigo-700", "text-slate-600", "text-forest"
+        );
+
+        if (isAct) {
+          btn.classList.add(...ROLE_PRESET_STYLES[key].active);
+          btn.innerHTML = `<span>✓</span><span>${baseLabel}</span>`;
+        } else {
+          btn.classList.add("bg-white", "border-slate-200");
+          if (key === "officer") btn.classList.add("text-indigo-700");
+          else if (key === "viewer") btn.classList.add("text-slate-600");
+          else if (key === "admin") btn.classList.add("text-forest");
+          else btn.classList.add("text-slate-700");
+          btn.textContent = baseLabel;
+        }
+      });
+    }
+
     function initRoleFormDepotsGrid() {
       const grid = document.getElementById("rf-depots-grid");
       grid.innerHTML = ALL_DEPOTS.map(d => `
@@ -2165,6 +2211,7 @@
 
     function applyRolePreset(presetKey) {
       document.getElementById("rf-role-key").value = presetKey;
+      updatePresetButtonsUI(presetKey);
       const allCb = document.getElementById("rf-depot-all");
       const depotCbs = document.querySelectorAll(".rf-depot-cb");
       const tabCbs = document.querySelectorAll(".rf-tab-cb");
@@ -2206,6 +2253,7 @@
         document.getElementById("rf-perm-roles").checked = false;
       }
     }
+    applyRolePreset("depot");
 
     document.querySelectorAll(".preset-btn").forEach(btn => {
       btn.addEventListener("click", () => applyRolePreset(btn.dataset.preset));
@@ -2217,6 +2265,7 @@
       document.getElementById("rf-email").disabled = false;
       document.getElementById("btn-delete-role").classList.add("hidden");
       document.getElementById("rf-error").classList.add("hidden");
+      document.getElementById("rf-success").classList.add("hidden");
       applyRolePreset("depot");
     }
 
@@ -2287,9 +2336,9 @@
       document.getElementById("rf-email").value = email;
       document.getElementById("rf-email").disabled = true;
       document.getElementById("rf-role-key").value = n.role;
+      updatePresetButtonsUI(n.role === "allowance" ? "officer" : n.role);
       document.getElementById("rf-error").classList.add("hidden");
-
-      const allCb = document.getElementById("rf-depot-all");
+      document.getElementById("rf-success").classList.add("hidden");
       const depotCbs = document.querySelectorAll(".rf-depot-cb");
       allCb.checked = n.hasAllDepots;
       depotCbs.forEach(cb => {
@@ -2316,6 +2365,8 @@
 
       const email = document.getElementById("rf-email").value.trim().toLowerCase();
       const errBox = document.getElementById("rf-error");
+      const okBox = document.getElementById("rf-success");
+      okBox.classList.add("hidden");
       if (!email) {
         errBox.textContent = "กรุณาระบุอีเมลให้ถูกต้อง";
         errBox.classList.remove("hidden");
@@ -2371,6 +2422,8 @@
         } else {
           resetRoleForm();
         }
+        okBox.textContent = `✓ บันทึกสิทธิ์ของ ${email} ลง Firestore เรียบร้อยแล้ว`;
+        okBox.classList.remove("hidden");
       } catch (err) {
         errBox.textContent = "บันทึกสิทธิ์ไม่สำเร็จ: " + err.message;
         errBox.classList.remove("hidden");
