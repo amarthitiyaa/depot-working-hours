@@ -187,6 +187,18 @@
         <span id="loading-text">กำลังโหลดข้อมูลจาก Firestore...</span>
       </div>
 
+      <!-- Persistent Data/Permission Error Banner -->
+      <div id="data-error-banner" class="hidden p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-start gap-2.5">
+          <span class="font-bold text-base leading-none mt-0.5">⚠️</span>
+          <div>
+            <div class="font-bold">ไม่สามารถโหลดข้อมูลบางส่วนจาก Firestore ได้</div>
+            <div id="data-error-text" class="text-xs text-rose-700 mt-0.5"></div>
+          </div>
+        </div>
+        <button type="button" id="btn-retry-load" class="h-8 px-3.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold cursor-pointer">ลองโหลดใหม่</button>
+      </div>
+
       <!-- Formula Info Pill Bar -->
       <div id="formula-bar" class="bg-white/90 border border-emerald-200/70 rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-600 shadow-soft">
         <div class="flex items-center gap-2">
@@ -1036,6 +1048,7 @@
         role: roleKey,
         roleLabel: roleLabelMap[roleKey] || roleKey.toUpperCase(),
         hasAllDepots,
+        rawDepots,
         allowedDepots,
         isSingleLockedDepot: !hasAllDepots && allowedDepots.length === 1,
         allowedTabs,
@@ -1167,51 +1180,96 @@
     });
 
     function applyProfileToUI() {
+      if (!userProfile) return;
+
+      // แสดงอีเมลและป้ายบทบาท
       document.getElementById("ui-user-email").textContent = userProfile.email;
       const roleBadge = document.getElementById("ui-role-badge");
       roleBadge.textContent = userProfile.roleLabel;
-      roleBadge.className = userProfile.permissions.can_adjust_allowance && userProfile.role !== "admin"
-        ? "px-2.5 py-0.5 rounded-full bg-indigo-600 text-white font-bold whitespace-nowrap"
-        : "px-2.5 py-0.5 rounded-full bg-forest text-white font-bold whitespace-nowrap";
+      if (userProfile.role === "officer" || userProfile.role === "allowance") {
+        roleBadge.className = "px-2.5 py-0.5 rounded-full bg-indigo-600 text-white font-bold whitespace-nowrap";
+      } else if (userProfile.role === "viewer") {
+        roleBadge.className = "px-2.5 py-0.5 rounded-full bg-slate-600 text-white font-bold whitespace-nowrap";
+      } else {
+        roleBadge.className = "px-2.5 py-0.5 rounded-full bg-forest text-white font-bold whitespace-nowrap";
+      }
 
-      // แสดงเฉพาะแท็บที่อยู่ใน allowedTabs
-      document.querySelectorAll(".nav-pill").forEach(btn => {
-        const t = btn.dataset.tab;
-        const allowed = userProfile.allowedTabs.includes(t);
-        btn.classList.toggle("hidden", !allowed);
-      });
-
-      // ตั้งค่าตัวกรองคลังตามสิทธิ์
+      // ตั้งค่าตัวกรองคลังตามสิทธิ์ (ล็อกอัตโนมัติถ้ามีสิทธิ์เพียง 1 คลัง)
       availableDepots = [...userProfile.allowedDepots];
       const depotBtn = document.getElementById("ms-depot-btn");
       if (userProfile.isSingleLockedDepot) {
         selectedDepots = new Set([availableDepots[0]]);
         depotBtn.disabled = true;
-        depotBtn.classList.add("opacity-80", "cursor-not-allowed", "bg-emerald-50", "border-emerald-300", "text-forest", "font-semibold");
+        depotBtn.classList.add("opacity-85", "cursor-not-allowed", "bg-emerald-50", "border-emerald-300", "text-forest", "font-semibold");
         depotBtn.innerHTML = `<span>🔒 ${availableDepots[0]}</span>`;
       } else {
         selectedDepots.clear();
         depotBtn.disabled = false;
-        depotBtn.classList.remove("opacity-80", "cursor-not-allowed");
-        renderMultiSelect("ms-depot-btn", "ms-depot-menu", availableDepots, selectedDepots, userProfile.hasAllDepots ? "ทุกคลัง" : `ทุกคลังที่ได้รับสิทธิ์ (${availableDepots.length})`, renderAll);
+        depotBtn.classList.remove("opacity-85", "cursor-not-allowed");
+        const defaultDepotText = userProfile.hasAllDepots ? "ทุกคลัง" : `${availableDepots.length} คลัง`;
+        renderMultiSelect("ms-depot-btn", "ms-depot-menu", availableDepots, selectedDepots, defaultDepotText, renderAll);
       }
 
-      // แถบ OT > 104 ชม. แสดงสำหรับผู้ที่มีสิทธิ์แอดจัสค่าเที่ยว
-      document.getElementById("officer-ot104-banner").classList.toggle("hidden", !userProfile.permissions.can_adjust_allowance);
+      // แสดง/ซ่อนแท็บเมนูตามสิทธิ์ allowed_tabs
+      document.querySelectorAll(".nav-pill").forEach(btn => {
+        const allowed = userProfile.allowedTabs.includes(btn.dataset.tab);
+        btn.classList.toggle("hidden", !allowed);
+      });
 
-      // แถบแจ้งสิทธิ์ในหน้าตรวจสอบข้อมูล
+      // แสดง/ซ่อนแถบแจ้งเตือน OT > 104 ชม. สำหรับเจ้าหน้าที่ค่าเที่ยวและ Admin
+      const ot104Banner = document.getElementById("officer-ot104-banner");
+      if (ot104Banner) {
+        ot104Banner.classList.toggle("hidden", !userProfile.permissions.can_adjust_allowance);
+      }
+      if (!userProfile.permissions.can_adjust_allowance) {
+        filterOnlyOtOver104 = false;
+      }
+
+      // อัปเดตข้อความขอบเขตสิทธิ์ในหน้าตรวจสอบข้อมูล
       const scopeText = document.getElementById("verify-scope-text");
-      if (userProfile.isSingleLockedDepot) {
-        scopeText.innerHTML = `<b>สิทธิ์เฉพาะคลัง (${availableDepots[0]}):</b> เห็นเฉพาะข้อมูล${availableDepots[0]} เมื่อกดตรวจสอบและเลือกจำนวนคน (1 หรือ 2 คน) ข้อมูลจะถูกส่งไปให้เจ้าหน้าที่ค่าเที่ยวทันที`;
-      } else if (userProfile.permissions.can_adjust_allowance) {
-        scopeText.innerHTML = `<b>สิทธิ์เจ้าหน้าที่ค่าเที่ยว / Admin:</b> เห็นข้อมูลที่ส่งมาจากทุกคลังที่ได้รับสิทธิ์ สามารถตรวจสอบและแอดจัส 1/2 คนในหน้าตารางรายเดือนได้`;
-      } else {
-        scopeText.innerHTML = `<b>สิทธิ์ดูข้อมูล:</b> แสดงเฉพาะคลังที่ได้รับอนุญาต (${availableDepots.length} คลัง)`;
+      if (scopeText) {
+        if (userProfile.isSingleLockedDepot) {
+          scopeText.innerHTML = `<b>สิทธิ์${userProfile.roleLabel}:</b> เห็นเฉพาะข้อมูล${availableDepots[0]} เมื่อกดตรวจสอบและเลือกจำนวนคน (1 หรือ 2 คน) ข้อมูลจะถูกส่งไปให้เจ้าหน้าที่ค่าเที่ยวทันที`;
+        } else if (userProfile.permissions.can_adjust_allowance) {
+          scopeText.innerHTML = `<b>สิทธิ์${userProfile.roleLabel}:</b> เห็นข้อมูลที่ส่งมาจาก${userProfile.hasAllDepots ? "ทุกคลัง" : availableDepots.length + " คลัง"} สามารถตรวจสอบ <b>OT เกิน 104 ชม./เดือน</b> ในหน้า <b>ตารางรายเดือน</b> และแอดจัส 1 / 2 คนได้ทันที`;
+        } else {
+          scopeText.innerHTML = `<b>สิทธิ์${userProfile.roleLabel}:</b> แสดงข้อมูลตามสิทธิ์คลังที่ได้รับอนุญาต`;
+        }
       }
 
-      // เปิดแท็บแรกที่ผู้ใช้มีสิทธิ์
-      const firstTab = userProfile.allowedTabs[0] || "dashboard";
-      switchTab(firstTab);
+      // สลับไปยังแท็บแรกที่มีสิทธิ์เข้าใช้งาน
+      const targetTab = userProfile.allowedTabs.includes(activeTab) ? activeTab : userProfile.allowedTabs[0];
+      if (targetTab) switchTab(targetTab);
+    }
+
+    async function fetchCollectionWithDepotFallback(colName, baseConstraints, userProf) {
+      try {
+        const q = baseConstraints.length ? query(collection(db, colName), ...baseConstraints) : collection(db, colName);
+        return await getDocs(q);
+      } catch (err) {
+        if (!userProf.hasAllDepots && userProf.allowedDepots.length > 0 && String(err.code || err.message).includes("permission")) {
+          const candidates = Array.from(new Set([
+            ...(userProf.rawDepots || []),
+            ...userProf.allowedDepots,
+            ...userProf.allowedDepots.map(normalizeDepot)
+          ])).filter(Boolean).slice(0, 30);
+
+          // ลองคิวรีด้วยชื่อคลังตามที่เก็บใน user_roles ก่อน หากไม่ได้ค่อยลองชื่อแบบเต็ม/ย่อ
+          const tryLists = [
+            (userProf.rawDepots || []).filter(Boolean),
+            userProf.allowedDepots.map(normalizeDepot).filter(Boolean),
+            candidates
+          ].filter(arr => arr.length > 0);
+
+          for (const depotList of tryLists) {
+            try {
+              const qScoped = query(collection(db, colName), ...baseConstraints, where("depot", "in", depotList));
+              return await getDocs(qScoped);
+            } catch (_) { /* ลองรูปแบบถัดไป */ }
+          }
+        }
+        throw err;
+      }
     }
 
     async function loadAllData(force = false) {
@@ -1226,16 +1284,29 @@
         return;
       }
 
+      const errBanner = document.getElementById("data-error-banner");
+      const errText = document.getElementById("data-error-text");
+      errBanner.classList.add("hidden");
+      const loadErrors = [];
+
       setLoading(true, `กำลังโหลดข้อมูล (${formatDateDMY(startStr)} – ${formatDateDMY(endStr)})...`);
       try {
-        const attPromises = months.map(m => getDocs(query(collection(db, "attendance_snapshots"), where("month", "==", m))));
-        const confPromises = months.map(m => getDocs(query(collection(db, "depot_confirmations"), where("month", "==", m))).catch(() => ({ forEach: () => {} })));
+        const attSnaps = await Promise.all(
+          months.map(m =>
+            fetchCollectionWithDepotFallback("attendance_snapshots", [where("month", "==", m)], userProfile)
+              .catch(err => { loadErrors.push(`attendance_snapshots (${m}): ${err.message}`); return { forEach: () => {} }; })
+          )
+        );
 
-        const [attSnaps, adjSnap, confSnaps] = await Promise.all([
-          Promise.all(attPromises),
-          getDocs(collection(db, "adjustments")),
-          Promise.all(confPromises)
-        ]);
+        const adjSnap = await fetchCollectionWithDepotFallback("adjustments", [], userProfile)
+          .catch(err => { loadErrors.push(`adjustments: ${err.message}`); return { forEach: () => {} }; });
+
+        const confSnaps = await Promise.all(
+          months.map(m =>
+            fetchCollectionWithDepotFallback("depot_confirmations", [where("month", "==", m)], userProfile)
+              .catch(err => { loadErrors.push(`depot_confirmations (${m}): ${err.message}`); return { forEach: () => {} }; })
+          )
+        );
 
         attendanceData = [];
         let lastUp = "";
@@ -1260,13 +1331,21 @@
           snap.forEach(d => confirmationsMap[d.id] = d.data());
         });
 
-        lastFetchedMonthsKey = monthsKey;
+        lastFetchedMonthsKey = loadErrors.length === 0 ? monthsKey : "";
         refreshPositionMultiSelect();
         if (lastUp) {
           document.getElementById("ui-sync-time").textContent = `เกณฑ์ปกติ 8 ชม. + OT 4 ชม. (รวม 12 ชม./วัน) • อัปเดตล่าสุด: ${formatDateTimeDMY(lastUp)}`;
         }
+
+        if (loadErrors.length > 0) {
+          errText.textContent = loadErrors.join(" | ") + " (หากขึ้น Missing or insufficient permissions กรุณาอัปเดต Firestore Security Rules)";
+          errBanner.classList.remove("hidden");
+        }
+
         renderAll();
       } catch (err) {
+        errText.textContent = err.message;
+        errBanner.classList.remove("hidden");
         showToast("โหลดข้อมูลไม่สำเร็จ: " + err.message);
       } finally {
         setLoading(false);
@@ -2339,6 +2418,7 @@
       updatePresetButtonsUI(n.role === "allowance" ? "officer" : n.role);
       document.getElementById("rf-error").classList.add("hidden");
       document.getElementById("rf-success").classList.add("hidden");
+      const allCb = document.getElementById("rf-depot-all");
       const depotCbs = document.querySelectorAll(".rf-depot-cb");
       allCb.checked = n.hasAllDepots;
       depotCbs.forEach(cb => {
@@ -2548,6 +2628,7 @@
     document.getElementById("filter-date-start").addEventListener("change", () => loadAllData(false));
     document.getElementById("filter-date-end").addEventListener("change", () => loadAllData(false));
     document.getElementById("btn-refresh").addEventListener("click", () => loadAllData(true));
+    document.getElementById("btn-retry-load").addEventListener("click", () => loadAllData(true));
   </script>
 </body>
 </html>
