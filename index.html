@@ -1006,7 +1006,7 @@
     // 3. GRANULAR ROLE & PERMISSION NORMALIZER
     // =========================================================
     function normalizeUserPermissions(email, raw = {}) {
-      const roleKey = String(raw.role || "depot").toLowerCase();
+      const roleKey = String(raw.role || "depot").trim().toLowerCase();
       const isAdmin = roleKey === "admin";
       const isOfficer = roleKey === "officer" || roleKey === "allowance";
       const isViewer = roleKey === "viewer";
@@ -1028,11 +1028,12 @@
       const p = raw.permissions || {};
       const legacyCanEdit = Boolean(raw.can_edit);
 
+      // Admin จะมีสิทธิ์แก้ไขและคืนค่าครบทุกส่วนเสมอ ป้องกันการล็อกสิทธิ์ตัวเอง
       const perms = {
-        can_verify_depot: typeof p.can_verify_depot === "boolean" ? p.can_verify_depot : (isAdmin || (!isViewer && legacyCanEdit)),
-        can_adjust_allowance: typeof p.can_adjust_allowance === "boolean" ? p.can_adjust_allowance : (isAdmin || isOfficer),
-        can_close_month: typeof p.can_close_month === "boolean" ? p.can_close_month : (isAdmin || (!isViewer && legacyCanEdit)),
-        can_manage_roles: typeof p.can_manage_roles === "boolean" ? p.can_manage_roles : isAdmin
+        can_verify_depot: isAdmin || (typeof p.can_verify_depot === "boolean" ? p.can_verify_depot : (!isViewer && legacyCanEdit)),
+        can_adjust_allowance: isAdmin || (typeof p.can_adjust_allowance === "boolean" ? p.can_adjust_allowance : isOfficer),
+        can_close_month: isAdmin || (typeof p.can_close_month === "boolean" ? p.can_close_month : (!isViewer && legacyCanEdit)),
+        can_manage_roles: isAdmin || (typeof p.can_manage_roles === "boolean" ? p.can_manage_roles : false)
       };
 
       // Admin เสมอสามารถเข้าหน้าจัดการสิทธิ์ได้เพื่อไม่ให้ล็อกตัวเองออก
@@ -1062,7 +1063,12 @@
 
     function canUserEditDrawer() {
       if (!userProfile) return false;
-      return Boolean(userProfile.permissions.can_verify_depot || userProfile.permissions.can_adjust_allowance);
+      return Boolean(
+        userProfile.role === "admin" ||
+        userProfile.permissions.can_manage_roles ||
+        userProfile.permissions.can_verify_depot ||
+        userProfile.permissions.can_adjust_allowance
+      );
     }
 
     // =========================================================
