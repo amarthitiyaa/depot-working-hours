@@ -230,6 +230,18 @@
     .mini-box .lbl { font-size: 14px; color: var(--text-muted); }
     .mini-box .num { font-size: 24px; font-weight: 700; color: var(--text); margin-top: 2px; }
 
+    /* Inline Filter Controls inside Section Header */
+    .sec-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .mini-select {
+      height: 38px; padding: 0 14px; border-radius: var(--radius-pill); border: 1px solid #d1d5db;
+      background: #fff; font-size: 14px; font-weight: 500; color: var(--text); outline: none; cursor: pointer;
+    }
+    .mini-select:focus { border-color: var(--green); }
+    .over-badge {
+      padding: 4px 12px; border-radius: var(--radius-pill); background: var(--danger-soft);
+      color: var(--danger); font-size: 13.5px; font-weight: 700;
+    }
+
     /* Top / Bottom 10 Average Split */
     .avg-split { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
     .rank-badge {
@@ -243,11 +255,6 @@
     /* Verification 2-Column Split */
     .verify-split { display: grid; grid-template-columns: 270px 1fr; gap: 22px; align-items: start; }
     .verify-sidebar { display: flex; flex-direction: column; gap: 12px; }
-    .side-search {
-      height: 46px; padding: 0 16px; border-radius: var(--radius-pill); border: 1px solid #d1d5db;
-      background: #fff; font-size: 15px; color: var(--text); outline: none; width: 100%;
-    }
-    .side-search:focus { border-color: var(--green); }
     .side-filter-btn {
       height: 46px; padding: 0 16px; border-radius: var(--radius-pill); border: 1px solid var(--border);
       background: #fff; color: var(--text-secondary); font-size: 15px; font-weight: 500;
@@ -363,7 +370,7 @@
             <h1>Depot Working Hours</h1>
             <span class="depot-badge-top" id="ui-depot-badge">ทุกคลัง</span>
           </div>
-          <div class="header-sub" id="ui-sync-time">ปกติ 8 ชม. + OT สูงสุด 4 ชม. • อัปเดตล่าสุด: -</div>
+          <div class="header-sub" id="ui-sync-time">ปกติ 8 ชม. + OT 4 ชม. (รวมเกณฑ์ 12 ชม./วัน) • อัปเดตล่าสุด: -</div>
         </div>
       </div>
       <div class="header-right">
@@ -376,7 +383,7 @@
       </div>
     </header>
 
-    <!-- Row 2: Dark Green Pill Navigation + Inline Filters -->
+    <!-- Row 2: Dark Green Pill Nav + Inline Filters -->
     <div class="nav-filter-row">
       <nav class="forest-nav">
         <button class="nav-pill active" data-tab="dashboard">ภาพรวม</button>
@@ -458,6 +465,7 @@
         </div>
       </section>
 
+      <!-- กราฟรายวัน -->
       <section class="card section-card">
         <div class="section-head">
           <div class="section-title" id="chart-section-title">ชั่วโมงทำงานประจำวัน (ปกติ + OT)</div>
@@ -483,6 +491,55 @@
         </div>
 
         <div id="svg-chart-container" style="width:100%;"></div>
+      </section>
+
+      <!-- ใหม่: กราฟแท่งเปรียบเทียบรายคลัง (เฉลี่ย ชม./คน/วัน แยก สิบล้อ vs เทรลเลอร์) -->
+      <section class="card section-card">
+        <div class="section-head">
+          <div class="section-title">ชั่วโมงทำงานเฉลี่ยต่อคนต่อวัน รายคลัง (สิบล้อ vs เทรลเลอร์)</div>
+          <div class="legend">
+            <span><span class="leg-dot" style="background:#0f3d2e;"></span>สิบล้อ (Truck Driver)</span>
+            <span><span class="leg-dot" style="background:#198754;"></span>เทรลเลอร์ (Trailer Driver)</span>
+            <span style="color:var(--danger); font-weight:600;">--- เกณฑ์ 12 ชม./วัน (ปกติ 8 + OT 4)</span>
+          </div>
+        </div>
+        <div id="depot-avg-chart-container" style="width:100%; overflow-x:auto;"></div>
+      </section>
+
+      <!-- ใหม่: ตารางพนักงานที่ทำงานเกิน 12 ชั่วโมง/วัน (เลือกดูรายคลัง + แยกสิบล้อ/เทรลเลอร์) -->
+      <section class="card section-card">
+        <div class="section-head">
+          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            <div class="section-title">พนักงานที่ทำงานเกิน 12 ชั่วโมง/วัน</div>
+            <span class="over-badge" id="over12-emp-count">0 คน</span>
+          </div>
+          <div class="sec-controls">
+            <select id="over12-depot-select" class="mini-select">
+              <option value="ALL">แสดงทุกคลัง</option>
+            </select>
+            <select id="over12-pos-select" class="mini-select">
+              <option value="ALL">ทุกตำแหน่ง (สิบล้อ + เทรลเลอร์)</option>
+              <option value="TRUCK">เฉพาะ สิบล้อ (Truck Driver)</option>
+              <option value="TRAILER">เฉพาะ เทรลเลอร์ (Trailer Driver)</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>พนักงาน</th>
+                <th>ตำแหน่ง</th>
+                <th>คลัง</th>
+                <th style="text-align:center;">จำนวนวันที่เกิน 12 ชม.</th>
+                <th style="text-align:right;">เฉลี่ย ชม./วัน</th>
+                <th style="text-align:right;">สูงสุดใน 1 วัน</th>
+                <th style="text-align:center;">จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="over12-emp-tbody"></tbody>
+          </table>
+        </div>
       </section>
 
       <!-- กล่องซ้าย: สูงสุด 10 อันดับเฉลี่ย/วัน | กล่องขวา: น้อยสุด 10 อันดับเฉลี่ย/วัน -->
@@ -703,6 +760,7 @@
     let attendanceData = [], adjustmentsMap = {}, confirmationsMap = {};
     let activeEditContext = null, currentPendingList = [], verifyFilter = "pending";
     let lastFetchedMonthsKey = "";
+    let latestFilteredRecords = [];
 
     let availableDepots = [];
     let selectedDepots = new Set();
@@ -738,6 +796,13 @@
     }
 
     const normalizeDepot = (name) => String(name || "").replace(/^คลัง/, "").trim();
+    const classifyVehicleRole = (pos) => {
+      const p = String(pos || "").toLowerCase();
+      if (p.includes("trailer") || p.includes("เทรล")) return "TRAILER";
+      if (p.includes("truck") || p.includes("สิบล้อ")) return "TRUCK";
+      return "OTHER";
+    };
+
     const formatDateDMY = (iso) => {
       if (!iso) return "-";
       const p = String(iso).split(" ")[0].split("-");
@@ -942,6 +1007,10 @@
       }
       selectedDepots.clear();
       renderMultiSelect("ms-depot-btn", "ms-depot-menu", availableDepots, selectedDepots, "ทุกคลัง", renderAll);
+
+      // เติมตัวเลือกคลังในส่วนตารางเกิน 12 ชม.
+      const overSel = document.getElementById("over12-depot-select");
+      overSel.innerHTML = `<option value="ALL">แสดงทุกคลัง</option>` + availableDepots.map(d => `<option value="${d}">${d}</option>`).join("");
     }
 
     function refreshPositionMultiSelect() {
@@ -1006,7 +1075,7 @@
         lastFetchedMonthsKey = monthsKey;
         refreshPositionMultiSelect();
         if (lastUp) {
-          document.getElementById("ui-sync-time").textContent = `ปกติ 8 ชม. + OT สูงสุด 4 ชม. • อัปเดตล่าสุด: ${formatDateTimeDMY(lastUp)}`;
+          document.getElementById("ui-sync-time").textContent = `ปกติ 8 ชม. + OT 4 ชม. (รวมเกณฑ์ 12 ชม./วัน) • อัปเดตล่าสุด: ${formatDateTimeDMY(lastUp)}`;
         }
         renderAll();
       } catch (err) {
@@ -1060,6 +1129,7 @@
       document.getElementById("chart-section-title").textContent = `ชั่วโมงทำงานประจำวัน (${formatDateDMY(startStr)} – ${formatDateDMY(endStr)})`;
 
       const records = getFilteredRecords();
+      latestFilteredRecords = records;
       currentPendingList = records.filter(r => r.isPending).sort((a, b) => a.date.localeCompare(b.date) || a.empId.localeCompare(b.empId));
 
       const alertBadge = document.getElementById("tab-alert-badge");
@@ -1108,8 +1178,169 @@
       document.getElementById("mini-pending").textContent = currentPendingList.length.toLocaleString();
 
       renderSvgChart(dailyStats);
+      renderDepotAvgChart(records);
+      renderOver12Section();
       renderAvgLeaderboard(emps);
       renderMatrixTable(emps);
+    }
+
+    // กราฟแท่งเปรียบเทียบรายคลัง (เฉลี่ย ชม./คน/วัน แยก สิบล้อ vs เทรลเลอร์)
+    function renderDepotAvgChart(records) {
+      const container = document.getElementById("depot-avg-chart-container");
+      const depotsToShow = selectedDepots.size > 0
+        ? availableDepots.filter(d => selectedDepots.has(d))
+        : availableDepots;
+
+      const statsByDepot = {};
+      depotsToShow.forEach(d => {
+        statsByDepot[normalizeDepot(d)] = {
+          label: normalizeDepot(d),
+          truckHrs: 0, truckDays: 0,
+          trailerHrs: 0, trailerDays: 0
+        };
+      });
+
+      records.forEach(r => {
+        if (r.calc.total <= 0) return;
+        const nd = normalizeDepot(r.depot);
+        if (!statsByDepot[nd]) return;
+        const role = classifyVehicleRole(r.position);
+        if (role === "TRUCK") {
+          statsByDepot[nd].truckHrs += r.calc.total;
+          statsByDepot[nd].truckDays += 1;
+        } else if (role === "TRAILER") {
+          statsByDepot[nd].trailerHrs += r.calc.total;
+          statsByDepot[nd].trailerDays += 1;
+        }
+      });
+
+      const list = Object.values(statsByDepot).map(s => ({
+        label: s.label,
+        truckAvg: s.truckDays > 0 ? s.truckHrs / s.truckDays : 0,
+        truckDays: s.truckDays,
+        trailerAvg: s.trailerDays > 0 ? s.trailerHrs / s.trailerDays : 0,
+        trailerDays: s.trailerDays
+      }));
+
+      if (!list.length) {
+        container.innerHTML = `<div style="padding:28px; text-align:center; color:var(--text-muted);">ไม่มีข้อมูลรายคลัง</div>`;
+        return;
+      }
+
+      const maxVal = Math.max(15, ...list.map(x => Math.max(x.truckAvg, x.trailerAvg) + 2));
+      const viewW = Math.max(960, list.length * 145);
+      const height = 270, padT = 30, padB = 42, padL = 44, padR = 20;
+      const plotW = viewW - padL - padR;
+      const plotH = height - padT - padB;
+      const groupW = plotW / list.length;
+      const barW = Math.min(34, groupW * 0.28);
+      const barGap = 8;
+
+      // เส้นประเกณฑ์ 12 ชม./วัน (ปกติ 8 + OT 4)
+      const y12 = padT + plotH - (12 / maxVal) * plotH;
+      const y8 = padT + plotH - (8 / maxVal) * plotH;
+
+      let gridHtml = `
+        <line x1="${padL}" y1="${padT + plotH}" x2="${viewW - padR}" y2="${padT + plotH}" stroke="#cbd5e1" stroke-width="1" />
+        <line x1="${padL}" y1="${y8}" x2="${viewW - padR}" y2="${y8}" stroke="#e2e8f0" stroke-dasharray="4 4" stroke-width="1" />
+        <text x="${padL - 8}" y="${y8 + 4}" text-anchor="end" font-size="12" fill="#6b7280">8</text>
+        <line x1="${padL}" y1="${y12}" x2="${viewW - padR}" y2="${y12}" stroke="#dc2626" stroke-dasharray="6 4" stroke-width="1.5" />
+        <text x="${padL - 8}" y="${y12 + 4}" text-anchor="end" font-size="12" font-weight="700" fill="#dc2626">12</text>
+      `;
+
+      let barsHtml = "";
+      list.forEach((item, i) => {
+        const cx = padL + i * groupW + groupW / 2;
+        const xTruck = cx - barW - barGap / 2;
+        const xTrailer = cx + barGap / 2;
+
+        const hTruck = (item.truckAvg / maxVal) * plotH;
+        const yTruck = padT + plotH - hTruck;
+        const hTrailer = (item.trailerAvg / maxVal) * plotH;
+        const yTrailer = padT + plotH - hTrailer;
+
+        const truckColor = item.truckAvg > 12 ? "#b91c1c" : "#0f3d2e";
+        const trailerColor = item.trailerAvg > 12 ? "#dc2626" : "#198754";
+
+        barsHtml += `
+          <rect x="${xTruck}" y="${yTruck}" width="${barW}" height="${hTruck}" rx="5" fill="${truckColor}">
+            <title>${item.label} • สิบล้อ: เฉลี่ย ${item.truckAvg.toFixed(1)} ชม./คน/วัน (${item.truckDays} คน-วัน)</title>
+          </rect>
+          ${item.truckAvg > 0 ? `<text x="${xTruck + barW / 2}" y="${yTruck - 6}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${truckColor}">${item.truckAvg.toFixed(1)}</text>` : ""}
+
+          <rect x="${xTrailer}" y="${yTrailer}" width="${barW}" height="${hTrailer}" rx="5" fill="${trailerColor}">
+            <title>${item.label} • เทรลเลอร์: เฉลี่ย ${item.trailerAvg.toFixed(1)} ชม./คน/วัน (${item.trailerDays} คน-วัน)</title>
+          </rect>
+          ${item.trailerAvg > 0 ? `<text x="${xTrailer + barW / 2}" y="${yTrailer - 6}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${trailerColor}">${item.trailerAvg.toFixed(1)}</text>` : ""}
+
+          <text x="${cx}" y="${height - 14}" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1f2937">${item.label}</text>
+        `;
+      });
+
+      container.innerHTML = `<svg width="100%" height="${height}" viewBox="0 0 ${viewW} ${height}" preserveAspectRatio="xMidYMid meet" style="display:block;">${gridHtml}${barsHtml}</svg>`;
+    }
+
+    // ตารางพนักงานที่ทำงานเกิน 12 ชม./วัน (กรองรายคลัง + แยกสิบล้อ/เทรลเลอร์)
+    function renderOver12Section() {
+      const depotFilter = document.getElementById("over12-depot-select").value;
+      const posFilter = document.getElementById("over12-pos-select").value;
+      const tbody = document.getElementById("over12-emp-tbody");
+      const badge = document.getElementById("over12-emp-count");
+
+      const empAgg = {};
+      latestFilteredRecords.forEach(r => {
+        if (depotFilter !== "ALL" && normalizeDepot(r.depot) !== normalizeDepot(depotFilter)) return;
+        const role = classifyVehicleRole(r.position);
+        if (posFilter === "TRUCK" && role !== "TRUCK") return;
+        if (posFilter === "TRAILER" && role !== "TRAILER") return;
+
+        if (!empAgg[r.empId]) {
+          empAgg[r.empId] = {
+            empId: r.empId, name: r.name, position: r.position, depot: r.depot,
+            totalHrs: 0, workDays: 0, over12Days: 0, maxHrs: 0, targetUid: r._uid
+          };
+        }
+        const e = empAgg[r.empId];
+        if (r.calc.total > 0) {
+          e.totalHrs += r.calc.total;
+          e.workDays += 1;
+        }
+        if (r.calc.total > 12) {
+          e.over12Days += 1;
+          if (r.calc.total > e.maxHrs) {
+            e.maxHrs = r.calc.total;
+            e.targetUid = r._uid; // ชี้ไปยังวันที่ทำงานนานที่สุด
+          }
+        }
+      });
+
+      const overList = Object.values(empAgg)
+        .filter(e => e.over12Days > 0)
+        .map(e => ({ ...e, avgPerDay: e.workDays > 0 ? e.totalHrs / e.workDays : 0 }))
+        .sort((a, b) => b.over12Days - a.over12Days || b.maxHrs - a.maxHrs);
+
+      badge.textContent = `${overList.length} คน`;
+
+      if (!overList.length) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:28px; color:var(--text-muted);">ไม่พบพนักงานที่ทำงานเกิน 12 ชั่วโมง/วัน ตามเงื่อนไขที่เลือก</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = overList.map(e => `
+        <tr class="clickable" data-uid="${e.targetUid}">
+          <td><b>${e.name}</b><br><small style="color:var(--text-muted); font-size:13px;">${e.empId}</small></td>
+          <td style="white-space:nowrap;">${e.position || "-"}</td>
+          <td>${normalizeDepot(e.depot)}</td>
+          <td style="text-align:center;"><span class="st-text-danger">${e.over12Days} วัน</span> <small style="color:var(--text-muted);">/ ${e.workDays} วัน</small></td>
+          <td style="text-align:right;"><b style="color:${e.avgPerDay > 12 ? 'var(--danger)' : 'var(--text)'};">${e.avgPerDay.toFixed(1)} ชม.</b></td>
+          <td style="text-align:right;"><b class="st-text-danger">${e.maxHrs.toFixed(1)} ชม.</b></td>
+          <td style="text-align:center;"><button class="tbl-btn">ดูวันสูงสุด</button></td>
+        </tr>
+      `).join("");
+
+      tbody.querySelectorAll("tr.clickable").forEach(tr => {
+        tr.addEventListener("click", () => openDrawer(tr.dataset.uid));
+      });
     }
 
     function renderAvgLeaderboard(emps) {
@@ -1424,6 +1655,9 @@
       clearBtn.classList.add("hidden");
       renderAll();
     });
+
+    document.getElementById("over12-depot-select").addEventListener("change", renderOver12Section);
+    document.getElementById("over12-pos-select").addEventListener("change", renderOver12Section);
 
     document.getElementById("filter-date-start").addEventListener("change", () => loadAllData(false));
     document.getElementById("filter-date-end").addEventListener("change", () => loadAllData(false));
