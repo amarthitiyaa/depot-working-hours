@@ -2000,11 +2000,16 @@
               <td class="py-3.5 px-4">${a.note || "-"}</td>
               <td class="py-3.5 px-4 text-xs text-slate-500">${a.updated_by || "-"}</td>
               <td class="py-3.5 px-4 text-center whitespace-nowrap">
-                <div class="inline-flex items-center gap-1.5">
-                  ${a.uid ? `<button type="button" class="btn-open-hist h-8 px-3 rounded-lg border border-slate-200 bg-white hover:border-emerald-600 hover:text-emerald-700 text-xs font-semibold cursor-pointer transition" data-uid="${a.uid}">ดู / แก้ไข</button>` : ""}
-                  ${canEditAdj ? `<button type="button" class="btn-revert-adj h-8 px-3 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold cursor-pointer transition" data-id="${escapeAttr(a.id)}" data-name="${escapeAttr(a.emp_id + ' ' + a.empName)}" data-date="${escapeAttr(a.date)}">คืนค่าเดิม</button>` : ""}
-                  ${!a.uid && !canEditAdj ? "-" : ""}
-                </div>
+                ${canEditAdj
+                  ? `<div class="inline-grid grid-cols-[88px_88px] gap-1.5 items-center">
+                      ${a.uid
+                        ? `<button type="button" class="btn-open-hist w-full h-8 rounded-lg border border-slate-200 bg-white hover:border-emerald-600 hover:text-emerald-700 text-xs font-semibold cursor-pointer transition" data-uid="${a.uid}">ดู / แก้ไข</button>`
+                        : `<span class="h-8"></span>`}
+                      <button type="button" class="btn-revert-adj w-full h-8 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold cursor-pointer transition" data-id="${escapeAttr(a.id)}" data-name="${escapeAttr(a.emp_id + ' ' + a.empName)}" data-date="${escapeAttr(a.date)}">คืนค่าเดิม</button>
+                    </div>`
+                  : (a.uid
+                      ? `<button type="button" class="btn-open-hist w-[88px] h-8 rounded-lg border border-slate-200 bg-white hover:border-emerald-600 hover:text-emerald-700 text-xs font-semibold cursor-pointer transition" data-uid="${a.uid}">ดู / แก้ไข</button>`
+                      : "-")}
               </td>
             </tr>`;
           }).join("");
