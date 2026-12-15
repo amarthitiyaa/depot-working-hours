@@ -197,18 +197,18 @@
             <div class="text-xs text-gray-400 mt-1">คลิกเพื่อไปหน้าตรวจสอบ</div>
           </div>
         </div>
-      </div>
-
-      <!-- Daily Hours Chart -->
+      <!-- Depot & Position Grouped Stacked Bar Chart -->
       <div class="bg-white border border-emerald-100 rounded-[18px] p-6 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div class="flex items-center gap-3">
             <span class="w-1.5 h-5 rounded-full bg-brand"></span>
-            <h2 id="chart-section-title" class="text-lg sm:text-[19px] font-bold text-gray-900">ชั่วโมงทำงานประจำวัน</h2>
+            <h2 id="chart-section-title" class="text-lg sm:text-[19px] font-bold text-gray-900">ชั่วโมงทำงานเฉลี่ยต่อคนต่อวัน รายคลัง (แยกตำแหน่ง)</h2>
           </div>
-          <div class="flex items-center gap-4 text-sm text-gray-500">
-            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-brand inline-block"></span>เวลาปกติ</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-300 inline-block"></span>OT</span>
+          <div class="flex flex-wrap items-center gap-4 text-sm text-gray-500">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-brand inline-block"></span>ชั่วโมงปกติ (1–8 ชม.)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-300 inline-block"></span>โอทีหลังเลิกงาน</span>
+            <span class="inline-flex items-center gap-1.5 text-gray-600 font-medium"><span class="w-4 border-t-2 border-dotted border-gray-500 inline-block"></span>ปกติ 8 ชม.</span>
+            <span class="inline-flex items-center gap-1.5 text-red-600 font-semibold"><span class="w-4 border-t-2 border-dashed border-red-500 inline-block"></span>เพดาน 12 ชม.</span>
           </div>
         </div>
 
@@ -838,107 +838,171 @@
       const depotTxt = selectedDepots.size === 0 ? "ทุกคลัง" : (selectedDepots.size === 1 ? Array.from(selectedDepots)[0] : `${selectedDepots.size} คลัง`);
       const posTxt = selectedPositions.size === 0 ? "" : ` • ${selectedPositions.size === 1 ? Array.from(selectedPositions)[0] : `${selectedPositions.size} ตำแหน่ง`}`;
       document.getElementById("ui-depot-badge").textContent = `${depotTxt}${posTxt}`;
-      document.getElementById("chart-section-title").textContent = `ชั่วโมงทำงานประจำวัน (${formatDateDMY(startStr)} – ${formatDateDMY(endStr)})`;
+      document.getElementById("chart-section-title").textContent = `ชั่วโมงทำงานเฉลี่ยต่อคนต่อวัน รายคลัง แยกตำแหน่ง (${formatDateDMY(startStr)} – ${formatDateDMY(endStr)})`;
 
       const records = getFilteredRecords();
-      currentPendingList = records.filter(r => r.isPending).sort((a, b) => a.date.localeCompare(b.date) || a.empId.localeCompare(b.empId));
-
-      const alertBadge = document.getElementById("tab-alert-badge");
-      alertBadge.textContent = currentPendingList.length;
-      alertBadge.classList.toggle("hidden", currentPendingList.length === 0);
-
-      renderDashboard(records);
-      renderVerificationPage(records);
-      renderHistoryPage();
-    }
-
-    function renderDashboard(records) {
-      const empMap = {}, dailyStats = {}, cohortEmps = {};
-      let totalNormal = 0, totalOt = 0, totalRawHrs = 0, confirmedCnt = 0;
-
-      records.forEach(r => {
-        totalNormal += r.calc.normal;
-        totalOt += r.calc.ot;
-        totalRawHrs += r.calc.total;
-        if (r.adj) confirmedCnt++;
-
-        const d = parseInt(r.date.split("-")[2], 10);
-        if (!dailyStats[d]) dailyStats[d] = { normal: 0, ot: 0 };
-        dailyStats[d].normal += r.calc.normal;
-        dailyStats[d].ot += r.calc.ot;
-
-        const normD = normalizeDepot(r.depot);
-        const posStr = String(r.position || "-").trim();
-        const cohortKey = `${normD}__${posStr}`;
-        if (!cohortEmps[cohortKey]) cohortEmps[cohortKey] = new Set();
-        cohortEmps[cohortKey].add(r.empId);
-
-        const groupKey = `${cohortKey}__${r.empId}`;
-        if (!empMap[groupKey]) {
-          empMap[groupKey] = {
-            empId: r.empId, name: r.name, position: posStr, depot: r.depot, cohortKey,
-            sumNorm: 0, sumOt: 0, totalHrs: 0, over12Days: 0, maxHrs: 0,
-            days: {}, firstUid: r._uid, over12Uid: r._uid
-          };
-        }
-        const e = empMap[groupKey];
-        e.sumNorm += r.calc.normal;
-        e.sumOt += r.calc.ot;
-        e.totalHrs += r.calc.total;
-        if (r.calc.total > 12) {
-          e.over12Days += 1;
-          if (r.calc.total > e.maxHrs) { e.maxHrs = r.calc.total; e.over12Uid = r._uid; }
-        }
-        if (!e.days[d]) e.days[d] = [];
-        e.days[d].push(r);
-      });
-
-      // สูตร: ชั่วโมงสะสมรายคน ÷ จำนวนคนใน (คลังเดียวกัน + ตำแหน่งเดียวกัน) ÷ จำนวนวัน
-      const emps = Object.values(empMap).map(e => {
-        const groupHeadcount = Math.max(1, cohortEmps[e.cohortKey]?.size || 1);
-        return {
-          ...e,
-          groupHeadcount,
-          avgFormulaVal: e.totalHrs / (groupHeadcount * latestPeriodDays)
-        };
-      });
-      latestComputedEmps = emps;
-
-      document.getElementById("kpi-emps").textContent = emps.length.toLocaleString();
-      document.getElementById("kpi-total-hrs").textContent = totalRawHrs.toLocaleString(undefined, { maximumFractionDigits: 1 });
-      document.getElementById("kpi-total-sub").textContent = `ตัวหารช่วงเวลา ${latestPeriodDays} วัน`;
-      document.getElementById("kpi-normal").textContent = totalNormal.toLocaleString(undefined, { maximumFractionDigits: 0 });
-      document.getElementById("kpi-ot").textContent = totalOt.toLocaleString(undefined, { maximumFractionDigits: 0 });
-      document.getElementById("kpi-alerts").textContent = currentPendingList.length.toLocaleString();
-
+// ... existing code ... -->
       document.getElementById("mini-confirmed").textContent = confirmedCnt.toLocaleString();
       document.getElementById("mini-depots").textContent = `${Object.keys(confirmationsMap).length} / ${ALL_DEPOTS.length}`;
       document.getElementById("mini-pending").textContent = currentPendingList.length.toLocaleString();
 
-      renderDailyChart(dailyStats);
+      renderDepotPositionStackedChart(records, latestPeriodDays);
       renderAvgLeaderboard(emps);
       renderMatrixTable(emps.sort((a, b) => a.empId.localeCompare(b.empId)));
     }
 
-    function renderDailyChart(dailyStats) {
-      const maxVal = Math.max(12, ...Object.values(dailyStats).map(d => d.normal + d.ot));
-      const viewW = 1280, height = 225, padT = 24, padB = 28, colW = viewW / 31, barW = colW * 0.56;
-      const chartH = height - padT - padB;
-      let bars = "";
-      for (let d = 1; d <= 31; d++) {
-        const st = dailyStats[d] || { normal: 0, ot: 0 };
-        const tot = st.normal + st.ot;
-        const x = (d - 1) * colW + (colW - barW) / 2;
-        const hN = (st.normal / maxVal) * chartH, hO = (st.ot / maxVal) * chartH;
-        const yN = height - padB - hN, yO = yN - hO;
-        bars += `
-          <rect x="${x}" y="${yN}" width="${barW}" height="${hN}" rx="4" fill="#198754"><title>วันที่ ${d}: ปกติ ${st.normal.toFixed(1)} ชม.</title></rect>
-          <rect x="${x}" y="${yO}" width="${barW}" height="${hO}" rx="4" fill="#6ee7b7"><title>วันที่ ${d}: OT ${st.ot.toFixed(1)} ชม.</title></rect>
-          ${tot > 0 ? `<text x="${x + barW/2}" y="${yO - 6}" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2937">${Math.round(tot)}</text>` : ""}
-          <text x="${x + barW/2}" y="${height - 6}" text-anchor="middle" font-size="12.5" fill="#6b7280">${String(d).padStart(2, '0')}</text>
-        `;
+    function getShortPosLabel(pos) {
+      const p = String(pos || "").toLowerCase();
+      if (p.includes("truck") || p.includes("สิบล้อ")) return "สิบล้อ";
+      if (p.includes("trailer") || p.includes("เทรล")) return "เทรลเลอร์";
+      return pos || "-";
+    }
+
+    function renderDepotPositionStackedChart(records, periodDays) {
+      const container = document.getElementById("svg-chart-container");
+      const depotsToShow = selectedDepots.size > 0
+        ? ALL_DEPOTS.filter(d => selectedDepots.has(d))
+        : ALL_DEPOTS;
+      const positionsToShow = selectedPositions.size > 0
+        ? availablePositions.filter(p => selectedPositions.has(p))
+        : availablePositions;
+
+      if (!depotsToShow.length || !positionsToShow.length) {
+        container.innerHTML = `<div class="text-center py-10 text-gray-400">ไม่มีข้อมูลสำหรับแสดงกราฟ</div>`;
+        return;
       }
-      document.getElementById("svg-chart-container").innerHTML = `<svg width="100%" height="${height}" viewBox="0 0 ${viewW} ${height}" preserveAspectRatio="none" style="display:block;min-width:680px;">${bars}</svg>`;
+
+      // จัดกลุ่มคำนวณค่าเฉลี่ยต่อคนต่อวันแยกตาม (คลัง + ตำแหน่ง)
+      const agg = {};
+      depotsToShow.forEach(d => {
+        const nd = normalizeDepot(d);
+        agg[nd] = {};
+        positionsToShow.forEach(p => {
+          agg[nd][p] = { normHrs: 0, otHrs: 0, empSet: new Set() };
+        });
+      });
+
+      records.forEach(r => {
+        const nd = normalizeDepot(r.depot);
+        const pos = String(r.position || "").trim();
+        if (agg[nd] && agg[nd][pos]) {
+          agg[nd][pos].normHrs += r.calc.normal;
+          agg[nd][pos].otHrs += r.calc.ot;
+          agg[nd][pos].empSet.add(r.empId);
+        }
+      });
+
+      const groups = depotsToShow.map(d => {
+        const nd = normalizeDepot(d);
+        const bars = positionsToShow.map(pos => {
+          const cell = agg[nd][pos];
+          const empCount = cell.empSet.size;
+          const denom = empCount * Math.max(1, periodDays);
+          const avgNorm = empCount > 0 ? cell.normHrs / denom : 0;
+          const avgOt = empCount > 0 ? cell.otHrs / denom : 0;
+          return {
+            pos,
+            shortPos: getShortPosLabel(pos),
+            empCount,
+            avgNorm,
+            avgOt,
+            avgTotal: avgNorm + avgOt
+          };
+        });
+        return { depot: nd, bars };
+      });
+
+      const maxVal = Math.max(14, ...groups.flatMap(g => g.bars.map(b => b.avgTotal + 1.8)));
+      const barW = 38;
+      const barGap = 12;
+      const groupInnerW = positionsToShow.length * barW + (positionsToShow.length - 1) * barGap;
+      const groupPadX = 28;
+      const groupSlotW = Math.max(125, groupInnerW + groupPadX * 2);
+
+      const padL = 46, padR = 20, padT = 28, padB = 58;
+      const viewW = Math.max(1180, padL + padR + groups.length * groupSlotW);
+      const height = 295;
+      const plotW = viewW - padL - padR;
+      const plotH = height - padT - padB;
+      const actualSlotW = plotW / groups.length;
+      const yPos = (v) => padT + plotH - (v / maxVal) * plotH;
+
+      let svg = `<svg width="100%" height="${height}" viewBox="0 0 ${viewW} ${height}" preserveAspectRatio="xMidYMid meet" style="display:block;min-width:920px;">`;
+
+      // เส้นกริดแกน Y (0, 4, 8, 12)
+      [0, 4, 8, 12].forEach(tick => {
+        if (tick > maxVal) return;
+        const py = yPos(tick);
+        const is12 = tick === 12;
+        const is8 = tick === 8;
+        const stroke = is12 ? "#dc2626" : (is8 ? "#64748b" : "#e5ece8");
+        const dash = is12 ? 'stroke-dasharray="6 4"' : (is8 ? 'stroke-dasharray="3 3"' : "");
+        const sw = is12 || is8 ? "1.5" : "1";
+        svg += `<line x1="${padL}" y1="${py}" x2="${viewW - padR}" y2="${py}" stroke="${stroke}" stroke-width="${sw}" ${dash} />`;
+        svg += `<text x="${padL - 8}" y="${py + 4}" text-anchor="end" font-size="12" font-weight="${is12 || is8 ? '700' : '500'}" fill="${is12 ? '#dc2626' : '#6b7280'}">${tick}</text>`;
+      });
+
+      groups.forEach((g, gIdx) => {
+        const slotLeft = padL + gIdx * actualSlotW;
+        const slotCenter = slotLeft + actualSlotW / 2;
+
+        // พื้นหลังสลับอ่อนๆ รายคลังเพื่อแยกกลุ่มชัดเจน
+        if (gIdx % 2 === 1) {
+          svg += `<rect x="${slotLeft + 3}" y="${padT - 6}" width="${actualSlotW - 6}" height="${plotH + 56}" rx="12" fill="#f8fbf9" />`;
+        }
+
+        const totalBarsW = g.bars.length * barW + (g.bars.length - 1) * barGap;
+        const startX = slotCenter - totalBarsW / 2;
+
+        g.bars.forEach((b, bIdx) => {
+          const bx = startX + bIdx * (barW + barGap);
+          const bCenter = bx + barW / 2;
+          const hNorm = (b.avgNorm / maxVal) * plotH;
+          const hOt = (b.avgOt / maxVal) * plotH;
+          const yBase = padT + plotH;
+          const yNorm = yBase - hNorm;
+          const stackGap = (hNorm > 0 && hOt > 3) ? 2 : 0;
+          const yOt = yNorm - hOt - stackGap;
+          const yTop = hOt > 0 ? yOt : yNorm;
+
+          const tooltip = `คลัง${g.depot} • ${b.pos} (${b.empCount} คน)\nเฉลี่ยรวม: ${b.avgTotal.toFixed(2)} ชม./คน/วัน\n• ชั่วโมงปกติ (1–8 ชม.): ${b.avgNorm.toFixed(2)} ชม.\n• โอทีหลังเลิกงาน: ${b.avgOt.toFixed(2)} ชม.`;
+
+          svg += `<g><title>${tooltip}</title>`;
+
+          // ชั้นล่าง: ชั่วโมงปกติ 1-8 ชม. (สีเขียวเข้ม)
+          if (hNorm > 0) {
+            svg += `<rect x="${bx}" y="${yNorm}" width="${barW}" height="${hNorm}" rx="5" fill="#198754" />`;
+            if (hNorm >= 18) {
+              svg += `<text x="${bCenter}" y="${yNorm + hNorm / 2 + 4}" text-anchor="middle" font-size="11" font-weight="600" fill="#ffffff">${b.avgNorm.toFixed(1)}</text>`;
+            }
+          }
+
+          // ชั้นบน: โอทีหลังเลิกงาน (สีเขียวมิ้นต์)
+          if (hOt > 0) {
+            svg += `<rect x="${bx}" y="${yOt}" width="${barW}" height="${hOt}" rx="5" fill="#6ee7b7" />`;
+            if (hOt >= 16) {
+              svg += `<text x="${bCenter}" y="${yOt + hOt / 2 + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="#0f3d2e">${b.avgOt.toFixed(1)}</text>`;
+            }
+          }
+
+          // ตัวเลขยอดรวมเฉลี่ยบนหัวแท่ง
+          if (b.avgTotal > 0) {
+            svg += `<text x="${bCenter}" y="${yTop - 6}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#111827">${b.avgTotal.toFixed(1)}</text>`;
+          } else {
+            svg += `<text x="${bCenter}" y="${yBase - 6}" text-anchor="middle" font-size="11" fill="#9ca3af">0</text>`;
+          }
+
+          // ป้ายชื่อตำแหน่งใต้แท่ง (สิบล้อ / เทรลเลอร์)
+          svg += `<text x="${bCenter}" y="${yBase + 16}" text-anchor="middle" font-size="11.5" font-weight="500" fill="#4b5563">${b.shortPos}</text>`;
+          svg += `</g>`;
+        });
+
+        // ชื่อคลังด้านล่างสุดของกลุ่ม
+        svg += `<text x="${slotCenter}" y="${yBase + 38}" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f3d2e">${g.depot}</text>`;
+      });
+
+      svg += `</svg>`;
+      container.innerHTML = svg;
     }
 
     function renderAvgLeaderboard(emps) {
