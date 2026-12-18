@@ -791,7 +791,11 @@
     .mx-normal  { background: #f1f4f1; color: #26312a; }
     .mx-ot-tile { background: #e3ebe4; color: #1f2b23; }
     .mx-over    { background: #fbe9eb; color: #a52235; }
-    .mx-missing { background: #fdf0d2; color: #7d5200; font-family: 'Prompt',sans-serif !important; font-size: 11px !important; letter-spacing: -0.2px; }
+    /* สีตามชั่วโมงทำงาน: <8 เหลือง • 8–12 เขียว • >12 ส้ม • ไม่มีสแกนเข้า/ออก เทาเข้ม ตัวอักษรขาว */
+    .mx-low     { background: #fde68a; color: #6b4a00; }
+    .mx-mid     { background: #bfe8cc; color: #0f5a2c; }
+    .mx-high    { background: #fdba74; color: #7c2d00; }
+    .mx-missing { background: #6b7280; color: #fff; font-family: 'Prompt',sans-serif !important; font-size: 11px !important; letter-spacing: -0.2px; }
     .mx-two     { background: #e4eef6; color: #17546f; }
     .mx-pending { background: #ecebfb; color: #3a33a8; }
     .mx-pending.mx-end { font-family: 'Prompt',sans-serif; font-size: 12px; }
@@ -1312,12 +1316,12 @@
     body div:has(> #drawer-logs) > div:first-child { font-family: 'Prompt', sans-serif; font-size: 14px; font-weight: 600; color: #55625a; }
     /* รายการบันทึกเวลา: อ่านง่ายเป็นแถว */
     body #drawer-logs { padding: 8px !important; max-height: 240px !important; font-size: 15px !important; display: flex; flex-direction: column; gap: 6px; background: #f4faf4; }
-    .lg-row { display: flex; align-items: center; gap: 12px; padding: 9px 12px; background: #fff; border: 1px solid #e1ece3; border-radius: 10px; }
-    .lg-badge { flex: none; min-width: 50px; text-align: center; padding: 2px 10px; border-radius: 999px; font-size: 13.5px; font-weight: 600; }
+    .lg-row { display: grid; grid-template-columns: 58px 66px minmax(0, 1fr) auto; align-items: center; column-gap: 12px; padding: 9px 12px; background: #fff; border: 1px solid #e1ece3; border-radius: 10px; }
+    .lg-badge { flex: none; min-width: 50px; width: 100%; text-align: center; padding: 2px 10px; border-radius: 999px; font-size: 13.5px; font-weight: 600; }
     .lg-badge.in { background: #eaf6ea; color: #006600; }
     .lg-badge.out { background: #e6eef7; color: #003366; }
     .lg-time { font-family: 'Prompt', sans-serif; font-size: 18px; font-weight: 600; color: #18211b; letter-spacing: 0; }
-    .lg-date { font-size: 14px; color: #68756d; }
+    .lg-date { font-family: 'Prompt', sans-serif; font-size: 14px; color: #55625a; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .lg-note { margin-left: auto; padding: 1px 10px; border-radius: 999px; background: #fff3dc; color: #92400e; font-size: 12.5px; font-weight: 600; }
     /* ตัวเลขในตัวกรองหน้าตรวจสอบ: แดง = ค้าง, เขียว = ส่งแล้ว, เทา = ไม่มี */
     body :is(#cnt-pending, #cnt-missing_in, #cnt-missing_out, #cnt-long_cross_day, #cnt-over_12) { background: #dc2626 !important; color: #fff !important; }
@@ -1414,7 +1418,25 @@
     /* ตารางรายเดือน: แสดงวันหยุดรายคน */
     .mx-off { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; height: 28px; padding: 0 6px; border-radius: 8px; font: 600 13px 'Inter', 'Prompt', sans-serif; letter-spacing: -0.02em; cursor: default; }
     .mx-legend .sw.mx-off { background: #e2e8f0; color: #475569; }
-    td.mx-onoff .mx-chip, .mx-legend .sw.mx-onoff-sw { outline: 1.5px dashed #d97706; outline-offset: 1px; }
+    /* ทำงานในวันหยุด: มงกุฎที่มุมชิปชั่วโมง + วงสีตามประเภท (หยุด=เทา, นักขัต=ชมพู, อบรม=น้ำเงิน) + พื้นช่องอ่อนๆ */
+    #matrix-body td.mx-onoff-H { background: #f4f6f9; }
+    #matrix-body td.mx-onoff-P { background: #fff3f8; }
+    #matrix-body td.mx-onoff-T { background: #f0f5ff; }
+    #matrix-body td.mx-onoff-H .cell-badge.mx-chip:first-child, .mx-legend .sw.mxw-H { box-shadow: 0 0 0 2px #94a3b8; }
+    #matrix-body td.mx-onoff-P .cell-badge.mx-chip:first-child, .mx-legend .sw.mxw-P { box-shadow: 0 0 0 2px #ec4899; }
+    #matrix-body td.mx-onoff-T .cell-badge.mx-chip:first-child, .mx-legend .sw.mxw-T { box-shadow: 0 0 0 2px #3b82f6; }
+    .mx-crown { position: absolute; top: -10px; right: -8px; z-index: 3; width: 18px; height: 18px; border-radius: 50%; display: block;
+      background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z' fill='%23f59e0b' stroke='%23b45309' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px 12px no-repeat;
+      box-shadow: 0 1px 3px rgba(15, 23, 18, .35), 0 0 0 1px #fde68a; }
+    .mx-legend .sw[class*="mxw-"] { margin-right: 8px; }
+    .hd-dot.hd-X { background: #fff; border: 2px dashed #94a3b8; }
+    /* หน้ารายละเอียดงาน: ลงว่าวันนี้เป็นวันหยุด (ทำงานในวันหยุด) */
+    .dr-hd-box { padding: 12px 14px; border: 1px solid #e1e5e1; border-radius: 14px; background: #fafbfa; }
+    .dr-hd-box .dr-hd-t { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 8px; font-size: 14.5px; font-weight: 700; color: #18211b; }
+    .dr-hd-box .dr-hd-t small { font-size: 12.5px; font-weight: 500; color: #68756d; }
+    .dr-hd-box .dr-hd-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+    .dr-hd-box .dr-hd-note { margin-top: 8px; font-size: 12.5px; color: #55625a; min-height: 18px; }
+    .dr-hd-box.has-off { background: #fffbeb; border-color: #fde68a; }
 
     /* ===== วันหยุดรายคน: เลือกประเภทจากดรอปดาวน์ (หยุด / นักขัต / อบรม) ===== */
     .hd-cell.hd-T, .hd-sw.hd-T, .mx-off-T { background: #e0eaff; color: #1d4ed8; }
@@ -1439,6 +1461,60 @@
     .mx-legend .sw.mx-off.mx-off-P { background: #fce7f3; color: #be185d; }
     .mx-legend .sw.mx-off.mx-off-T { background: #e0eaff; color: #1d4ed8; }
     .mx-off.mx-off-P, .mx-off.mx-off-T { font-size: 12px; padding: 0 3px; letter-spacing: -0.03em; }
+    /* ===== ตารางรายเดือน: แก้วันหยุด / นักขัต / อบรม ได้ในตาราง ===== */
+    .mx-hd-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 12px; padding: 10px 12px; border: 1px solid #e1e5e1; border-radius: 14px; background: #fafbfa; }
+    .mx-hd-bar.on { background: #f0f8f2; border-color: #bfe0cb; }
+    .mx-hd-toggle { height: 38px; padding: 0 14px; border-radius: 11px; border: 1px solid #cfd8d1; background: #fff; color: #18211b; font: 600 14px 'Prompt', sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: border-color .12s, color .12s, background .12s; }
+    .mx-hd-toggle:hover { border-color: #006600; color: #006600; }
+    .mx-hd-bar.on .mx-hd-toggle { background: #006600; border-color: #006600; color: #fff; }
+    .mx-hd-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; flex: 1 1 auto; }
+    .mx-tools { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+    .mx-tool { height: 38px; padding: 0 12px; border-radius: 11px; border: 1.5px solid #d6ddd8; background: #fff; color: #36423b; font: 600 14px 'Prompt', sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+    .mx-tool:hover { border-color: #8fa396; }
+    .mx-tool.on { border-color: #006600; background: #eef7f1; color: #0b3d1f; box-shadow: 0 0 0 3px rgba(0, 102, 0, .12); }
+    .mx-tool kbd { font: 600 11px 'Inter', sans-serif; padding: 1px 5px; border-radius: 5px; background: #eef2ee; color: #55625a; border: 1px solid #dfe5e0; }
+    .mx-hd-done { height: 34px; padding: 0 12px; border-radius: 10px; border: 1px solid #cfd8d1; background: #fff; color: #36423b; font: 600 13.5px 'Prompt', sans-serif; cursor: pointer; margin-left: auto; }
+    .mx-hd-done:hover { border-color: #006600; color: #006600; }
+    #matrix-table.mx-editing { user-select: none; -webkit-user-select: none; }
+    #matrix-table.mx-editing td[data-emp] { cursor: cell; }
+    #matrix-table.mx-editing td[data-emp]:hover { outline: 2px solid rgba(0, 102, 0, .45); outline-offset: -2px; }
+    #matrix-table td.mx-clk { cursor: pointer; transition: background .1s; }
+    #matrix-table:not(.mx-editing) td.mx-clk:hover { background: #eaf4ed; }
+    #matrix-table td.mx-dirty { box-shadow: inset 0 0 0 2px #f59e0b; }
+    #matrix-table td.mx-sel { background: #dff0e5; outline: 2px solid #006600; outline-offset: -2px; }
+    .mx-pop { position: fixed; z-index: 60; min-width: 200px; padding: 6px; background: #fff; border: 1px solid #e1e5e1; border-radius: 14px; box-shadow: 0 18px 40px -12px rgba(24, 33, 27, .32), 0 2px 8px rgba(24, 33, 27, .08); font-family: 'Prompt', sans-serif; }
+    .mx-pop.hidden { display: none; }
+    .mx-pop-t { padding: 6px 10px 8px; font-size: 12.5px; font-weight: 600; color: #55625a; border-bottom: 1px solid #eef0ee; margin-bottom: 4px; }
+    .mx-pop button { display: flex; align-items: center; gap: 10px; width: 100%; height: 38px; padding: 0 10px; border: 0; border-radius: 9px; background: none; font: 600 14.5px 'Prompt', sans-serif; color: #18211b; cursor: pointer; text-align: left; }
+    .mx-pop button:hover { background: #f1f5f2; }
+    .mx-pop button.cur { background: #eef7f1; }
+    .mx-pop button.cur::after { content: "✓"; margin-left: auto; color: #006600; font-weight: 700; }
+    .mx-pop .hd-dot.hd-X { background: #fff; border: 2px dashed #94a3b8; }
+
+    /* ===== ตารางรายเดือน: วันหยุดประจำสัปดาห์รายคน ===== */
+    .mx-wk-btn { flex: none; width: 28px; height: 28px; margin-left: auto; border-radius: 9px; border: 1px solid transparent; background: transparent; color: #8a958e; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background .12s, color .12s, border-color .12s; }
+    .mx-wk-btn:hover { background: #eef2ee; border-color: #d6ddd8; color: #006600; }
+    .mx-wk-tag { flex: none; font: 600 11.5px 'Prompt', sans-serif; color: #475569; background: #e2e8f0; border-radius: 6px; padding: 1px 7px; white-space: nowrap; }
+    .mx-off.mx-rule { position: relative; }
+    .mx-off.mx-rule::after { content: "↻"; position: absolute; top: -4px; right: -3px; width: 13px; height: 13px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px #cbd5e1; color: #64748b; font: 700 9px/13px 'Inter', sans-serif; text-align: center; }
+    .mx-wk-copy { height: 38px; padding: 0 14px; border-radius: 11px; border: 1px solid #cfd8d1; background: #fff; color: #36423b; font: 600 14px 'Prompt', sans-serif; cursor: pointer; transition: border-color .12s, color .12s; }
+    .mx-wk-copy:hover:not(:disabled) { border-color: #006600; color: #006600; }
+    .mx-wk-copy:disabled { opacity: .5; cursor: wait; }
+    .mx-wk-pop { position: fixed; z-index: 61; width: 300px; padding: 16px; background: #fff; border: 1px solid #e1e5e1; border-radius: 16px; box-shadow: 0 18px 40px -12px rgba(24,33,27,.32), 0 2px 8px rgba(24,33,27,.08); font-family: 'Prompt', sans-serif; }
+    .mx-wk-pop.hidden { display: none; }
+    .mx-wk-pop .wk-name { font-size: 16px; font-weight: 700; color: #18211b; }
+    .mx-wk-pop .wk-sub { margin: 2px 0 12px; font-size: 13.5px; color: #55625a; }
+    .mx-wk-pop .wk-chips { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    .mx-wk-pop .wk-chip { height: 44px; padding: 0; border-radius: 12px; border: 1.5px solid #d6ddd8; background: #fff; color: #36423b; font: 700 15px 'Prompt', sans-serif; cursor: pointer; transition: background .1s, border-color .1s; }
+    .mx-wk-pop .wk-chip.we { color: #8a958e; }
+    .mx-wk-pop .wk-chip:hover { border-color: #8fa396; }
+    .mx-wk-pop .wk-chip.on { background: #006600; border-color: #006600; color: #fff; }
+    .mx-wk-pop .wk-prev { margin-top: 14px; min-height: 44px; font-size: 14.5px; line-height: 1.55; color: #18211b; }
+    .mx-wk-pop .wk-note { margin-top: 6px; font-size: 12.5px; line-height: 1.55; color: #7b877f; }
+    .mx-wk-pop .wk-act { display: flex; gap: 8px; margin-top: 14px; }
+    .mx-wk-pop .wk-act button { flex: 1; height: 44px; border-radius: 12px; border: 1px solid #cfd8d1; background: #fff; color: #36423b; font: 700 14.5px 'Prompt', sans-serif; cursor: pointer; }
+    .mx-wk-pop .wk-act .wk-ok { flex: 1.7; background: #006600; border-color: #006600; color: #fff; }
+    .mx-wk-pop .wk-act .wk-ok:disabled { opacity: .45; cursor: not-allowed; }
 
     /* ===== วันหยุดรายคน: modern look ===== */
     .hd-btn { height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid #d3dad4; background: #fff; color: #1f3a27; box-shadow: 0 1px 2px rgba(20,30,25,.04); transition: background-color .2s, border-color .2s, box-shadow .2s, transform .15s; }
@@ -1532,7 +1608,297 @@
     .hd-dd-menu li.on { background: #eef4ee; }
     .hd-dd-menu li.on .hd-dd-check { opacity: 1; }
     .hd-dd-menu li .hd-dot { width: 16px; height: 16px; }
-</style>
+
+/* ---- หน้าต่างแก้ไขเวลา (Drawer → Modal กลางจอ แบ่งขั้นตอน 1-2-3) ---- */
+body #drawer-panel.dr-modal { position: relative; display: flex; flex-direction: column; width: min(980px, 100%); max-height: min(92vh, 880px); padding: 0; overflow: hidden; background: #fff; border-radius: 24px !important; box-shadow: 0 40px 100px -30px rgba(6,26,20,.55) !important; animation: popIn .28s var(--ease) both; }
+@media (max-width: 639px) { body #drawer-panel.dr-modal { max-height: 94vh; border-radius: 24px 24px 0 0 !important; animation: sheetUp .32s var(--ease) both; } }
+@keyframes sheetUp { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+.dr-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 24px 14px; border-bottom: 1px solid #e8ece8; }
+.dr-head h3 { font-size: 20px !important; font-weight: 700; color: #18211b; line-height: 1.3; }
+.dr-head p { font-size: 14.5px; color: #6a766f; margin-top: 2px; }
+.dr-x { flex: none; width: 40px; height: 40px; border-radius: 12px; border: 1px solid #e1e5e1; background: #fff; color: #55625a; font-size: 16px; cursor: pointer; transition: background-color .15s, color .15s, border-color .15s; }
+.dr-x:hover { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
+.dr-form { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.dr-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 18px 24px 8px; display: flex; flex-direction: column; gap: 16px; }
+.dr-foot { flex: none; display: flex; align-items: center; gap: 10px; padding: 14px 24px 18px; border-top: 1px solid #e8ece8; background: #fff; }
+.dr-btn-cancel { height: 48px; padding: 0 22px; border-radius: 14px; border: 1px solid #e1e5e1; background: #f7f8f7; color: #55625a; font-size: 15.5px; font-weight: 600; cursor: pointer; transition: background-color .15s, color .15s; }
+.dr-btn-cancel:hover { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
+.dr-btn-save { flex: 1 1 auto; height: 48px; border-radius: 14px; border: 0; background: linear-gradient(135deg, #12a06f, #0a6b3b); color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; box-shadow: 0 10px 22px -12px rgba(10,107,59,.7); transition: filter .15s, transform .15s; }
+.dr-btn-save:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+
+.dr-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.dr-stat { background: #f4f8f5; border: 1px solid #e3ece5; border-radius: 16px; padding: 10px 12px; text-align: center; }
+.dr-stat span { display: block; font-size: 13.5px; color: #6a766f; }
+.dr-stat b { display: block; margin-top: 2px; font-size: 26px; line-height: 1.15; font-weight: 700; font-family: 'Inter','Prompt',sans-serif; font-variant-numeric: tabular-nums; }
+.dr-hint { font-size: 13.5px; line-height: 1.5; color: #6a766f; }
+
+.dr-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (min-width: 860px) { .dr-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px; } }
+.dr-sec, .dr-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.dr-side { gap: 20px; }
+.dr-step { display: flex; align-items: center; gap: 10px; font-size: 16.5px; font-weight: 700; color: #18211b; }
+.dr-step small { font-size: 13.5px; font-weight: 400; color: #6a766f; margin-left: 2px; }
+.dr-ref .step-no { background: #eef1ee; color: #6a766f; }
+.dr-ref #drawer-logs { max-height: 200px !important; }
+
+#btn-toggle-cross.dr-toggle { width: 100%; height: 46px; border: 1.5px dashed #9fc8ab; border-radius: 14px; background: #f6fbf7; color: #0b6b3a; font-size: 15px; font-weight: 600; cursor: pointer; text-decoration: none; transition: background-color .15s; }
+#btn-toggle-cross.dr-toggle:hover:not(:disabled) { background: #eaf6ee; text-decoration: none; }
+#btn-toggle-cross.dr-toggle.is-on { border: 1.5px solid #f1c3c9; background: #fff7f8; color: #b42336; }
+#btn-toggle-cross.dr-toggle:disabled { opacity: .5; cursor: not-allowed; }
+
+.driver-count-btn { height: auto !important; min-height: 60px; padding: 10px 12px !important; justify-content: flex-start !important; text-align: left; gap: 10px !important; }
+.driver-count-btn .dc-ic { flex: none; font-size: 22px; }
+.driver-count-btn .dc-t { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+.driver-count-btn .dc-t b { font-size: 16px; font-weight: 700; }
+.driver-count-btn .dc-t small { font-size: 12.5px; font-weight: 400; opacity: .8; }
+#edit-note { width: 100%; font-size: 15px; }
+
+/* ---- ป๊อปอัปกลางจอทุกขนาดหน้าจอ (ไม่พึ่ง breakpoint ของ Tailwind) ---- */
+#drawer-backdrop { align-items: center !important; justify-content: center !important; padding: 16px !important; }
+body #drawer-panel.dr-modal { border-radius: 24px !important; max-height: min(92vh, 880px); animation: popIn .28s var(--ease) both; }
+@media (max-width: 639px) { .dr-head { padding: 14px 16px 12px; } .dr-body { padding: 14px 16px 6px; } .dr-foot { padding: 12px 16px 14px; } }
+
+/* กล่องแก้ไขสิทธิ์ผู้ใช้: ป๊อปอัปกลางจอ */
+#role-editor-form { top: 50% !important; left: 50% !important; right: auto !important; bottom: auto !important; width: min(820px, calc(100vw - 24px)) !important; max-height: min(92vh, 900px) !important; border-radius: 24px !important; transform: translate(-50%, -46%) scale(.97) !important; opacity: 0; transition: transform .26s cubic-bezier(.22, 1, .36, 1), opacity .2s ease, visibility 0s linear .26s !important; box-shadow: 0 40px 100px -30px rgba(6,26,20,.55) !important; }
+#role-editor-form.open { transform: translate(-50%, -50%) scale(1) !important; opacity: 1; transition: transform .26s cubic-bezier(.22, 1, .36, 1), opacity .2s ease, visibility 0s !important; }
+#role-editor-form > :last-child { border-radius: 0 0 24px 24px; }
+
+    /* ===== 10 อันดับ: ชั่วโมงสะสม ÷ วันที่ทำงาน ===== */
+    .lb-days { display: block; margin-top: 1px; font-size: 11.5px; font-weight: 500; color: #6a766f; white-space: nowrap; }
+
+    /* ===== ตารางรายเดือน: ช่องที่หักเวลาพักแล้ว ===== */
+    #matrix-body .cell-badge.mx-chip.mx-brk { position: relative; }
+    #matrix-body .cell-badge.mx-chip.mx-brk::after { content: ""; position: absolute; top: 2px; right: 2px; width: 6px; height: 6px; border-radius: 50%; background: #f59e0b; box-shadow: 0 0 0 1.5px #fff; }
+
+    /* ===== หน้าต่างแก้ไข: เวลาพัก พขร. ===== */
+    .brk-rows { display: flex; flex-direction: column; gap: 8px; }
+    .brk-day { display: none; grid-column: 1 / -1; height: 38px; padding: 0 10px; border: 1px solid #cfe6da; border-radius: 10px; background: #f1faf5; font: 600 14px 'Prompt', sans-serif; color: #0b6b3a; min-width: 0; }
+    .brk-day:disabled { background: #f1f3f1; color: #6a766f; }
+    #break-rows.is-cross .brk-day { display: block; }
+    #break-rows.is-cross .brk-row { padding: 8px; border: 1px solid #e1ece3; border-radius: 14px; background: #fbfdfb; }
+    .brk-row { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr) auto 34px; align-items: center; gap: 8px; }
+    .brk-row input { height: 44px; padding: 0 10px; border: 1px solid #cfd8d1; border-radius: 12px; background: #fff; font: 600 15px 'Inter','Prompt',sans-serif; color: #18211b; min-width: 0; }
+    .brk-row input:focus { outline: none; border-color: #006600; box-shadow: 0 0 0 3px rgba(0,102,0,.14); }
+    .brk-row input:disabled { background: #f1f3f1; }
+    .brk-to-lb { color: #6a766f; font-size: 14px; }
+    .brk-dur { min-width: 66px; text-align: right; font: 600 13.5px 'Inter','Prompt',sans-serif; color: #36423b; white-space: nowrap; }
+    .brk-del { width: 34px; height: 34px; border: 0; border-radius: 50%; background: transparent; color: #9aa59e; font-size: 14px; cursor: pointer; transition: background-color .15s, color .15s; }
+    .brk-del:hover:not(:disabled) { background: #fff1f2; color: #be123c; }
+    .brk-add { height: 44px; width: 100%; border: 1.5px dashed #9fc8ab; border-radius: 14px; background: #f6fbf7; color: #0b6b3a; font: 600 15px 'Prompt',sans-serif; cursor: pointer; transition: background-color .15s; }
+    .brk-add:hover:not(:disabled) { background: #eaf6ee; }
+    .brk-add:disabled { opacity: .5; cursor: not-allowed; }
+    .brk-sum { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .brk-sum > div { background: #f4f8f5; border: 1px solid #e3ece5; border-radius: 14px; padding: 8px 10px; text-align: center; }
+    .brk-sum span { display: block; font-size: 13px; color: #6a766f; }
+    .brk-sum b { display: block; font: 700 24px/1.15 'Inter','Prompt',sans-serif; color: #18211b; font-variant-numeric: tabular-nums; }
+    .brk-sum small { display: block; font-size: 12px; color: #6a766f; }
+    .brk-sum.warn > div:last-child { background: #fff1f2; border-color: #f3c9d0; }
+    .brk-sum.warn > div:last-child b { color: #be123c; }
+    #brk-hint { transition: color .15s; }
+    .brk-sum.warn ~ #brk-hint { color: #be123c; font-weight: 600; }
+
+/* ---- drawer layout tidy ---- */
+.tm-card { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 10px; }
+.tm-row { display: grid; grid-template-columns: 84px minmax(0,1.5fr) minmax(0,1fr); gap: 10px; align-items: center; }
+.tm-row.tm-hd { font-size: 12.5px; font-weight: 600; color: #6a766f; margin-bottom: -4px; }
+.tm-card input[type=date], .tm-card input[type=time] { height: 46px; width: 100%; min-width: 0; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tm-pill { display: inline-flex; align-items: center; justify-content: center; height: 34px; border-radius: 999px; font-size: 14px; font-weight: 700; }
+.tm-pill.in { background: #e6f5ec; color: #0b6b3a; }
+.tm-pill.out { background: #e5effb; color: #1f4f8f; }
+#cross-note { margin: 0; padding: 8px 12px; border-radius: 10px; background: #f3f2fd; color: #4b45b8; font-size: 13px; }
+.dr-note textarea { width: 100%; min-height: 76px; resize: vertical; }
+.dr-note { padding-top: 14px; border-top: 1px dashed #dfe7e1; margin-top: 4px; }
+@media (max-width: 420px) { .tm-row { grid-template-columns: 70px minmax(0,1.4fr) minmax(0,1fr); gap: 6px; } }
+
+    /* =====================================================================
+       วันหยุด = แดงสด  +  ปรับหน้าตาส่วนวันหยุดประจำให้ทันสมัย
+       ===================================================================== */
+    :root { --off-red: #e5162b; --off-red-hi: #ff3d4d; --off-red-soft: #ffe4e6; --off-red-ink: #be123c; }
+    .hd-cell.hd-H, .hd-sw.hd-H, .mx-off-H, #hd-table .hd-cell.hd-H, .mx-legend .sw.mx-off.mx-off-H {
+      background: linear-gradient(180deg, var(--off-red-hi), var(--off-red)) !important; color: #fff !important; font-weight: 700;
+      box-shadow: 0 3px 8px -2px rgba(229, 22, 43, .5), inset 0 1px 0 rgba(255, 255, 255, .3);
+    }
+    .hd-cell.hd-H:hover { filter: brightness(1.06); }
+    .hd-dot.hd-H { background: var(--off-red); }
+    .mx-off { height: 30px; border-radius: 9px; font-size: 13.5px; }
+    #matrix-body td.mx-onoff-H { background: #fff1f2; }
+    #matrix-body td.mx-onoff-H .cell-badge.mx-chip:first-child, .mx-legend .sw.mxw-H { box-shadow: 0 0 0 2px var(--off-red); }
+    #matrix-body td.mx-onoff-P, .mx-legend .sw.mx-off.mx-off-P { }
+    .mx-off.mx-rule::after { box-shadow: 0 0 0 1.5px var(--off-red); color: var(--off-red); }
+
+    /* แถบเครื่องมือเหนือตาราง */
+    .mx-hd-bar { background: #fff; border: 1px solid #e6e9e6; border-radius: 18px; padding: 10px 12px; box-shadow: 0 1px 2px rgba(20,30,25,.04), 0 10px 26px -18px rgba(20,30,25,.3); }
+    .mx-hd-bar.on { background: linear-gradient(180deg, #f5fbf7, #eaf6ee); border-color: #b9dfc6; }
+    .mx-hd-toggle { height: 40px; padding: 0 18px; border-radius: 999px; background: #18211b; border-color: #18211b; color: #fff; }
+    .mx-hd-toggle:hover { background: #006600; border-color: #006600; color: #fff; }
+    .mx-wk-copy { height: 40px; padding: 0 16px; border-radius: 999px; background: #fff; }
+
+    /* ชื่อพนักงาน: ปุ่ม + ป้ายวันหยุดประจำ */
+    .mx-wk-btn { width: 30px; height: 30px; border-radius: 10px; background: #f3f5f3; color: #55625a; }
+    .mx-wk-btn:hover { background: #006600; border-color: #006600; color: #fff; }
+    .mx-wk-tag { background: var(--off-red-soft); color: var(--off-red-ink); border-radius: 999px; padding: 1px 9px; }
+
+    /* ป๊อปอัปตั้งวันหยุดประจำ */
+    .mx-wk-pop { width: 332px; padding: 18px; border-radius: 22px; background: rgba(255,255,255,.94); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); border: 1px solid rgba(225,229,225,.95); box-shadow: 0 34px 70px -24px rgba(20,30,25,.42), 0 10px 24px -10px rgba(20,30,25,.2); transform-origin: top left; animation: wkIn .18s cubic-bezier(.2,.9,.3,1.15); }
+    @keyframes wkIn { from { opacity: 0; transform: translateY(-6px) scale(.94); } to { opacity: 1; transform: none; } }
+    .mx-wk-pop .wk-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .mx-wk-pop .wk-ic { flex: none; width: 40px; height: 40px; border-radius: 13px; background: var(--off-red-soft); color: var(--off-red); display: flex; align-items: center; justify-content: center; }
+    .mx-wk-pop .wk-ht { min-width: 0; }
+    .mx-wk-pop .wk-name { font-size: 16px; font-weight: 700; color: #18211b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mx-wk-pop .wk-sub { margin: 1px 0 0; font-size: 13px; color: #6b7870; }
+    .mx-wk-pop .wk-chips { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; padding: 4px; background: #f1f4f1; border-radius: 16px; }
+    .mx-wk-pop .wk-chip { height: 42px; border: 0; border-radius: 12px; background: transparent; color: #55625a; font: 700 14.5px 'Prompt', sans-serif; cursor: pointer; transition: background .12s, color .12s, transform .08s, box-shadow .12s; }
+    .mx-wk-pop .wk-chip:hover { background: #fff; color: #18211b; }
+    .mx-wk-pop .wk-chip:active { transform: scale(.94); }
+    .mx-wk-pop .wk-chip.on { background: linear-gradient(180deg, var(--off-red-hi), var(--off-red)); color: #fff; box-shadow: 0 8px 16px -8px rgba(229,22,43,.8); }
+    .mx-wk-pop .wk-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; margin-top: 14px; text-align: center; }
+    .mx-wk-pop .wk-cal b { font: 600 11.5px 'Prompt', sans-serif; color: #8a958e; padding-bottom: 4px; }
+    .mx-wk-pop .wk-cal b.we { color: #c9606c; }
+    .mx-wk-pop .wk-cal i { font-style: normal; height: 34px; line-height: 34px; border-radius: 10px; font: 600 13.5px/34px 'Inter', sans-serif; color: #36423b; transition: background .15s, color .15s, transform .15s; }
+    .mx-wk-pop .wk-cal i.blank { visibility: hidden; }
+    .mx-wk-pop .wk-cal i.has { background: var(--off-red-soft); color: var(--off-red-ink); }
+    .mx-wk-pop .wk-cal i.on { background: var(--off-red); color: #fff; box-shadow: 0 6px 12px -6px rgba(229,22,43,.75); transform: scale(1.04); }
+    .mx-wk-pop .wk-sum { margin-top: 12px; min-height: 22px; font-size: 14.5px; color: #18211b; }
+    .mx-wk-pop .wk-sum b { color: var(--off-red); font-size: 16px; }
+    .mx-wk-pop .wk-note { margin-top: 4px; font-size: 12.5px; line-height: 1.55; color: #7b877f; }
+    .mx-wk-pop .wk-act { display: flex; gap: 8px; margin-top: 14px; }
+    .mx-wk-pop .wk-act button { flex: 1; height: 46px; border-radius: 14px; border: 1px solid #d6ddd8; background: #fff; color: #36423b; font: 700 14.5px 'Prompt', sans-serif; cursor: pointer; transition: background .12s, transform .08s; }
+    .mx-wk-pop .wk-act button:hover { background: #f4f6f4; }
+    .mx-wk-pop .wk-act button:active { transform: scale(.97); }
+    .mx-wk-pop .wk-act .wk-ok { flex: 1.7; background: linear-gradient(180deg, #0a7a0a, #006600); border-color: #006600; color: #fff; box-shadow: 0 10px 20px -10px rgba(0,102,0,.7); }
+    .mx-wk-pop .wk-act .wk-ok:hover { background: linear-gradient(180deg, #0c860c, #006e00); }
+    .mx-wk-pop .wk-act .wk-ok:disabled { opacity: .4; box-shadow: none; cursor: not-allowed; }
+  
+    /* ป๊อปอัปวันหยุดประจำ — แบบกะทัดรัด */
+    .mx-wk-pop { width: 272px; padding: 14px; border-radius: 18px; }
+    .mx-wk-pop .wk-name { font-size: 15px; }
+    .mx-wk-pop .wk-sub { margin: 1px 0 10px; font-size: 12.5px; color: #6b7870; }
+    .mx-wk-pop .wk-chips { gap: 3px; padding: 3px; border-radius: 13px; }
+    .mx-wk-pop .wk-chip { height: 36px; border-radius: 10px; font-size: 13.5px; }
+    .mx-wk-pop .wk-chip.on { box-shadow: 0 5px 10px -5px rgba(229,22,43,.8); }
+    .mx-wk-pop .wk-sum { margin-top: 10px; min-height: 0; font-size: 13.5px; line-height: 1.5; color: #36423b; }
+    .mx-wk-pop .wk-sum b { font-size: 13.5px; color: #18211b; }
+    .mx-wk-pop .wk-sum .wk-n { display: inline-block; margin-left: 4px; padding: 0 8px; border-radius: 999px; background: var(--off-red-soft); color: var(--off-red-ink); font-weight: 700; font-size: 12.5px; }
+    .mx-wk-pop .wk-act { margin-top: 12px; gap: 6px; }
+    .mx-wk-pop .wk-act button { height: 38px; border-radius: 11px; font-size: 13.5px; }
+  
+    /* ===== ตัวกรองวันหยุด + ล้างตัวกรอง ===== */
+    .off-filter { display: inline-flex; align-items: center; gap: 3px; height: 44px; padding: 3px 4px 3px 12px; border: 1px solid #dfe3df; border-radius: 14px; background: #fff; }
+    .off-filter.hidden { display: none; }
+    .off-filter .off-lbl { margin-right: 4px; font: 600 12.5px 'Prompt', sans-serif; color: #7b877f; white-space: nowrap; }
+    .th-bar #global-filters-wrap #off-filter > button.off-chip { display: inline-flex; align-items: center; gap: 7px; height: 36px !important; padding: 0 12px; border: 1.5px solid transparent !important; border-radius: 11px !important; background: transparent !important; box-shadow: none !important; color: #55625a; font: 600 13.5px 'Prompt', sans-serif; white-space: nowrap; cursor: pointer; transition: background .12s, color .12s, border-color .12s; }
+    .th-bar #global-filters-wrap #off-filter > button.off-chip:hover { background: #f3f5f3 !important; color: #18211b; }
+    .th-bar #global-filters-wrap #off-filter > button.off-chip[data-off="H"].on { background: #ffe4e6 !important; border-color: #e5162b !important; color: #be123c; }
+    .th-bar #global-filters-wrap #off-filter > button.off-chip[data-off="P"].on { background: #fce7f3 !important; border-color: #ec4899 !important; color: #be185d; }
+    .th-bar #global-filters-wrap #off-filter > button.off-chip[data-off="T"].on { background: #e0eaff !important; border-color: #3b82f6 !important; color: #1d4ed8; }
+    .clear-filters { display: inline-flex; align-items: center; gap: 7px; height: 44px; padding: 0 14px; border-radius: 14px; border: 1px solid #f3c1c7; background: #fff5f6; color: #be123c; font: 600 13.5px 'Prompt', sans-serif; white-space: nowrap; cursor: pointer; transition: background .12s, border-color .12s; }
+    .clear-filters.hidden { display: none; }
+    .clear-filters:hover { background: #ffe4e6; border-color: #e5162b; }
+    .clear-filters .cf-n { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: #e5162b; color: #fff; font: 700 12px/20px 'Inter', sans-serif; text-align: center; }
+
+    /* ===== จัดเลย์เอาต์แถบเมนู + ตัวกรองใหม่ (2 แถว) =====
+       แถว 1: แท็บเมนู   แถว 2: [คลัง] [ตำแหน่ง] [ประเภทวันหยุด] [ค้นหา ยืดเต็ม] [ช่วงวันที่] [ล้างตัวกรอง] */
+    .th-bar { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; flex-wrap: nowrap; gap: 10px; padding: 10px 28px 14px; }
+    .th-bar #main-nav { align-self: flex-start; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+    .th-bar #main-nav::-webkit-scrollbar { display: none; }
+    .th-bar #global-filters-wrap { flex: 0 0 auto; width: 100%; flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: 10px; padding-top: 12px; border-top: 1px dashed #dfe8e1; }
+    .th-bar #global-filters-wrap .th-search { flex: 0 1 300px; width: 300px; min-width: 200px; max-width: 300px; height: 44px; border-radius: 14px; background: #f7faf7; border: 1px solid #dfe3df; }
+    .th-bar #global-filters-wrap .th-search:focus-within { background: #fff; border-color: #006600; box-shadow: 0 0 0 3px rgba(0,102,0,.12); }
+    .th-bar #global-filters-wrap .th-search input { background: transparent !important; border: 0 !important; box-shadow: none !important; height: 100%; }
+    .th-bar #global-filters-wrap .th-dates { height: 44px; border-radius: 14px; margin-left: auto; }
+    .th-bar #global-filters-wrap #ms-off-btn .hd-dot, #ms-off-menu .hd-dot { margin-right: 8px; vertical-align: -1px; }
+    #ms-off-menu { backdrop-filter: blur(14px); border-color: var(--line) !important; animation: popIn .22s var(--ease) both; transform-origin: top; min-width: 210px; }
+    #ms-off-menu label > span { display: inline-flex; align-items: center; font-weight: 600; }
+    .th-bar #global-filters-wrap .clear-filters { order: 99; }
+    @media (max-width: 900px) {
+      .th-bar { padding: 8px 14px 12px; }
+      .th-bar #global-filters-wrap .th-search { flex: 1 1 100%; width: auto; max-width: none; order: 10; }
+      .th-bar #global-filters-wrap .th-dates { order: 11; margin-left: 0; }
+    }
+
+    /* ช่อง "ลืมเข้า / ลืมออก": ให้พอดีช่องวัน ไม่ล้น (ตัวอักษรขาวบนเทา) */
+    #matrix-body .cell-badge.mx-chip.mx-missing { width: calc(100% - 2px); min-width: 0; max-width: 46px; padding: 0 1px; font-size: 11px !important; letter-spacing: -0.3px; line-height: 1.1; overflow: hidden; text-overflow: clip; }
+
+    /* ===== หน้าต่างปรับเวลา: จัดวางใหม่ (เรียบ อ่านง่าย) =====
+       แถว 1: ข้อ 1 เวลา (เต็มกว้าง)  แถว 2: แถบข้อมูลสแกน
+       แถว 3: ซ้าย = ข้อ 2 คนขับ + ข้อ 4 หมายเหตุ / ขวา = ข้อ 3 เวลาพัก */
+    .dr-main, .dr-side { display: contents; }
+    .dr-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px 28px; align-items: start; }
+    .dr-main > .dr-sec:first-child { order: 1; }
+    .dr-side > .dr-ref { order: 2; }
+    #driver-sec { order: 3; }
+    #break-sec { order: 4; }
+    .dr-main > .dr-note { order: 5; border-top: 0; padding-top: 0; margin-top: 0; }
+    @media (min-width: 860px) {
+      .dr-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .dr-main > .dr-sec:first-child, .dr-side > .dr-ref { grid-column: 1 / -1; }
+      #driver-sec { grid-column: 1; grid-row: 3; }
+      .dr-main > .dr-note { grid-column: 1; grid-row: 4; }
+      #break-sec { grid-column: 2; grid-row: 3 / span 2; }
+    }
+
+    /* แถบข้อมูลสแกน (อ้างอิง) — บรรทัดเดียว */
+    .dr-ref { flex-direction: row !important; align-items: center; flex-wrap: wrap; gap: 8px 14px !important; padding: 8px 12px; border-radius: 12px; background: #f6f8f6; border: 1px solid #e6ece8; }
+    .dr-ref .dr-step { font-size: 13.5px; font-weight: 600; color: #6a766f; }
+    .dr-ref .dr-step .step-no { display: none; }
+    .dr-ref #drawer-logs { display: flex !important; flex-wrap: wrap; gap: 8px; background: transparent !important; border: 0 !important; padding: 0 !important; max-height: none !important; overflow: visible !important; }
+    .dr-ref #drawer-logs .lg-row { display: inline-flex !important; align-items: center; gap: 8px; padding: 4px 12px !important; border-radius: 999px; background: #fff !important; border: 1px solid #e0e7e2 !important; box-shadow: none !important; }
+    .dr-ref #drawer-logs .lg-time { font-size: 15px !important; font-weight: 700; }
+    .dr-ref #drawer-logs .lg-date { font-size: 13px !important; color: #6a766f; }
+
+    /* ข้ามวัน: ตารางเดียว 2 แถว */
+    #split-box.hidden, #cross-off-box.hidden, #tm-simple.hidden { display: none !important; }
+    #tm-simple { max-width: 560px; }
+    #split-box { margin-top: 4px; }
+    .split-off { margin-top: 10px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+    #btn-split-midnight { background: #eef7f0; border-color: #0b6b3a; color: #0b6b3a; }
+    .sp { border: 1px solid #dfe8e2; border-radius: 16px; background: #fff; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+    .sp-head { display: flex; align-items: center; gap: 10px; }
+    .sp-head b { font: 700 16px 'Prompt', sans-serif; color: var(--ui-ink); }
+    .sc-badge { padding: 3px 10px; border-radius: 8px; background: #5b4bdc; color: #fff; font: 700 13px 'Prompt', sans-serif; }
+    .sc-total { margin-left: auto; font: 700 16px 'Inter','Prompt',sans-serif; color: #0b6b3a; }
+    .sp-day { display: grid; grid-template-columns: 78px minmax(150px, 1.3fr) minmax(108px, 1fr) minmax(108px, 1fr) 96px; gap: 10px; align-items: center; }
+    .sp-day.sp-cols { font: 600 13px 'Prompt', sans-serif; color: #6a766f; margin-bottom: -4px; }
+    .sp-day.sp-cols .r { text-align: right; }
+    .sp-day input { height: 44px; width: 100%; min-width: 0; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .dc-tag { padding: 5px 0; text-align: center; border-radius: 999px; background: #eaf5ee; color: #0b6b3a; font: 700 14px 'Prompt', sans-serif; }
+    .db-h { justify-self: end; display: inline-flex; align-items: baseline; gap: 3px; padding: 5px 12px; border-radius: 12px; background: #bfe8cc; color: #0f5a2c; }
+    .db-h b { font: 700 20px 'Inter','Prompt',sans-serif; font-variant-numeric: tabular-nums; }
+    .db-h span { font-size: 12.5px; opacity: .8; }
+    .db-h.h-low { background: #fde68a; color: #6b4a00; }
+    .db-h.h-mid { background: #bfe8cc; color: #0f5a2c; }
+    .db-h.h-high { background: #fdba74; color: #7c2d00; }
+    .sd-sub { margin: -4px 0 4px 88px; font-size: 13px; color: var(--ui-muted); line-height: 1.4; padding-bottom: 8px; border-bottom: 1px dashed #e3ebe5; }
+    #split-sub2 { border-bottom: 0; padding-bottom: 0; margin-bottom: 0; }
+    .split-sum { font: 700 14px 'Prompt', sans-serif; color: #b42335; }
+    .split-sum:empty { display: none; }
+    .split-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .split-foot .dr-hint { flex: 1 1 260px; font-size: 12.5px; }
+    .split-link { background: none; border: 0; padding: 2px; color: #6a766f; font: 600 14px 'Prompt', sans-serif; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+    .split-link:hover { color: #b42335; }
+    .split-link:disabled { opacity: .45; cursor: not-allowed; }
+    @media (max-width: 720px) {
+      .sp-day.sp-cols { display: none; }
+      .sp-day { grid-template-columns: 1fr 1fr; grid-template-areas: "tag hours" "date date" "in out"; gap: 8px; }
+      .sp-day .dc-tag { grid-area: tag; justify-self: start; padding: 5px 14px; }
+      .sp-day .db-h { grid-area: hours; }
+      .sp-day input[type=date] { grid-area: date; }
+      .sp-day input[type=time]:nth-of-type(1) { grid-area: in; }
+      .sp-day input[type=time]:nth-of-type(2) { grid-area: out; }
+      .sd-sub { margin-left: 0; }
+    }
+
+    /* แถบข้อมูลสแกน (อ้างอิง) ขึ้นบนสุดของหน้าต่าง + แก้ป้ายเข้า/ออกที่ยืดเต็มบรรทัด */
+    .dr-side > .dr-ref { order: 0; }
+    @media (min-width: 860px) {
+      .dr-side > .dr-ref { grid-row: 1; }
+      .dr-main > .dr-sec:first-child { grid-row: 2; }
+    }
+    .dr-ref #drawer-logs .lg-row { display: inline-flex !important; grid-template-columns: none !important; width: auto !important; flex: none; gap: 8px !important; }
+    .dr-ref #drawer-logs .lg-badge { width: auto !important; min-width: 0 !important; flex: none; padding: 2px 11px !important; font-size: 12.5px !important; line-height: 1.5; }
+    .dr-ref #drawer-logs .lg-time, .dr-ref #drawer-logs .lg-date { flex: none; width: auto !important; }
+    .dr-ref #drawer-logs .lg-note { flex: none; }
+  </style>
 </head>
 <body class="min-h-screen text-[15px] antialiased selection:bg-emerald-100 selection:text-forest">
 
@@ -1650,19 +2016,32 @@
             <div id="ms-pos-menu" class="hidden absolute right-0 sm:left-0 top-[calc(100%+8px)] min-w-[230px] max-h-80 overflow-y-auto bg-white border border-slate-200 rounded-2xl shadow-elevated p-2 z-40"></div>
           </div>
 
+          <!-- กรองตามประเภทวันหยุด (แสดงเฉพาะหน้าตารางรายเดือน / วันหยุด) — Multi-Select แบบเดียวกับคลัง/ตำแหน่ง -->
+          <div class="relative hidden" id="off-filter" title="แสดงเฉพาะพนักงานที่มีวันหยุดประเภทนี้ในเดือนที่เลือก">
+            <button type="button" id="ms-off-btn" class="h-10 px-3.5 rounded-xl border border-slate-200 bg-white hover:border-brandDark text-sm font-medium text-slate-700 inline-flex items-center gap-2 transition cursor-pointer whitespace-nowrap">
+              <span>ทุกประเภทวันหยุด</span><span class="text-slate-400">▾</span>
+            </button>
+            <div id="ms-off-menu" class="hidden absolute right-0 sm:left-0 top-[calc(100%+8px)] min-w-[230px] max-h-80 overflow-y-auto bg-white border border-slate-200 rounded-2xl shadow-elevated p-2 z-40"></div>
+          </div>
+
           <!-- ค้นหาชื่อ/รหัสพนักงาน -->
-          <div class="flex items-center gap-2 h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50/70 focus-within:bg-white focus-within:border-brandDark transition min-w-[190px] max-w-[260px]">
+          <div class="th-search flex items-center gap-2 h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50/70 focus-within:bg-white focus-within:border-brandDark transition">
             <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
             <input type="text" id="filter-search" placeholder="ชื่อ หรือ รหัสพนักงาน..." class="w-full bg-transparent outline-none text-sm text-slate-800 placeholder:text-slate-400" />
             <button type="button" id="btn-clear-search" class="hidden text-slate-400 hover:text-slate-700 text-xs cursor-pointer">✕</button>
           </div>
 
           <!-- ช่วงวันที่ -->
-          <div class="inline-flex items-center gap-2 h-10 px-3.5 rounded-xl border border-slate-200 bg-white">
+          <div class="th-dates inline-flex items-center gap-2 h-10 px-3.5 rounded-xl border border-slate-200 bg-white">
             <input type="date" id="filter-date-start" class="bg-transparent text-xs sm:text-sm font-medium text-slate-700 outline-none cursor-pointer" />
             <span class="text-slate-300 font-bold">→</span>
             <input type="date" id="filter-date-end" class="bg-transparent text-xs sm:text-sm font-medium text-slate-700 outline-none cursor-pointer" />
           </div>
+
+          <button type="button" id="btn-clear-filters" class="clear-filters hidden" title="ล้างตัวกรองทั้งหมด (คลัง ตำแหน่ง ค้นหา วันหยุด) — ช่วงวันที่คงไว้">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            ล้างตัวกรอง<span id="clear-filters-n" class="cf-n">0</span>
+          </button>
         </div>
     </div>
 
@@ -1814,10 +2193,7 @@
             <div id="chart-truck-container" class="w-full overflow-x-auto"></div>
             <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 mt-3 pt-3 border-t border-slate-100 text-xs text-slate-600">
               <span class="inline-flex items-center gap-1.5"><span class="w-3.5 border-t-2 border-rose-500 inline-block"></span>Target (12 ชม.)</span>
-              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background:#f2a516"></span>เกินเป้า (&gt;12 ชม.)</span>
-              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-white border border-dashed border-slate-400 inline-block"></span>ส่วนต่าง OT</span>
               <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background:#2f9e2f"></span>โอทีหลังเลิกงาน</span>
-              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-white border border-dashed border-slate-400 inline-block"></span>ส่วนต่าง ชม.ทำงาน</span>
               <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background:#6b7280"></span>ชั่วโมงทำงานปกติ</span>
             </div>
           </div>
@@ -1834,10 +2210,7 @@
             <div id="chart-trailer-container" class="w-full overflow-x-auto"></div>
             <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 mt-3 pt-3 border-t border-slate-100 text-xs text-slate-600">
               <span class="inline-flex items-center gap-1.5"><span class="w-3.5 border-t-2 border-rose-500 inline-block"></span>Target (12 ชม.)</span>
-              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background:#f2a516"></span>เกินเป้า (&gt;12 ชม.)</span>
-              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-white border border-dashed border-slate-400 inline-block"></span>ส่วนต่าง OT</span>
               <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background:#003366"></span>โอทีหลังเลิกงาน</span>
-              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-white border border-dashed border-slate-400 inline-block"></span>ส่วนต่าง ชม.ทำงาน</span>
               <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background:#6b7280"></span>ชั่วโมงทำงานปกติ</span>
             </div>
           </div>
@@ -1861,7 +2234,7 @@
                     <th class="text-left">พนักงาน</th>
                     <th class="text-left">คลัง / ตำแหน่ง</th>
                     <th class="text-left">ชั่วโมงสะสม</th>
-                    <th class="text-right rounded-r-xl" title="ชั่วโมงสะสม ÷ จำนวนคนในกลุ่มเดียวกัน (คลังและตำแหน่งเดียวกัน) ÷ จำนวนวันในช่วงที่เลือก">เฉลี่ย/คน/วัน <span class="text-slate-400">ⓘ</span></th>
+                    <th class="text-right rounded-r-xl" title="ชั่วโมงสะสมของคนนั้น ÷ จำนวนวันที่ทำงานจริง (นับเฉพาะวันที่สแกนเข้า-ออกครบ วันที่ยังไม่สแกนออกไม่นับ)">เฉลี่ย/วันทำงาน <span class="text-slate-400">ⓘ</span></th>
                   </tr>
                 </thead>
                 <tbody id="top-avg-tbody" class="divide-y divide-slate-100"></tbody>
@@ -1885,7 +2258,7 @@
                     <th class="text-left">พนักงาน</th>
                     <th class="text-left">คลัง / ตำแหน่ง</th>
                     <th class="text-left">ชั่วโมงสะสม</th>
-                    <th class="text-right rounded-r-xl" title="ชั่วโมงสะสม ÷ จำนวนคนในกลุ่มเดียวกัน (คลังและตำแหน่งเดียวกัน) ÷ จำนวนวันในช่วงที่เลือก">เฉลี่ย/คน/วัน <span class="text-slate-400">ⓘ</span></th>
+                    <th class="text-right rounded-r-xl" title="ชั่วโมงสะสมของคนนั้น ÷ จำนวนวันที่ทำงานจริง (นับเฉพาะวันที่สแกนเข้า-ออกครบ วันที่ยังไม่สแกนออกไม่นับ)">เฉลี่ย/วันทำงาน <span class="text-slate-400">ⓘ</span></th>
                   </tr>
                 </thead>
                 <tbody id="low-avg-tbody" class="divide-y divide-slate-100"></tbody>
@@ -1928,16 +2301,36 @@
               </div>
             </div>
             <div class="mx-legend">
-              <span><i class="sw mx-normal">8.0</i>ปกติ (ไม่เกิน 8)</span>
-              <span><i class="sw mx-ot-tile">10.5</i>OT (8–12)</span>
-              <span><i class="sw mx-over">13.2</i>เกิน 12</span>
-              <span><i class="sw mx-missing">ลืมเข้า</i><i class="sw mx-missing">ลืมออก</i></span>
-              <span><i class="sw mx-pending mx-start">20.1</i><i class="sw mx-pending mx-end">ต่อ</i>ข้ามวัน</span>
+              <span><i class="sw mx-low">7.5</i>ไม่ถึง 8 ชม.</span>
+              <span><i class="sw mx-mid">10.5</i>8–12 ชม.</span>
+              <span><i class="sw mx-high">13.2</i>เกิน 12 ชม.</span>
+              <span><i class="sw mx-missing">ลืมเข้า</i><i class="sw mx-missing">ลืมออก</i>ไม่มีสแกนเข้า/ออก</span>
+              
               <span><i class="sw mx-two">9.0</i>2 คน</span>
               <span><i class="sw mx-done">9.0</i>ส่งแล้ว</span>
               <span><i class="sw mx-off mx-off-H">หยุด</i>วันหยุด</span><span><i class="sw mx-off mx-off-P">นักขัต</i>นักขัตฤกษ์</span><span><i class="sw mx-off mx-off-T">อบรม</i>อบรม</span>
-              <span><i class="sw mx-normal mx-onoff-sw">8.0</i>ทำงานวันหยุด</span>
+              <span><i class="sw mx-mid mxw-H">8.0<i class="mx-crown"></i></i><i class="sw mx-mid mxw-P">8.0<i class="mx-crown"></i></i><i class="sw mx-mid mxw-T">8.0<i class="mx-crown"></i></i>มงกุฎ = ทำงานในวันหยุด / นักขัต / อบรม</span>
             </div>
+          </div>
+          <!-- แก้วันหยุด / นักขัต / อบรม ในตาราง (เฉพาะผู้มีสิทธิ์ลงวันหยุด) -->
+          <div id="mx-hd-bar" class="mx-hd-bar hidden">
+            <button type="button" id="mx-hd-toggle" class="mx-hd-toggle" title="เปิดโหมดลงวันหยุด: คลิกหรือลากที่ช่องวันเพื่อลงหยุด / นักขัต / อบรม">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              <span id="mx-hd-toggle-txt">แก้วันหยุด / ลา / อบรม</span>
+            </button>
+            <button type="button" id="mx-wk-copy" class="mx-wk-copy" title="คัดลอกวันหยุดประจำสัปดาห์ที่ตั้งไว้ในเดือนก่อน มาใส่ให้เดือนนี้">↻ ใช้วันหยุดประจำจากเดือนก่อน</button>
+            <div id="mx-hd-tools" class="mx-hd-tools hidden">
+              <div class="mx-tools" role="group" aria-label="เลือกประเภท">
+                <button type="button" class="mx-tool on" data-tool="H"><i class="hd-dot hd-H"></i>หยุด <kbd>1</kbd></button>
+                <button type="button" class="mx-tool" data-tool="P"><i class="hd-dot hd-P"></i>นักขัต <kbd>2</kbd></button>
+                <button type="button" class="mx-tool" data-tool="T"><i class="hd-dot hd-T"></i>อบรม <kbd>3</kbd></button>
+                <button type="button" class="mx-tool" data-tool="X" title="คลิก/ลากเพื่อลบวันหยุดออก (ทำงานปกติ)"><i class="hd-dot hd-X"></i>ลบ <kbd>0</kbd></button>
+              </div>
+              <span class="hd-tip">คลิกหรือลากที่ช่องวัน • คลิกซ้ำประเภทเดิมเพื่อลบ</span>
+              <button type="button" id="mx-hd-status" class="hd-status idle" disabled>บันทึกอัตโนมัติ</button>
+              <button type="button" id="mx-hd-done" class="mx-hd-done">เสร็จสิ้น</button>
+            </div>
+            <span id="mx-hd-hint" class="hd-tip">หรือคลิกช่องว่าง / คลิกขวาที่ช่องที่มีเวลา เพื่อลงวันหยุดทีละวัน</span>
           </div>
           <div class="mx-scroll">
             <table id="matrix-table" class="w-full min-w-[1360px] border-collapse text-center text-xs">
@@ -2195,28 +2588,26 @@
   </div>
 
   <!-- ================= SMART DRAWER (MANUAL CROSS-DAY SPLIT + DRIVER COUNT 1/2) ================= -->
-  <div id="drawer-backdrop" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 flex justify-end">
-    <div id="drawer-panel" class="w-full max-w-[500px] h-full bg-white px-6 sm:px-7 pb-20 overflow-y-auto flex flex-col gap-4 shadow-2xl">
-      <!-- Sticky Drawer Header -->
-      <div class="sticky top-0 z-20 bg-white/95 backdrop-blur-md -mx-6 sm:-mx-7 px-6 sm:px-7 pt-4 pb-3.5 flex items-center justify-between gap-3 border-b border-slate-200/80">
-        <div class="flex items-center gap-3 min-w-0">
-          <button id="btn-close-drawer" type="button" class="h-9 px-3.5 rounded-xl border border-slate-200 bg-slate-100 hover:bg-rose-50 hover:border-rose-200 hover:text-rose-700 text-sm font-semibold text-slate-700 cursor-pointer inline-flex items-center gap-1.5 shrink-0 transition">
-            <span>✕</span>
-            <span>ปิด</span>
-          </button>
-          <div class="min-w-0">
-            <h3 id="drawer-title" class="text-base sm:text-lg font-bold text-slate-900 truncate">-</h3>
-            <p id="drawer-subtitle" class="text-xs text-slate-500 truncate">-</p>
-          </div>
+  <div id="drawer-backdrop" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-6">
+    <div id="drawer-panel" class="dr-modal" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="dr-head">
+        <div class="min-w-0">
+          <h3 id="drawer-title" class="truncate">-</h3>
+          <p id="drawer-subtitle" class="truncate">-</p>
         </div>
+        <button id="btn-close-drawer" type="button" class="dr-x" aria-label="ปิด">✕</button>
       </div>
 
-      <!-- Total Live Preview -->
-      <div class="grid grid-cols-3 bg-slate-50 border border-slate-200/70 rounded-2xl p-3.5 text-center">
-        <div><span class="text-xs text-slate-500 block">ชั่วโมงสุทธิ/คน</span><b id="live-total" class="text-xl text-forest tabular-nums">0.0 ชม.</b></div>
-        <div class="border-x border-slate-200/80"><span class="text-xs text-slate-500 block">ปกติสุทธิ</span><b id="live-normal" class="text-xl text-emerald-600 tabular-nums">0.0</b></div>
-        <div><span class="text-xs text-slate-500 block">OT สุทธิ</span><b id="live-ot" class="text-xl text-sky-600 tabular-nums">0.0</b></div>
-      </div>
+      <form id="drawer-form" class="dr-form">
+        <div class="dr-body">
+          <div>
+            <div class="dr-stats">
+              <div class="dr-stat"><span>ชั่วโมงรวม/คน</span><b id="live-total" class="text-forest">0.0 ชม.</b></div>
+              <div class="dr-stat"><span>ปกติ</span><b id="live-normal" class="text-emerald-600">0.0</b></div>
+              <div class="dr-stat"><span>OT</span><b id="live-ot" class="text-sky-600">0.0</b></div>
+            </div>
+            <p class="dr-hint" style="margin-top:6px">ตัวเลขคำนวณใหม่ทันทีตามเวลาและจำนวนคนขับที่เลือกด้านล่าง</p>
+          </div>
 
       <div id="drawer-sent-banner" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-semibold flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
@@ -2228,118 +2619,121 @@
 
       <div id="drawer-flag-box" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm font-semibold"></div>
 
-      <div>
-        <div class="text-xs font-semibold text-slate-500 mb-1.5">บันทึกเวลาจากเครื่องสแกน:</div>
+
+          <div id="dr-hd-box" class="dr-hd-box hidden">
+            <div class="dr-hd-t">วันนี้เป็นวันหยุดไหม? <small id="dr-hd-date"></small></div>
+            <div class="dr-hd-btns" role="group" aria-label="ประเภทวันหยุด">
+              <button type="button" class="mx-tool" data-code=""><i class="hd-dot hd-X"></i>ทำงานปกติ</button>
+              <button type="button" class="mx-tool" data-code="H"><i class="hd-dot hd-H"></i>หยุด</button>
+              <button type="button" class="mx-tool" data-code="P"><i class="hd-dot hd-P"></i>นักขัต</button>
+              <button type="button" class="mx-tool" data-code="T"><i class="hd-dot hd-T"></i>อบรม</button>
+            </div>
+            <div id="dr-hd-note" class="dr-hd-note"></div>
+          </div>
+
+          <div class="dr-grid">
+            <div class="dr-main">
+            <section class="dr-sec">
+              <h4 class="dr-step"><i class="step-no">1</i><span>เวลาเข้า–ออกงาน</span></h4>
+        <!-- เวลาเข้า–ออก: งานข้ามวันนับรวมที่ "วันที่สแกนเข้า" ไม่แบ่งวัน -->
+        <div class="dayin tm-card" id="tm-simple">
+          <div class="tm-row tm-hd"><span></span><span>วันที่</span><span>เวลา</span></div>
+          <div class="tm-row">
+            <span class="tm-pill in" id="day1-title">เข้างาน</span>
+            <input type="date" id="edit-in-date" required aria-label="วันที่เข้างาน" class="px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-emerald-600 disabled:bg-slate-100" />
+            <input type="time" id="edit-in" required aria-label="เวลาเข้างาน" class="px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-emerald-600 disabled:bg-slate-100" />
+          </div>
+          <div class="tm-row">
+            <span class="tm-pill out">ออกงาน</span>
+            <input type="date" id="edit-out-date" required aria-label="วันที่ออกงาน" class="px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-emerald-600 disabled:bg-slate-100" />
+            <input type="time" id="edit-out" required aria-label="เวลาออกงาน" class="px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-emerald-600 disabled:bg-slate-100" />
+          </div>
+        </div>
+        <!-- งานข้ามวัน: แบ่งเป็น 2 วันโดยอัตโนมัติ (ตัดที่ 23:59) ปรับเวลาได้ / ยกเลิกเพื่อนับรวมวันเข้างาน -->
+        <div id="split-box" class="hidden">
+          <div class="sp">
+            <div class="sp-head"><span class="sc-badge">ข้ามวัน</span><b>แบ่งชั่วโมง 2 วัน</b><span class="sc-total" id="split-total-pill">รวม - ชม.</span></div>
+
+            <div class="sp-day sp-cols">
+              <span></span><span>วันที่</span><span>เข้างาน (In)</span><span>ออกงาน (Out)</span><span class="r">ชั่วโมง</span>
+            </div>
+
+            <div class="sp-day">
+              <span class="dc-tag">วันที่ 1</span>
+              <input type="date" id="s1-date" aria-label="วันที่ 1" class="px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-emerald-600 disabled:bg-slate-100" />
+              <input type="time" id="s1-in" aria-label="เวลาเข้างานวันที่ 1" class="px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-emerald-600 disabled:bg-slate-100" />
+              <input type="time" id="edit-d1-out" aria-label="เวลาออกงานวันที่ 1 (23:59 = สิ้นวัน)" class="px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-emerald-600 disabled:bg-slate-100" />
+              <div class="db-h" id="split-h1"><b>-</b><span>ชม.</span></div>
+            </div>
+            <div class="sd-sub" id="split-sub1"></div>
+
+            <div class="sp-day">
+              <span class="dc-tag">วันที่ 2</span>
+              <input type="date" id="s2-date" aria-label="วันที่ 2" class="px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-emerald-600 disabled:bg-slate-100" />
+              <input type="time" id="edit-d2-in" aria-label="เวลาเข้างานวันที่ 2" class="px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-emerald-600 disabled:bg-slate-100" />
+              <input type="time" id="s2-out" aria-label="เวลาออกงานวันที่ 2" class="px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-emerald-600 disabled:bg-slate-100" />
+              <div class="db-h" id="split-h2"><b>-</b><span>ชม.</span></div>
+            </div>
+            <div class="sd-sub" id="split-sub2"></div>
+
+            <div id="split-sum" class="split-sum"></div>
+            <div class="split-foot">
+              <span class="dr-hint">ออกเที่ยงคืนใส่ 23:59 (= 24:00) • ชั่วโมงที่แสดงหักพักและหารคนขับแล้ว</span>
+              <button type="button" id="btn-clear-split" class="split-link">ยกเลิกข้ามวัน (ใช้วันเดียว)</button>
+            </div>
+          </div>
+          <input type="hidden" id="split-d1-hours" /><input type="hidden" id="split-d2-hours" />
+        </div>
+        <div id="cross-off-box" class="hidden split-off">
+          <p id="cross-note" class="dr-hint">ข้ามวัน: ตอนนี้นับชั่วโมงทั้งหมดรวมที่วันที่เข้างาน (ตามวันที่สแกนเข้า) ไม่แบ่งไปวันถัดไป</p>
+          <button type="button" id="btn-split-midnight" class="mx-tool">✂ แบ่งชั่วโมงข้ามวัน (ตัดที่ 23:59)</button>
+        </div>
+
+
+            </section>
+              <section class="dr-sec dr-note">
+                <h4 class="dr-step"><i class="step-no">4</i><span>หมายเหตุ <small>(ไม่บังคับ)</small></span></h4>
+                <textarea id="edit-note" rows="2" placeholder="ระบุเหตุผลที่แก้ไข เช่น ลืมสแกนออก..." class="px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-emerald-600 disabled:bg-slate-100"></textarea>
+              </section>
+            </div>
+
+            <div class="dr-side">
+              <section class="dr-sec dr-ref">
+                <h4 class="dr-step"><i class="step-no">•</i><span>ข้อมูลจากไฟล์สแกน <small>(ใช้อ้างอิง)</small></span></h4>
         <div id="drawer-logs" class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 text-xs font-mono text-slate-700 max-h-28 overflow-y-auto leading-relaxed">-</div>
-      </div>
+              </section>
 
-      <form id="drawer-form" class="flex flex-col gap-3.5">
-        <!-- Day 1 / Day 2 : fill In and Out for each day -->
-        <div class="dayin">
-          <div class="dayin-head">
-            <span id="day1-title">วันที่ทำงาน</span>
-            <input type="date" id="edit-in-date" required class="px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-emerald-600 disabled:bg-slate-100" aria-label="วันที่ 1" />
-          </div>
-          <div class="dayin-grid">
-            <div class="flex flex-col gap-1">
-              <label class="text-xs font-semibold text-slate-700">เข้างาน (In)</label>
-              <input type="time" id="edit-in" required class="px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-emerald-600 disabled:bg-slate-100" />
+              <section class="dr-sec" id="driver-sec">
+                <h4 class="dr-step"><i class="step-no">2</i><span>จำนวนคนขับในเที่ยวนี้</span></h4>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <button type="button" id="btn-driver-1" data-dcount="1" class="driver-count-btn h-12 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-forest font-bold text-sm flex items-center justify-center gap-2 cursor-pointer transition disabled:opacity-50 disabled:cursor-not-allowed">
+                    <span class="dc-ic">👤</span>
+                    <span class="dc-t"><b>1 คน</b><small>ขับเดี่ยว • นับชั่วโมงเต็ม</small></span>
+                  </button>
+                  <button type="button" id="btn-driver-2" data-dcount="2" class="driver-count-btn h-12 rounded-xl border-2 border-slate-200 bg-white text-slate-600 font-semibold text-sm flex items-center justify-center gap-2 hover:border-sky-400 cursor-pointer transition disabled:opacity-50 disabled:cursor-not-allowed">
+                    <span class="dc-ic">👥</span>
+                    <span class="dc-t"><b>2 คน</b><small>ขับคู่ • หารชั่วโมง ÷ 2</small></span>
+                  </button>
+                </div>
+                <p id="driver-count-hint" class="dr-hint">เลือก 1 หรือ 2 คน</p>
+                <input type="hidden" id="edit-driver-count" value="1" />
+              </section>
+
+
+              <section class="dr-sec" id="break-sec">
+                <h4 class="dr-step"><i class="step-no">3</i><span>เวลาพัก พขร. <small>(ไม่บังคับ)</small></span></h4>
+                <div id="break-rows" class="brk-rows"></div>
+                <button type="button" id="btn-add-break" class="brk-add">+ เพิ่มช่วงเวลาพัก</button>
+                <div id="brk-sum" class="brk-sum">
+                  <div><span>เวลาพักรวม</span><b id="brk-total">0.00</b><small id="brk-total-hm">ชม.</small></div>
+                  <div><span>ชั่วโมงทำงานสุทธิ</span><b id="brk-net">-</b><small>ชม. (หักพักแล้ว)</small></div>
+                </div>
+                <p id="brk-hint" class="dr-hint">กรอกช่วงที่พัก (เริ่ม – สิ้นสุด) ระบบรวมเวลาพักให้ แล้วหักออกจากชั่วโมงทำงาน • พักข้ามเที่ยงคืนให้ใส่เวลาสิ้นสุดน้อยกว่าเวลาเริ่มได้</p>
+              </section>
+
             </div>
-            <div id="slot-d1-out" class="flex flex-col gap-1">
-              <div id="fld-out" class="flex flex-col gap-1">
-                <label class="text-xs font-semibold text-slate-700">ออกงาน (Out)</label>
-                <input type="time" id="edit-out" required class="px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-emerald-600 disabled:bg-slate-100" />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div id="day2-block" class="dayin hidden">
-          <div class="dayin-head">
-            <span>วันที่ 2</span>
-            <input type="date" id="edit-out-date" required class="px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-emerald-600 disabled:bg-slate-100" aria-label="วันที่ 2" />
-          </div>
-          <div class="dayin-grid">
-            <div class="flex flex-col gap-1">
-              <label class="text-xs font-semibold text-slate-700">เข้างาน (In)</label>
-              <input type="time" id="edit-d2-in" class="px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-emerald-600 disabled:bg-slate-100" />
-            </div>
-            <div id="slot-d2-out" class="flex flex-col gap-1"></div>
-          </div>
-        </div>
-
-        <div id="fld-holder" class="hidden">
-          <div id="fld-d1out" class="flex flex-col gap-1">
-            <label class="text-xs font-semibold text-slate-700">ออกงาน (Out)</label>
-            <input type="time" id="edit-d1-out" class="px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-emerald-600 disabled:bg-slate-100" />
-          </div>
-        </div>
-
-        <button type="button" id="btn-toggle-cross" class="self-start text-sm font-semibold text-slate-700 hover:text-slate-900 hover:underline cursor-pointer disabled:opacity-50">+ งานข้ามวัน (เพิ่มวันที่ 2)</button>
-
-        <!-- CROSS-DAY summary: hours per day, calculated from the In/Out above -->
-        <div id="cross-day-split-box" class="hidden rounded-2xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col gap-3">
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded-md bg-indigo-600 text-white text-[11px] font-bold">ข้ามวัน</span>
-              <span class="text-sm font-bold text-slate-900">สรุปชั่วโมงแต่ละวัน</span>
-            </div>
-            <span id="split-raw-badge" class="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-slate-700 text-xs font-bold tabular-nums">รวม 0.0 ชม.</span>
           </div>
 
-          <div class="dayrow">
-            <div class="dayrow-info">
-              <div id="input-d1-title" class="dayrow-date">วันที่ 1</div>
-              <div id="split-d1-range" class="dayrow-range">-</div>
-              <div id="split-d1-sub" class="dayrow-sub">-</div>
-            </div>
-            <div class="dayrow-hours"><b id="split-d1-show">-</b><span>ชม.</span></div>
-            <input type="hidden" id="split-d1-hours" />
-          </div>
-
-          <div class="dayrow">
-            <div class="dayrow-info">
-              <div id="input-d2-title" class="dayrow-date">วันที่ 2</div>
-              <div id="split-d2-range" class="dayrow-range">-</div>
-              <div id="split-d2-sub" class="dayrow-sub">-</div>
-            </div>
-            <div class="dayrow-hours"><b id="split-d2-show">-</b><span>ชม.</span></div>
-            <input type="hidden" id="split-d2-hours" />
-          </div>
-
-          <div id="split-sum-line" class="split-sum"><span>รวมสองวัน</span><span></span></div>
-          <p id="split-helper-text" class="text-xs text-slate-600 leading-relaxed">คำนวณจากเวลาเข้า-ออกที่กรอกในแต่ละวัน • ออกตอนเที่ยงคืนให้ใส่ 23:59 (นับเป็น 24:00)</p>
-
-          <div id="split-clear-wrap" class="hidden flex justify-end">
-            <button type="button" id="btn-clear-split" class="text-xs font-semibold text-rose-600 hover:text-rose-700 hover:underline cursor-pointer">
-              ล้างค่าที่บันทึกไว้ (กลับไปรวมยอดวันแรก)
-            </button>
-          </div>
-        </div>
-
-        <!-- จำนวนคนขับในเที่ยว (1 คน / 2 คน) -->
-        <div class="rounded-2xl border border-slate-200 bg-slate-50/80 p-3.5 flex flex-col gap-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <label class="text-xs sm:text-sm font-bold text-slate-800">จำนวนคนขับในเที่ยวนี้</label>
-            <span id="driver-count-hint" class="text-[11.5px] text-slate-500">เลือก 1 หรือ 2 คน</span>
-          </div>
-          <div class="grid grid-cols-2 gap-2.5">
-            <button type="button" id="btn-driver-1" data-dcount="1" class="driver-count-btn h-12 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-forest font-bold text-sm flex items-center justify-center gap-2 cursor-pointer transition disabled:opacity-50 disabled:cursor-not-allowed">
-              <span>👤</span>
-              <span>1 คน (ขับเดี่ยว)</span>
-            </button>
-            <button type="button" id="btn-driver-2" data-dcount="2" class="driver-count-btn h-12 rounded-xl border-2 border-slate-200 bg-white text-slate-600 font-semibold text-sm flex items-center justify-center gap-2 hover:border-sky-400 cursor-pointer transition disabled:opacity-50 disabled:cursor-not-allowed">
-              <span>👥</span>
-              <span>2 คน (ขับคู่ ÷ 2)</span>
-            </button>
-          </div>
-          <input type="hidden" id="edit-driver-count" value="1" />
-        </div>
-
-        <div class="flex flex-col gap-1">
-          <label class="text-xs font-semibold text-slate-700">หมายเหตุ</label>
-          <textarea id="edit-note" rows="2" placeholder="ระบุเหตุผล (ถ้ามี)..." class="px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-emerald-600 disabled:bg-slate-100"></textarea>
-        </div>
 
         <div id="drawer-readonly-msg" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold">
           บัญชีของคุณมีสิทธิ์ดูข้อมูลอย่างเดียว ไม่สามารถแก้ไขหรือส่งข้อมูลได้
@@ -2347,9 +2741,11 @@
 
         <div id="drawer-error-msg" class="hidden p-2.5 rounded-xl bg-rose-50 text-rose-600 text-xs font-medium"></div>
 
-        <div class="flex items-center gap-2 mt-2 pt-3 border-t border-slate-100">
-          <button type="button" id="btn-cancel-drawer" class="h-11 px-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-rose-50 hover:border-rose-200 hover:text-rose-700 font-semibold text-sm text-slate-600 cursor-pointer transition">ยกเลิก</button>
-          <button type="submit" id="btn-submit-drawer" class="flex-1 h-11 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm cursor-pointer transition disabled:opacity-45 disabled:cursor-not-allowed">บันทึก</button>
+        </div>
+
+        <div class="dr-foot">
+          <button type="button" id="btn-cancel-drawer" class="dr-btn-cancel">ยกเลิก</button>
+          <button type="submit" id="btn-submit-drawer" class="dr-btn-save disabled:opacity-45 disabled:cursor-not-allowed">บันทึก</button>
         </div>
       </form>
     </div>
@@ -2411,7 +2807,7 @@
                 <div class="flex flex-col gap-2 text-xs text-slate-700">
                   <label class="inline-flex items-start gap-2 cursor-pointer">
                     <input type="checkbox" id="rf-perm-verify" class="w-4 h-4 mt-0.5 accent-emerald-600" checked />
-                    <span><b>ตรวจสอบและส่งข้อมูล (เจ้าหน้าที่คลัง):</b> แก้เวลา, แบ่งเวลาข้ามวัน, เลือก 1/2 คน และส่งให้เจ้าหน้าที่ค่าเที่ยว</span>
+                    <span><b>ตรวจสอบและส่งข้อมูล (เจ้าหน้าที่คลัง):</b> แก้เวลา, เลือก 1/2 คน และส่งให้เจ้าหน้าที่ค่าเที่ยว</span>
                   </label>
                   <label class="inline-flex items-start gap-2 cursor-pointer">
                     <input type="checkbox" id="rf-perm-allowance" class="w-4 h-4 mt-0.5 accent-indigo-600" />
@@ -2427,7 +2823,7 @@
                   </label>
                   <label class="inline-flex items-start gap-2 cursor-pointer">
                     <input type="checkbox" id="rf-perm-roles" class="w-4 h-4 mt-0.5 accent-forest" />
-                    <span><b>จัดการสิทธิ์ผู้ใช้งาน (Admin):</b> เพิ่ม/แก้ไข/ลบ สิทธิ์ของอีเมลอื่นได้</span>
+                    <span><b>จัดการสิทธิ์ผู้ใช้งาน (Admin):</b> เข้าหน้าจัดการสิทธิ์ และเพิ่ม/แก้ไข/ลบ สิทธิ์ของอีเมลอื่นได้ <small style="color:#6a766f">(เฉพาะบทบาทผู้ดูแลระบบเลือกได้)</small></span>
                   </label>
                 </div>
               </div>
@@ -2501,6 +2897,7 @@
     let activeTab = "dashboard";
     let verifyFilter = "pending";
     let filterOnlyOtOver104 = false;
+    let selectedOffTypes = new Set();   // กรองตามประเภทวันหยุด: H หยุด • P นักขัต • T อบรม
     let currentPendingList = [];
     let activeEditContext = null;
     let pendingConfirmAction = null;
@@ -2583,10 +2980,9 @@
       return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : iso;
     }
 
+    // แสดงวันที่เป็น dd/mm/yyyy ทั้งระบบ (ชื่อฟังก์ชันคงไว้ให้โค้ดเดิมเรียกใช้ได้)
     function formatShortDM(iso) {
-      if (!iso) return "-";
-      const p = String(iso).split(" ")[0].split("-");
-      return p.length === 3 ? `${p[2]}/${p[1]}` : iso;
+      return formatDateDMY(iso);
     }
 
     function formatDateTimeDMY(iso) {
@@ -2672,13 +3068,18 @@
         can_verify_depot: bool(p.can_verify_depot, isAdmin || (!isViewer && legacyCanEdit)),
         can_adjust_allowance: bool(p.can_adjust_allowance, isAdmin || isOfficer),
         can_close_month: bool(p.can_close_month, isAdmin || (!isViewer && legacyCanEdit)),
-        can_manage_roles: isAdmin
+        // ผู้ดูแลระบบ: แอดมินหลักเลือกได้ว่าให้จัดการสิทธิ์ผู้ใช้ได้หรือไม่ (ค่าเริ่มต้น = ได้) | บทบาทอื่นไม่ได้เสมอ
+        can_manage_roles: isAdmin ? bool(p.can_manage_roles, true) : false
       };
       // ลงวันหยุดรายคน: ถ้ายังไม่เคยกำหนด ใช้เงื่อนไขเดิม (ตรวจสอบ/ปรับค่าเที่ยว) เพื่อไม่ให้สิทธิ์เปลี่ยนเอง
       perms.can_edit_holiday = bool(p.can_edit_holiday, isAdmin || perms.can_verify_depot || perms.can_adjust_allowance);
 
-      // Admin เสมอสามารถเข้าหน้าจัดการสิทธิ์ได้เพื่อไม่ให้ล็อกตัวเองออก
-      if (isAdmin && !allowedTabs.includes("admin")) allowedTabs.push("admin");
+      // หน้าจัดการสิทธิ์: Admin ที่ถูกเปิดสิทธิ์จัดการสิทธิ์เท่านั้นที่เข้าได้
+      if (isAdmin) {
+        const hasAdminTab = allowedTabs.includes("admin");
+        if (perms.can_manage_roles && !hasAdminTab) allowedTabs.push("admin");
+        if (!perms.can_manage_roles && hasAdminTab) allowedTabs = allowedTabs.filter(t => t !== "admin");
+      }
       if (isAdmin && !allowedTabs.includes("holiday")) allowedTabs.push("holiday");
 
       const roleLabelMap = {
@@ -2735,7 +3136,13 @@
     // =========================================================
     // 4. STRICT CALCULATION ENGINE (NO AUTO-SPLIT + 1/2 DRIVERS)
     // =========================================================
-    function calculateStrictHours(inDate, inTime, outDate, outTime, flag, customSplit = null, driverCount = 1) {
+    // เวลาพักแยกรายวัน (ข้ามวัน) ที่บันทึกไว้ในรายการแก้ไข | ไม่มี = ข้อมูลเก่า ใช้วิธีเดิม
+    function breakDaysOf(adj) {
+      if (adj && typeof adj.break_d1_hours === "number" && typeof adj.break_d2_hours === "number") return { d1: adj.break_d1_hours, d2: adj.break_d2_hours };
+      return null;
+    }
+
+    function calculateStrictHours(inDate, inTime, outDate, outTime, flag, customSplit = null, driverCount = 1, breakHours = 0, breakDays = null) {
       if (!inTime && outTime) {
         return { total: 0, rawTotal: 0, normal: 0, ot: 0, driverCount, isCrossDay: false, hasManualSplit: false, d1Hours: null, d2Hours: null, status: "missing", label: "ลืมเข้า", issueType: "missing_in", needsReview: true };
       }
@@ -2754,6 +3161,7 @@
       const rawHours = Math.max(0, (end - start) / 3600000);
       const isCrossDay = Boolean(effOut && effOut > inDate);
       const divisor = driverCount === 2 ? 2 : 1;
+      const brk = Math.max(0, Number(breakHours) || 0); // เวลาพักที่เจ้าหน้าที่คลังกรอก (ชม.) — หักออกจากชั่วโมงทำงาน
 
       let d1Hours = null, d2Hours = null, hasManualSplit = false;
       if (isCrossDay && customSplit && typeof customSplit.d1Hours === "number" && typeof customSplit.d2Hours === "number") {
@@ -2766,14 +3174,25 @@
       let effectiveTotal = rawHours / divisor;
 
       if (isCrossDay && hasManualSplit) {
-        const adjD1 = d1Hours / divisor;
-        const adjD2 = d2Hours / divisor;
+        let adjD1 = d1Hours / divisor;
+        let adjD2 = d2Hours / divisor;
+        if (breakDays && typeof breakDays.d1 === "number" && typeof breakDays.d2 === "number") {
+          // หักเวลาพักตามวันที่ระบุไว้ (พักวันไหน หักจากวันนั้น)
+          adjD1 = Math.max(0, adjD1 - breakDays.d1);
+          adjD2 = Math.max(0, adjD2 - breakDays.d2);
+        } else {
+          // ข้อมูลเก่าที่ไม่ได้ระบุวัน: หักจากวันที่ 2 ก่อน ส่วนที่เหลือค่อยหักจากวันที่ 1
+          let restBrk = brk;
+          const cut2 = Math.min(adjD2, restBrk); adjD2 -= cut2; restBrk -= cut2;
+          adjD1 = Math.max(0, adjD1 - restBrk);
+        }
         effectiveTotal = adjD1 + adjD2;
         const d1Cap = Math.min(adjD1, 12);
         const d2Cap = Math.min(adjD2, 12);
         normal = Math.min(d1Cap, 8) + Math.min(d2Cap, 8);
         ot = Math.max(0, d1Cap - 8) + Math.max(0, d2Cap - 8);
       } else {
+        effectiveTotal = Math.max(0, effectiveTotal - brk);
         const capped = Math.min(effectiveTotal, 12);
         normal = Math.min(capped, 8);
         ot = Math.max(0, capped - 8);
@@ -2781,14 +3200,14 @@
 
       let status = "normal", needsReview = false, label = "ปกติ", issueType = "ok";
       if (isCrossDay && flag !== "ok") {
-        status = "cross"; needsReview = true; label = "ข้ามวัน (รอแบ่ง)"; issueType = "long_cross_day";
+        status = "cross"; needsReview = true; label = "ข้ามวัน (นับวันเข้า)"; issueType = "long_cross_day";
       } else if (!isCrossDay && rawHours > 12 && flag !== "ok") {
         status = "over"; needsReview = true; label = "เกิน 12 ชม."; issueType = "over_12";
       } else if (ot > 0) {
         status = "ot"; label = "ปกติ (OT)";
       }
 
-      return { total: effectiveTotal, rawTotal: rawHours, normal, ot, driverCount, isCrossDay, hasManualSplit, d1Hours, d2Hours, status, label, issueType, needsReview };
+      return { total: effectiveTotal, rawTotal: rawHours, normal, ot, driverCount, isCrossDay, hasManualSplit, d1Hours, d2Hours, status, label, issueType, needsReview, breakHours: brk, breakDays: (hasManualSplit && breakDays) ? breakDays : null };
     }
 
     // =========================================================
@@ -3110,26 +3529,48 @@
       renderMultiSelect("ms-pos-btn", "ms-pos-menu", availablePositions, selectedPositions, "ทุกตำแหน่ง", renderAll, displayPosition);
     }
 
+    // เมนู Multi-Select ทั้งหมดในแถบตัวกรอง (คลัง / ตำแหน่ง / ประเภทวันหยุด) เปิดได้ทีละอัน
+    const MS_MENU_IDS = ["ms-depot-menu", "ms-pos-menu", "ms-off-menu"];
+    function toggleMsMenu(menuId) {
+      MS_MENU_IDS.forEach(id => { if (id !== menuId) document.getElementById(id).classList.add("hidden"); });
+      document.getElementById(menuId).classList.toggle("hidden");
+    }
+
     document.getElementById("ms-depot-btn").addEventListener("click", (e) => {
       e.stopPropagation();
       if (userProfile?.isSingleLockedDepot) return;
-      document.getElementById("ms-pos-menu").classList.add("hidden");
-      document.getElementById("ms-depot-menu").classList.toggle("hidden");
+      toggleMsMenu("ms-depot-menu");
     });
 
     document.getElementById("ms-pos-btn").addEventListener("click", (e) => {
       e.stopPropagation();
-      document.getElementById("ms-depot-menu").classList.add("hidden");
-      document.getElementById("ms-pos-menu").classList.toggle("hidden");
+      toggleMsMenu("ms-pos-menu");
+    });
+
+    document.getElementById("ms-off-btn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleMsMenu("ms-off-menu");
     });
 
     document.addEventListener("click", () => {
-      document.getElementById("ms-depot-menu").classList.add("hidden");
-      document.getElementById("ms-pos-menu").classList.add("hidden");
+      MS_MENU_IDS.forEach(id => document.getElementById(id).classList.add("hidden"));
     });
 
-    document.getElementById("ms-depot-menu").addEventListener("click", (e) => e.stopPropagation());
-    document.getElementById("ms-pos-menu").addEventListener("click", (e) => e.stopPropagation());
+    MS_MENU_IDS.forEach(id => document.getElementById(id).addEventListener("click", (e) => e.stopPropagation()));
+
+    // วันที่ที่ "ทำงานครบ" ของรายการหนึ่ง (เข้า+ออกครบ) นับทุกวันที่คร่อม เช่น 2→4 ก.ย. = 3 วัน
+    // รายการที่ยังไม่มีเวลาออก (ขาดสแกน) ไม่นับ
+    function recordWorkDates(r) {
+      if (!r || !r.inTime || !r.outTime || !(r.calc && r.calc.rawTotal > 0)) return [];
+      const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      const inD = r.inDate || r.date;
+      let outD = r.outDate || inD;
+      if (outD < inD) outD = inD;
+      if (outD === inD && r.outTime < r.inTime) { const n = new Date(`${inD}T00:00:00`); n.setDate(n.getDate() + 1); outD = ymd(n); }
+      const res = [], cur = new Date(`${inD}T00:00:00`), end = new Date(`${outD}T00:00:00`);
+      for (let i = 0; i < 62 && cur <= end; i++) { res.push(ymd(cur)); cur.setDate(cur.getDate() + 1); }
+      return res;
+    }
 
     function getFilteredRecords(ignoreDepotPos = false) {
       if (!userProfile) return [];
@@ -3164,7 +3605,8 @@
         const customSplit = (adj && typeof adj.d1_hours === "number" && typeof adj.d2_hours === "number")
           ? { d1Hours: adj.d1_hours, d2Hours: adj.d2_hours }
           : null;
-        const calc = calculateStrictHours(inDate, inTime, outDate, outTime, adj ? "ok" : r.flag, customSplit, driverCount);
+        const breakHours = typeof adj?.break_hours === "number" ? adj.break_hours : 0;
+        const calc = calculateStrictHours(inDate, inTime, outDate, outTime, adj ? "ok" : r.flag, customSplit, driverCount, breakHours, breakDaysOf(adj));
         const origCalc = calculateStrictHours(r.date, r.inTime, r.outDate || r.date, r.outTime, r.flag, null, 1);
         return { ...r, inDate, outDate, inTime, outTime, driverCount, calc, origCalc, adj, isPending: !adj && calc.needsReview };
       });
@@ -3175,6 +3617,7 @@
     // =========================================================
     function renderAll() {
       if (!userProfile) return;
+      syncFilterBar();
       const startStr = document.getElementById("filter-date-start").value;
       const endStr = document.getElementById("filter-date-end").value;
       latestPeriodDays = getDaysCountInRange(startStr, endStr);
@@ -3218,7 +3661,7 @@
         if (!empMap[groupKey]) {
           empMap[groupKey] = {
             empId: r.empId, name: r.name, position: posStr, depot: r.depot,
-            cohortKey, sumNorm: 0, sumOt: 0, totalHrs: 0, dayCells: {}, firstUid: r._uid
+            cohortKey, sumNorm: 0, sumOt: 0, totalHrs: 0, dayCells: {}, workDaySet: new Set(), firstUid: r._uid
           };
         }
         const e = empMap[groupKey];
@@ -3228,24 +3671,28 @@
 
         const d1 = parseInt(r.inDate.split("-")[2], 10);
         if (!e.dayCells[d1]) e.dayCells[d1] = [];
-
-        if (r.calc.isCrossDay && r.outDate > r.inDate) {
-          const d2 = parseInt(r.outDate.split("-")[2], 10);
-          const hasSplit = r.calc.hasManualSplit;
-          const div = r.driverCount === 2 ? 2 : 1;
-          e.dayCells[d1].push({ rec: r, part: "START", hours: hasSplit ? (r.calc.d1Hours / div) : r.calc.total, hasManualSplit: hasSplit });
-          if (d2 >= 1 && d2 <= 31) {
+        if (r.calc.isCrossDay && r.calc.hasManualSplit) {
+          // แบ่งชั่วโมงข้ามวัน (เช่น ตัดที่ 23:59): วันแรก = ถึงเวลาตัด, วันที่สอง = ส่วนที่เหลือ (หักเวลาพักตามวันที่ระบุ)
+          const dv = r.driverCount === 2 ? 2 : 1, bd = r.calc.breakDays;
+          let h1 = r.calc.d1Hours / dv, h2 = r.calc.d2Hours / dv;
+          if (bd) { h1 = Math.max(0, h1 - bd.d1); h2 = Math.max(0, h2 - bd.d2); }
+          e.dayCells[d1].push({ rec: r, part: "START", hours: h1, hasManualSplit: true });
+          if (String(r.outDate).slice(0, 7) === String(r.inDate).slice(0, 7)) {
+            const d2 = parseInt(String(r.outDate).split("-")[2], 10);
             if (!e.dayCells[d2]) e.dayCells[d2] = [];
-            e.dayCells[d2].push({ rec: r, part: "END", hours: hasSplit ? (r.calc.d2Hours / div) : null, hasManualSplit: hasSplit });
+            e.dayCells[d2].push({ rec: r, part: "END", hours: h2, hasManualSplit: true });
           }
         } else {
-          e.dayCells[d1].push({ rec: r, part: "SINGLE", hours: r.calc.total, hasManualSplit: true });
+          // ไม่แบ่งวัน: งานข้ามวันแสดงยอดรวมไว้ที่ "วันแรก" ช่องเดียว
+          e.dayCells[d1].push({ rec: r, part: "SINGLE", hours: r.calc.total, hasManualSplit: false });
         }
+        recordWorkDates(r).forEach(ds => e.workDaySet.add(ds));
       });
 
       const emps = Object.values(empMap).map(e => {
         const groupHeadcount = Math.max(1, cohortEmps[e.cohortKey]?.size || 1);
-        return { ...e, groupHeadcount, avgFormulaVal: e.totalHrs / (groupHeadcount * latestPeriodDays) };
+        const workDays = e.workDaySet.size;
+        return { ...e, groupHeadcount, workDays, avgPerDay: workDays > 0 ? e.totalHrs / workDays : 0, avgFormulaVal: e.totalHrs / (groupHeadcount * latestPeriodDays) };
       });
 
       document.getElementById("kpi-emps").textContent = emps.length.toLocaleString();
@@ -3415,14 +3862,12 @@
         const denom = empCount * Math.max(1, periodDays);
 
         const avgNorm = empCount > 0 ? Math.min(8, cell.normHrs / denom) : 0;
-        const avgNormGap = empCount > 0 ? Math.max(0, 8 - avgNorm) : 0;
-        const rawAvgOt = empCount > 0 ? cell.otHrs / denom : 0;
-        const avgOtWork = Math.min(4, rawAvgOt);
-        const avgOtGap = empCount > 0 ? Math.max(0, 4 - avgOtWork) : 0;
-        const avgOver12 = Math.max(0, rawAvgOt - 4);
-        const avgTotal = avgNorm + rawAvgOt;
+        const avgOt = empCount > 0 ? cell.otHrs / denom : 0; // ไม่ตัดเพดาน: เกิน 12 ก็แสดงต่อในแท่งเดียวกัน
+        const avgNormGap = empCount > 0 ? Math.max(0, 8 - avgNorm) : 0;  // ส่วนต่าง ชม.ทำงาน (ถึง 8)
+        const avgOtGap = empCount > 0 ? Math.max(0, 4 - avgOt) : 0;      // ส่วนต่าง OT (ถึง 12)
+        const avgTotal = avgNorm + avgOt;
 
-        return { depot: nd, empCount, avgNorm, avgNormGap, avgOtWork, avgOtGap, avgOver12, avgTotal };
+        return { depot: nd, empCount, avgNorm, avgOt, avgNormGap, avgOtGap, avgTotal };
       });
 
       const cw = container.clientWidth || container.parentElement?.clientWidth || 0;
@@ -3444,11 +3889,10 @@
         const cx = padL + idx * slotW + slotW / 2, bx = cx - barW / 2;
         if (b.empCount > 0) {
           const yNorm = yPos(b.avgNorm), hNorm = Math.max(0, yBase - yNorm), hNormGap = Math.max(0, yNorm - y8);
-          const yOt = yPos(8 + b.avgOtWork), hOt = Math.max(0, y8 - yOt), hOtGap = Math.max(0, yOt - y12);
-          const yOver = yPos(12 + b.avgOver12), hOver = b.avgOver12 > 0.01 ? Math.max(6, y12 - yOver) : 0;
-          const topBadgeY = hOver > 0 ? yOver : y12;
+          const yOt = yPos(8 + b.avgOt), hOt = Math.max(0, y8 - yOt), hOtGap = Math.max(0, yOt - y12);
+          const topY = Math.min(y12, yOt); // ตัวเลขรวมอยู่เหนือเส้น 12 หรือเหนือแท่ง OT ถ้าเกิน 12
 
-          svg += `<g class="bar-hover-group cursor-pointer" data-depot="${escapeAttr(b.depot)}" data-role="${escapeAttr(roleTitle)}" data-emps="${b.empCount}" data-days="${periodDays}" data-norm="${b.avgNorm.toFixed(2)}" data-normgap="${b.avgNormGap.toFixed(2)}" data-ot="${b.avgOtWork.toFixed(2)}" data-otgap="${b.avgOtGap.toFixed(2)}" data-over="${b.avgOver12.toFixed(2)}" data-total="${b.avgTotal.toFixed(2)}">`;
+          svg += `<g class="bar-hover-group cursor-pointer" data-depot="${escapeAttr(b.depot)}" data-role="${escapeAttr(roleTitle)}" data-emps="${b.empCount}" data-days="${periodDays}" data-norm="${b.avgNorm.toFixed(2)}" data-ot="${b.avgOt.toFixed(2)}" data-total="${b.avgTotal.toFixed(2)}">`;
           if (hNormGap > 0) svg += `<rect x="${bx}" y="${y8}" width="${barW}" height="${hNormGap}" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2" />`;
           if (hNorm > 0) {
             svg += `<rect x="${bx}" y="${yNorm}" width="${barW}" height="${hNorm}" fill="${cNorm}" rx="1.5" />`;
@@ -3457,10 +3901,9 @@
           if (hOtGap > 0) svg += `<rect x="${bx}" y="${y12}" width="${barW}" height="${hOtGap}" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 2" />`;
           if (hOt > 0) {
             svg += `<rect x="${bx}" y="${yOt}" width="${barW}" height="${hOt}" fill="${cOt}" rx="1.5" />`;
-            if (hOt >= 18) svg += `<text x="${cx}" y="${yOt + hOt / 2 + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">${b.avgOtWork.toFixed(1)}</text>`;
+            if (hOt >= 18) svg += `<text x="${cx}" y="${yOt + hOt / 2 + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">${b.avgOt.toFixed(1)}</text>`;
           }
-          if (hOver > 0) svg += `<rect x="${bx}" y="${yOver}" width="${barW}" height="${hOver}" rx="1.5" fill="${cOver}" />`;
-          svg += `<text x="${cx}" y="${topBadgeY - 6}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${hOver > 0 ? '#d97706' : '#0f172a'}">${b.avgOver12.toFixed(1)}</text></g>`;
+          svg += `<text x="${cx}" y="${topY - 6}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">${b.avgTotal.toFixed(1)}</text></g>`;
         } else {
           svg += `<text x="${cx}" y="${yBase - 8}" text-anchor="middle" font-size="11" fill="#94a3b8">-</text>`;
         }
@@ -3479,10 +3922,7 @@
             <div class="text-slate-300 mb-2">พนักงาน ${d.emps} คน • ตัวหาร ${d.days} วัน</div>
             <div class="space-y-1 border-t border-white/15 pt-1.5 tabular-nums">
               <div class="flex justify-between gap-4"><span class="text-slate-300">ชั่วโมงทำงานปกติ:</span><b>${d.norm} ชม.</b></div>
-              <div class="flex justify-between gap-4"><span class="text-slate-400">ส่วนต่าง ชม.ทำงาน:</span><span>${d.normgap} ชม.</span></div>
               <div class="flex justify-between gap-4"><span class="text-emerald-300">โอทีหลังเลิกงาน:</span><b class="text-emerald-300">${d.ot} ชม.</b></div>
-              <div class="flex justify-between gap-4"><span class="text-slate-400">ส่วนต่าง OT:</span><span>${d.otgap} ชม.</span></div>
-              ${Number(d.over) > 0 ? `<div class="flex justify-between gap-4"><span class="text-amber-300">เกินเป้า (&gt;12 ชม.):</span><b class="text-amber-300">+${d.over} ชม.</b></div>` : ""}
               <div class="flex justify-between gap-4 border-t border-white/15 pt-1 mt-1 text-white font-bold"><span>เฉลี่ยรวม/คน/วัน:</span><span>${d.total} ชม.</span></div>
             </div>`;
           tip.classList.remove("hidden");
@@ -3494,6 +3934,35 @@
         el.addEventListener("mouseleave", () => tip.classList.add("hidden"));
       });
     }
+
+    // ชี้ที่ค่า "เฉลี่ย/วันทำงาน" ในอันดับ → แสดง สะสม ÷ จำนวนวัน
+    (function bindLbAvgTip() {
+      const tip = document.getElementById("chart-tooltip");
+      const place = (ev) => {
+        tip.style.left = `${Math.max(8, Math.min(window.innerWidth - 260, ev.clientX - 200))}px`;
+        tip.style.top = `${ev.clientY + 18}px`;
+      };
+      document.addEventListener("mouseover", (ev) => {
+        const el = ev.target.closest && ev.target.closest(".lb-tipable");
+        if (!el || !tip) return;
+        tip.innerHTML = `
+          <div class="font-bold text-sm text-white mb-1.5">เฉลี่ย/วันทำงาน</div>
+          <div class="space-y-1 tabular-nums">
+            <div class="flex justify-between gap-6"><span class="text-slate-300">ชั่วโมงสะสม</span><b>${el.dataset.total} ชม.</b></div>
+            <div class="flex justify-between gap-6"><span class="text-slate-300">หารด้วย (วันที่ทำงานจริง)</span><b>${el.dataset.days} วัน</b></div>
+            <div class="flex justify-between gap-6 border-t border-white/15 pt-1 mt-1 text-white font-bold"><span>เฉลี่ย</span><span>${el.dataset.avg} ชม./วัน</span></div>
+          </div>`;
+        tip.classList.remove("hidden");
+        place(ev);
+      });
+      document.addEventListener("mousemove", (ev) => {
+        if (ev.target.closest && ev.target.closest(".lb-tipable")) place(ev);
+      });
+      document.addEventListener("mouseout", (ev) => {
+        const el = ev.target.closest && ev.target.closest(".lb-tipable");
+        if (el && tip) tip.classList.add("hidden");
+      });
+    })();
 
     // คลิกชื่อในอันดับ → ไปหน้าตารางรายเดือน เฉพาะพนักงานคนนั้น (ดูได้ทุกวัน) และมีปุ่มกลับไปอันดับ
     function syncLbBanner() {
@@ -3516,8 +3985,10 @@
     function renderAvgLeaderboard(emps) {
       const topBody = document.getElementById("top-avg-tbody");
       const lowBody = document.getElementById("low-avg-tbody");
-      const top10 = [...emps].sort((a, b) => b.avgFormulaVal - a.avgFormulaVal || b.totalHrs - a.totalHrs).slice(0, 10);
-      const low10 = [...emps].sort((a, b) => a.avgFormulaVal - b.avgFormulaVal || a.totalHrs - b.totalHrs).slice(0, 10);
+      // เฉลี่ย = ชั่วโมงสะสมของคนนั้น ÷ จำนวนวันที่ทำงานจริง (นับเฉพาะวันที่เข้า-ออกครบ ไม่นับวันที่ยังไม่สแกนออก)
+      const ranked = emps.filter(e => e.workDays > 0);
+      const top10 = [...ranked].sort((a, b) => b.avgPerDay - a.avgPerDay || b.totalHrs - a.totalHrs).slice(0, 10);
+      const low10 = [...ranked].sort((a, b) => a.avgPerDay - b.avgPerDay || a.totalHrs - b.totalHrs).slice(0, 10);
 
       const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
       const initial = name => {
@@ -3560,7 +4031,7 @@
                 <span class="lb-hnum"><b>${emp.totalHrs.toFixed(1)}</b> <small>ชม.</small></span>
               </div>
             </td>
-            <td class="lb-c text-right whitespace-nowrap"><span class="lb-avgpill ${isLow ? "lb-avgpill-low" : ""}">${emp.avgFormulaVal.toFixed(2)}</span>${GO}</td>
+            <td class="lb-c text-right whitespace-nowrap"><span class="lb-avgpill lb-tipable ${isLow ? "lb-avgpill-low" : ""}" data-total="${emp.totalHrs.toFixed(1)}" data-days="${emp.workDays}" data-avg="${emp.avgPerDay.toFixed(2)}">${emp.avgPerDay.toFixed(2)}</span>${GO}</td>
           </tr>`;
         }).join("");
       };
@@ -3601,13 +4072,17 @@
           : `แสดงเฉพาะ OT > 104 (${over104Count} คน)`;
       }
 
-      const displayEmps = filterOnlyOtOver104 ? emps.filter(e => e.sumOt > 104) : emps;
+      let displayEmps = filterOnlyOtOver104 ? emps.filter(e => e.sumOt > 104) : emps;
 
       const startVal = (document.getElementById("filter-date-start") || {}).value || "";
       const [sy, sm] = startVal.split("-").map(Number);
       const hasMonth = Number.isFinite(sy) && Number.isFinite(sm);
       const daysInMonth = hasMonth ? new Date(sy, sm, 0).getDate() : 31;
       const mxMonthKey = hasMonth ? `${sy}-${String(sm).padStart(2, "0")}` : "";
+      mxMonthCur = mxMonthKey;
+      if (selectedOffTypes.size && mxMonthKey) displayEmps = displayEmps.filter(e => hasOffType(e.empId, mxMonthKey));
+      const mxCanEdit = Boolean(mxMonthKey && hdCanEdit());
+      mxSyncBar(mxCanEdit);
       const now = new Date();
       const todayD = hasMonth && sy === now.getFullYear() && sm === now.getMonth() + 1 ? now.getDate() : -1;
       const dayInfo = [];
@@ -3625,13 +4100,16 @@
       thead.innerHTML = head + `<th class="mx-sum mx-sum-a" title="ชั่วโมงทำงานปกติสะสมของช่วงวันที่ที่เลือก (ไม่เกิน 8 ชม./วัน)">ชั่วโมงทำงานสะสม<small>ชม.รวม</small></th><th class="mx-sum mx-sum-b" title="ชั่วโมงโอทีสะสม เทียบกับเป้า 104 ชม./เดือน">OT รวม<small>เป้า 104 ชม.</small></th></tr>`;
 
       if (!displayEmps.length) {
-        tbody.innerHTML = `<tr><td colspan="34" class="py-10 text-slate-400 text-base text-center">${filterOnlyOtOver104 ? "ไม่พบพนักงานที่ OT หลังเลิกงานเกิน 104 ชม./เดือน" : "ไม่พบข้อมูล"}</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="34" class="py-10 text-slate-400 text-base text-center">${selectedOffTypes.size ? "ไม่พบพนักงานที่มีวันหยุดตามประเภทที่เลือกในเดือนนี้" : filterOnlyOtOver104 ? "ไม่พบพนักงานที่ OT หลังเลิกงานเกิน 104 ชม./เดือน" : "ไม่พบข้อมูล"}</td></tr>`;
         return;
       }
 
       const chip = (cls, uid, inner, title) =>
         `<button type="button" class="cell-badge mx-chip ${cls}" data-uid="${uid}" title="${title}">${inner}</button>`;
-      const tileFor = (hours, status) => hours > 12 ? "mx-over" : (status === "ot" ? "mx-ot-tile" : "mx-normal");
+      const tileFor = (hours) => hours > 12 ? "mx-high" : (hours >= 8 ? "mx-mid" : "mx-low");
+
+      mxEmpMap = {};
+      displayEmps.forEach(e => { mxEmpMap[e.empId] = { empId: e.empId, name: e.name, depot: e.depot, position: e.position }; });
 
       tbody.innerHTML = displayEmps.map(emp => {
         const isOver104 = emp.sumOt > 104;
@@ -3641,16 +4119,29 @@
         const posShort = displayPosition(emp.position);
         const otPct = Math.min(100, (emp.sumOt / 104) * 100);
 
-        let row = `<tr class="${isOver104 ? "mx-hot" : ""}"><td class="mx-name"><div class="mx-who"><div class="mx-who-text"><div class="mx-who-top"><span class="mx-who-name">${emp.name}</span>${hotTag}</div><div class="mx-who-sub" title="${displayPosition(emp.position)} · ${normalizeDepot(emp.depot)}"><span class="id">${emp.empId}</span> · ${posShort} · ${normalizeDepot(emp.depot)}</div></div></div></td>`;
+        const wkList = mxMonthKey ? mxWeeklyOf(emp.empId, mxMonthKey) : [];
+        const wkSetE = new Set(wkList);
+        const wkTag = wkList.length ? `<span class="mx-wk-tag" title="หยุดประจำทุกวัน${wkList.map(w => MX_WEEKDAYS[w]).join(", ")}">↻ ${wkList.map(w => MX_WEEKDAYS[w]).join(" ")}</span>` : "";
+        const wkBtn = mxCanEdit ? `<button type="button" class="mx-wk-btn" data-emp="${escapeAttr(emp.empId)}" title="ตั้งวันหยุดประจำสัปดาห์ (เช่น หยุดทุกวันเสาร์)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/><path d="M9 15.5a3 3 0 015-1.7M15 15.5a3 3 0 01-5 1.7"/></svg></button>` : "";
 
+        let row = `<tr class="${isOver104 ? "mx-hot" : ""}"><td class="mx-name"><div class="mx-who"><div class="mx-who-text"><div class="mx-who-top"><span class="mx-who-name">${emp.name}</span>${wkTag}${hotTag}${wkBtn}</div><div class="mx-who-sub" title="${displayPosition(emp.position)} · ${normalizeDepot(emp.depot)}"><span class="id">${emp.empId}</span> · ${posShort} · ${normalizeDepot(emp.depot)}</div></div></div></td>`;
+
+        const offId = mxMonthKey ? hdDocId(mxMonthKey, emp.empId) : "";
+        const offDays = offId ? hdDays(offId) : {};
+        const offSaved = offId ? hdSavedDays(offId) : {};
+        const offDirty = Boolean(offId && dayOffDraft[offId]);
         for (let d = 1; d <= 31; d++) {
           const items = emp.dayCells[d];
           const tdCls = `mx-day ${dayInfo[d].we ? "mx-we" : ""}`;
-          const offCode = mxMonthKey ? getDayOffCode(emp.empId, mxMonthKey, d) : "";
+          const offCode = offDays[String(d)] || "";   // รวมที่แก้ไขแล้วแต่ยังรอบันทึก
+          const canCell = mxCanEdit && !dayInfo[d].na;
+          const edAttr = canCell ? ` data-emp="${escapeAttr(emp.empId)}" data-d="${d}" data-code="${offCode}"` : "";
+          const dirtyCls = canCell && offDirty && (offSaved[String(d)] || "") !== offCode ? " mx-dirty" : "";
           if (!items?.length) {
+            const emptyCls = `${tdCls}${canCell ? " mx-clk" : ""}${dirtyCls}`;
             row += offCode
-              ? `<td class="${tdCls}"><span class="mx-off mx-off-${offCode}" title="${DAYOFF[offCode].tip}">${DAYOFF[offCode].label}</span></td>`
-              : `<td class="${tdCls}"></td>`;
+              ? `<td class="${emptyCls}"${edAttr}><span class="mx-off mx-off-${offCode}${dayInfo[d].wd !== null && wkSetE.has(dayInfo[d].wd) && (offCode === "H" || offCode === "P") ? " mx-rule" : ""}" title="${DAYOFF[offCode].tip}${dayInfo[d].wd !== null && wkSetE.has(dayInfo[d].wd) ? " (หยุดประจำสัปดาห์)" : ""}">${DAYOFF[offCode].label}</span></td>`
+              : `<td class="${emptyCls}"${edAttr}></td>`;
             continue;
           }
 
@@ -3675,16 +4166,21 @@
             if (isConfirmed && st !== "missing") cls += " mx-done";
             const txt = st === "missing" ? r.calc.label : h.toFixed(1);
             const inner = isTwoDrivers && st !== "missing" ? `<span>${txt}</span><em>2 คน</em>` : `<span>${txt}</span>`;
-            return chip(cls, uid, inner, r.calc.label || "");
+            const brkH = r.calc.breakHours || 0;
+            if (brkH > 0 && st !== "missing") cls += " mx-brk";
+            let ttl = r.calc.label || "";
+            if (r.calc.isCrossDay && r.outDate > r.inDate && st !== "missing") ttl = `ข้ามวัน ${formatShortDM(r.inDate)} - ${formatShortDM(r.outDate)} • รวม ${h.toFixed(1)} ชม.`;
+            if (brkH > 0 && st !== "missing") ttl += ` • หักเวลาพัก ${brkH.toFixed(2)} ชม.`;
+            return chip(cls, uid, inner, ttl);
           }).join("");
 
-          row += `<td class="${tdCls}${offCode ? " mx-onoff" : ""}"${offCode ? ` title="ทำงานใน${offCode === "H" ? "วันหยุด" : "วัน" + DAYOFF[offCode].label}"` : ""}><div class="mx-stack ${items.length > 1 ? "mx-many" : ""}">${chips}</div></td>`;
+          row += `<td class="${tdCls}${offCode ? " mx-onoff mx-onoff-" + offCode : ""}${dirtyCls}"${edAttr}${offCode ? ` title="${mxWorkTip(offCode)}"` : ""}><div class="mx-stack ${items.length > 1 ? "mx-many" : ""}">${offCode ? mxWithCrown(chips, offCode) : chips}</div></td>`;
         }
 
         return row + `<td class="mx-sum mx-sum-a">${emp.sumNorm.toFixed(0)}</td><td class="mx-sum mx-sum-b"><div class="mx-ot ${isOver104 ? "hot" : (otPct >= 80 ? "warn" : "")}" title="OT ${emp.sumOt.toFixed(1)} จาก 104 ชม."><b>${emp.sumOt.toFixed(1)}<em>/104</em></b><span class="bar"><u style="width:${otPct.toFixed(0)}%"></u></span></div></td></tr>`;
       }).join("");
 
-      tbody.querySelectorAll(".cell-badge").forEach(el => el.addEventListener("click", () => openDrawer(el.dataset.uid)));
+      tbody.querySelectorAll(".cell-badge").forEach(el => el.addEventListener("click", () => { if (mxEdit) return; openDrawer(el.dataset.uid); }));
 
       if (!tbody.dataset.linkBound) {
         tbody.dataset.linkBound = "1";
@@ -3763,9 +4259,7 @@
         let hrsTxt = "-";
         if (r.calc.rawTotal > 0) {
           if (r.calc.isCrossDay) {
-            hrsTxt = r.calc.hasManualSplit
-              ? `<b>${r.calc.total.toFixed(1)} ชม.</b> <span class="text-xs text-emerald-600 font-medium">(${formatShortDM(r.inDate)}: ${r.calc.d1Hours.toFixed(1)} | ${formatShortDM(r.outDate)}: ${r.calc.d2Hours.toFixed(1)})</span>${driverPill}`
-              : `<b>${r.calc.rawTotal.toFixed(1)} ชม.</b> <span class="text-xs text-indigo-600 font-medium">(รวมไว้วันแรก • รอแบ่ง)</span>`;
+            hrsTxt = `<b>${r.calc.total.toFixed(1)} ชม.</b> <span class="text-xs text-indigo-600 font-medium">(ข้ามวัน • นับรวมวันที่ ${formatShortDM(r.inDate)})</span>${driverPill}`;
           } else {
             hrsTxt = `<b>${r.calc.total.toFixed(1)} ชม.</b>${driverPill}`;
           }
@@ -3866,7 +4360,15 @@
         : adjLogs.map(a => {
             const dCount = a.driver_count === 2 ? 2 : 1;
             const customSplit = (typeof a.d1_hours === "number" && typeof a.d2_hours === "number") ? { d1Hours: a.d1_hours, d2Hours: a.d2_hours } : null;
-            const c = calculateStrictHours(a.in_date || a.date, a.in_time, a.out_date || a.date, a.out_time, "ok", customSplit, dCount);
+            const c = calculateStrictHours(a.in_date || a.date, a.in_time, a.out_date || a.date, a.out_time, "ok", customSplit, dCount, typeof a.break_hours === "number" ? a.break_hours : 0, breakDaysOf(a));
+            let brkWhere = "";
+            if (c.breakDays) {
+              const parts = [];
+              if (c.breakDays.d1 > 0) parts.push(`${formatShortDM(a.in_date || a.date)}: ${c.breakDays.d1.toFixed(2)}`);
+              if (c.breakDays.d2 > 0) parts.push(`${formatShortDM(a.out_date || a.date)}: ${c.breakDays.d2.toFixed(2)}`);
+              brkWhere = parts.length ? ` (${parts.join(" | ")})` : "";
+            }
+            const breakTag = c.breakHours > 0 ? `<span class="ml-1.5 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">พัก ${c.breakHours.toFixed(2)} ชม.${brkWhere}</span>` : "";
             const driverTag = `<span class="ml-1.5 px-2 py-0.5 rounded-full text-[11px] font-bold ${dCount === 2 ? 'bg-sky-100 text-sky-700' : 'bg-slate-100 text-slate-700'}">${dCount} คน</span>`;
             const splitBadge = c.isCrossDay && c.hasManualSplit
               ? `<span class="ml-1.5 px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-xs font-semibold">วันแรก ${c.d1Hours.toFixed(1)} + วันที่สอง ${c.d2Hours.toFixed(1)} ชม.</span>${driverTag}`
@@ -3877,7 +4379,7 @@
               <td class="py-3.5 px-4 font-semibold">${a.emp_id} ${a.empName}</td>
               <td class="py-3.5 px-4">${displayPosition(a.posName) || "-"}</td>
               <td class="py-3.5 px-4">${normalizeDepot(a.depot)}</td>
-              <td class="py-3.5 px-4 font-semibold tabular-nums">${a.in_time} - ${a.out_time} ${splitBadge}</td>
+              <td class="py-3.5 px-4 font-semibold tabular-nums">${a.in_time} - ${a.out_time} ${splitBadge}${breakTag}</td>
               <td class="py-3.5 px-4">${a.note || "-"}</td>
               <td class="py-3.5 px-4 text-xs text-slate-500">${actorBadge(a)}<div class="mt-1">${a.updated_by || "-"}</div></td>
               <td class="py-3.5 px-4 text-center whitespace-nowrap">
@@ -3901,7 +4403,7 @@
           const { id, name, date } = b.dataset;
           openConfirmModal(
             "ยืนยันยกเลิกการแก้ไขและคืนค่าเดิม",
-            `ต้องการยกเลิกการแก้ไขของ ${name} (วันที่ ${formatDateDMY(date)}) และคืนค่ากลับเป็นเวลาเดิมจากเครื่องสแกนใช่หรือไม่?`,
+            `ต้องการยกเลิกการแก้ไขของ ${name} (วันที่ ${formatDateDMY(date)}) และคืนค่ากลับเป็นเวลาเดิมจากไฟล์สแกนใช่หรือไม่?`,
             () => revertAdjustment(id, name)
           );
         });
@@ -3990,9 +4492,11 @@
     const mxFmt = (m) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
     const mxEl = (id) => document.getElementById(id);
 
+    let splitOptOut = false; // งานข้ามวัน: แบ่งชั่วโมงเป็น 2 วันโดยอัตโนมัติ ยกเว้นผู้ใช้กด "ยกเลิกข้ามวัน"
     function isCrossMode() {
-      const a = mxEl("edit-in-date").value, b = mxEl("edit-out-date").value;
-      return Boolean(a && b && b > a);
+      if (splitOptOut) return false;
+      const s = getRawShiftSpan();
+      return Boolean(s && s.isCrossDay);
     }
 
     // Day 1 Out / Day 2 In are only used for cross-day jobs; "23:59" is treated as end of day (24:00)
@@ -4004,77 +4508,180 @@
       const b2 = mxEl("edit-d1-out").value === "23:59" ? 1440 : b;
       res.d1OutLabel = b2 === 1440 ? "24:00" : mxEl("edit-d1-out").value;
       const errs = [];
-      if (b2 <= a) errs.push("วันที่ 1: เวลาออกต้องหลังเวลาเข้า"); else res.d1 = Math.round((b2 - a) / 60 * 10) / 10;
-      if (d <= c) errs.push("วันที่ 2: เวลาออกต้องหลังเวลาเข้า"); else res.d2 = Math.round((d - c) / 60 * 10) / 10;
+      if (b2 <= a) errs.push("วันที่ 1: เวลาตัดต้องหลังเวลาเข้า"); else res.d1 = Math.round((b2 - a) / 60 * 100) / 100;
+      if (d <= c) errs.push("วันที่ 2: เวลาออกต้องหลังเวลาเริ่ม"); else res.d2 = Math.round((d - c) / 60 * 100) / 100;
       res.msg = errs.join(" • ");
       return res;
     }
 
-    function splitDaySub(v) {
+    function splitDaySub(v, brk = 0, div = 1) {
       if (v === null) return "-";
+      if (brk > 0) {
+        const net = Math.max(0, v / div - brk), cap = Math.min(net, 12);
+        return `พัก ${brk.toFixed(2)} ชม. → สุทธิ ${net.toFixed(1)} ชม. • ปกติ ${Math.min(cap, 8).toFixed(1)} / OT ${Math.max(0, cap - 8).toFixed(1)}`;
+      }
       const capped = Math.min(v, 12);
       const txt = `ปกติ ${Math.min(capped, 8).toFixed(1)} / OT ${Math.max(0, capped - 8).toFixed(1)}`;
       return v > 12 ? `${txt} · เกิน 12 ชม. (นับ 12)` : txt;
     }
 
-    // show/hide the Day 2 block and put the Out field where it belongs
     function applyDayMode() {
-      const cross = isCrossMode();
-      mxEl("day2-block").classList.toggle("hidden", !cross);
-      const out = mxEl("fld-out"), d1o = mxEl("fld-d1out");
-      if (cross) { mxEl("slot-d1-out").appendChild(d1o); mxEl("slot-d2-out").appendChild(out); }
-      else { mxEl("slot-d1-out").appendChild(out); mxEl("fld-holder").appendChild(d1o); }
-      mxEl("day1-title").textContent = cross ? "วันที่ 1" : "วันที่ทำงาน";
-      mxEl("btn-toggle-cross").textContent = cross ? "ยกเลิกข้ามวัน (ใช้วันเดียว)" : "+ งานข้ามวัน (เพิ่มวันที่ 2)";
+      brkSyncDayUI();
       syncSplitUI();
     }
 
+    // ช่องวันที่/เวลาในโหมดแบ่งวัน เป็นตัวแทน (proxy) ของช่องหลัก — แก้ที่ไหนก็ซิงก์ถึงกัน
+    const SPLIT_PROXY = [["s1-date", "edit-in-date"], ["s1-in", "edit-in"], ["s2-date", "edit-out-date"], ["s2-out", "edit-out"]];
+    SPLIT_PROXY.forEach(([p, real]) => mxEl(p).addEventListener("input", () => {
+      mxEl(real).value = mxEl(p).value;
+      mxEl(real).dispatchEvent(new Event("input", { bubbles: true }));
+    }));
+    const splitPullProxies = () => SPLIT_PROXY.forEach(([p, real]) => { if (mxEl(p).value !== mxEl(real).value) mxEl(p).value = mxEl(real).value; });
+
     function syncSplitUI() {
       const span = getRawShiftSpan();
-      const splitBox = mxEl("cross-day-split-box");
+      const cross = Boolean(span && span.isCrossDay);
+      if (!cross) splitOptOut = false;
+      const on = cross && !splitOptOut;
+      mxEl("tm-simple").classList.toggle("hidden", on);
+      mxEl("split-box").classList.toggle("hidden", !on);
+      mxEl("cross-off-box").classList.toggle("hidden", !(cross && !on));
 
-      if (!isCrossMode()) {
-        splitBox.classList.add("hidden");
-        mxEl("split-d1-hours").value = ""; mxEl("split-d2-hours").value = "";
-        updateTotalsFromOfficerInput(span ? span.totalHours : 0, null, null, false);
-        return;
+      if (on) {
+        splitPullProxies();
+        brkAutoAssign();
+        const r = calcCrossDays();
+        const bd = brkByDay();
+        const dv = parseInt(mxEl("edit-driver-count").value || "1", 10) === 2 ? 2 : 1;
+        const dm = (id) => { const d = mxEl(id).value; return d ? formatShortDM(d) : "-"; };
+        const net = (v, brk) => v === null ? null : Math.max(0, v / dv - brk);
+        const n1 = net(r.d1, bd.d1), n2 = net(r.d2, bd.d2);
+        const paint = (id, n) => {
+          const el = mxEl(id);
+          el.className = "db-h" + (n === null ? "" : n > 12 ? " h-high" : n >= 8 ? " h-mid" : " h-low");
+          el.innerHTML = `<b>${n === null ? "-" : n.toFixed(1)}</b><span>ชม.</span>`;
+        };
+        paint("split-h1", n1); paint("split-h2", n2);
+        mxEl("split-sub1").textContent = `${r.d1OutLabel === "24:00" ? "ออก 24:00 (สิ้นวัน) • " : ""}${splitDaySub(r.d1, bd.d1, dv)}`;
+        mxEl("split-sub2").textContent = splitDaySub(r.d2, bd.d2, dv);
+        mxEl("split-d1-hours").value = r.d1 === null ? "" : String(r.d1);
+        mxEl("split-d2-hours").value = r.d2 === null ? "" : String(r.d2);
+        const both = r.d1 !== null && r.d2 !== null;
+        const tot = both ? n1 + n2 : null;
+        mxEl("split-total-pill").textContent = both ? `รวม ${tot.toFixed(1)} ชม.` : "รวม - ชม.";
+        const sum = mxEl("split-sum");
+        sum.classList.toggle("warn", Boolean(r.msg));
+        sum.innerHTML = r.msg ? `<span>⚠ ${r.msg}</span>` : "";
+        if (both) {
+          updateTotalsFromOfficerInput(r.d1 + r.d2, r.d1, r.d2, true);
+          return;
+        }
       }
-
-      splitBox.classList.remove("hidden");
-      const inDate = mxEl("edit-in-date").value, outDate = mxEl("edit-out-date").value;
-      const r = calcCrossDays();
-      mxEl("input-d1-title").textContent = `วันที่ ${formatShortDM(inDate)}`;
-      mxEl("input-d2-title").textContent = `วันที่ ${formatShortDM(outDate)}`;
-      mxEl("split-d1-range").textContent = `เข้า ${mxEl("edit-in").value || "--:--"} → ออก ${r.d1OutLabel}`;
-      mxEl("split-d2-range").textContent = `เข้า ${mxEl("edit-d2-in").value || "--:--"} → ออก ${mxEl("edit-out").value || "--:--"}`;
-      mxEl("split-d1-show").textContent = r.d1 === null ? "-" : r.d1.toFixed(1);
-      mxEl("split-d2-show").textContent = r.d2 === null ? "-" : r.d2.toFixed(1);
-      mxEl("split-d1-hours").value = r.d1 === null ? "" : r.d1.toFixed(1);
-      mxEl("split-d2-hours").value = r.d2 === null ? "" : r.d2.toFixed(1);
-      mxEl("split-d1-sub").textContent = splitDaySub(r.d1);
-      mxEl("split-d2-sub").textContent = splitDaySub(r.d2);
-
-      const sum = (r.d1 || 0) + (r.d2 || 0);
-      mxEl("split-raw-badge").textContent = `รวม ${sum.toFixed(1)} ชม.`;
-      const sumLine = mxEl("split-sum-line");
-      sumLine.classList.toggle("warn", Boolean(r.msg));
-      sumLine.innerHTML = `<span>รวมสองวัน ${sum.toFixed(1)} ชม.</span><span>${r.msg ? "⚠ " + r.msg : ""}</span>`;
-
-      updateTotalsFromOfficerInput(span ? span.totalHours : 0, r.d1, r.d2, true);
+      updateTotalsFromOfficerInput(span ? span.totalHours : 0, null, null, false);
     }
+
+    mxEl("btn-split-midnight").addEventListener("click", () => {
+      splitOptOut = false;
+      mxEl("edit-d1-out").value = "23:59";
+      mxEl("edit-d2-in").value = "00:00";
+      applyDayMode();
+    });
+    mxEl("btn-clear-split").addEventListener("click", () => { splitOptOut = true; applyDayMode(); });
+
+    // ---------- เวลาพัก (พขร.) ----------
+    function brkDuration(from, to) {
+      const a = mxToMin(from), b = mxToMin(to);
+      if (a === null || b === null) return null;
+      let d = b - a; if (d < 0) d += 1440; // พักข้ามเที่ยงคืน
+      return d / 60;
+    }
+    function brkReadRows() {
+      const cross = isCrossMode();
+      return Array.from(document.querySelectorAll("#break-rows .brk-row")).map(row => {
+        const from = row.querySelector(".brk-from").value, to = row.querySelector(".brk-to").value;
+        const day = cross && row.querySelector(".brk-day").value === "2" ? 2 : 1;
+        return { row, from, to, day, hrs: brkDuration(from, to) };
+      });
+    }
+    // เวลาพักรวมแยกตามวัน (งานข้ามวัน): d1 = วันที่ 1, d2 = วันที่ 2
+    function brkByDay() {
+      const o = { d1: 0, d2: 0 };
+      brkReadRows().forEach(x => { if (x.hrs) o[x.day === 2 ? "d2" : "d1"] += x.hrs; });
+      o.d1 = Math.round(o.d1 * 100) / 100; o.d2 = Math.round(o.d2 * 100) / 100;
+      return o;
+    }
+    function brkDayLabel(n) {
+      const d = n === 1 ? mxEl("edit-in-date").value : mxEl("edit-out-date").value;
+      return `พักในวันที่ ${n}${d ? " • " + formatShortDM(d) : ""}`;
+    }
+    // ช่วงพักอยู่ในช่วงทำงานของวันไหน (ถ้าอยู่ได้ทั้งสองวัน เลือกวันที่ 1 ก่อน)
+    function brkAutoDay(from) {
+      const f = mxToMin(from); if (f === null) return 1;
+      const a = mxToMin(mxEl("edit-in").value), d1v = mxEl("edit-d1-out").value, b = d1v === "23:59" ? 1440 : mxToMin(d1v);
+      const c2 = mxToMin(mxEl("edit-d2-in").value), d = mxToMin(mxEl("edit-out").value);
+      if (a !== null && b !== null && f >= a && f <= b) return 1;
+      if (c2 !== null && d !== null && f >= c2 && f <= d) return 2;
+      return 1;
+    }
+    function brkAutoAssign() {
+      if (!isCrossMode()) return;
+      document.querySelectorAll("#break-rows .brk-row").forEach(row => {
+        if (row.dataset.auto !== "1") return;
+        row.querySelector(".brk-day").value = String(brkAutoDay(row.querySelector(".brk-from").value));
+      });
+    }
+    function brkSyncDayUI() {
+      const cross = isCrossMode();
+      document.getElementById("break-rows").classList.toggle("is-cross", cross);
+      document.querySelectorAll("#break-rows .brk-day").forEach(sel => {
+        const v = sel.value;
+        sel.innerHTML = `<option value="1">${brkDayLabel(1)}</option><option value="2">${brkDayLabel(2)}</option>`;
+        sel.value = cross && v === "2" ? "2" : "1";
+      });
+    }
+    const brkTotalHours = () => Math.round(brkReadRows().reduce((s, x) => s + (x.hrs || 0), 0) * 100) / 100;
+    const brkHM = (h) => { const m = Math.round(h * 60); return m >= 60 ? `${Math.floor(m / 60)} ชม. ${m % 60} นาที` : `${m} นาที`; };
+    function addBreakRow(from = "", to = "", day = null) {
+      const wrap = document.createElement("div");
+      wrap.className = "brk-row";
+      wrap.dataset.auto = day ? "0" : "1"; // ถ้ามีวันที่บันทึกไว้แล้วใช้ตามนั้น ไม่เดาใหม่
+      wrap.innerHTML = `<select class="brk-day" aria-label="พักในวันไหน"></select><input type="time" class="brk-from" value="${from}" aria-label="เริ่มพัก" /><span class="brk-to-lb">ถึง</span><input type="time" class="brk-to" value="${to}" aria-label="สิ้นสุดพัก" /><span class="brk-dur">-</span><button type="button" class="brk-del" aria-label="ลบช่วงนี้">✕</button>`;
+      document.getElementById("break-rows").appendChild(wrap);
+      const canEdit = canUserEditDrawer();
+      wrap.querySelectorAll("input,button,select").forEach(el => { el.disabled = !canEdit; });
+      brkSyncDayUI();
+      if (day) wrap.querySelector(".brk-day").value = day === 2 && isCrossMode() ? "2" : "1";
+      wrap.querySelector(".brk-day").addEventListener("change", () => { wrap.dataset.auto = "0"; brkRefresh(); });
+      wrap.querySelector(".brk-from").addEventListener("input", brkRefresh);
+      wrap.querySelector(".brk-to").addEventListener("input", brkRefresh);
+      wrap.querySelector(".brk-del").addEventListener("click", () => { wrap.remove(); brkRefresh(); });
+      brkRefresh();
+    }
+    function brkRefresh() {
+      brkReadRows().forEach(x => { x.row.querySelector(".brk-dur").textContent = x.hrs === null ? "-" : `${x.hrs.toFixed(2)} ชม.`; });
+      syncSplitUI(); // คำนวณชั่วโมงสุทธิใหม่
+    }
+    document.getElementById("btn-add-break").addEventListener("click", () => addBreakRow());
 
     function updateTotalsFromOfficerInput(rawTotal, d1Val, d2Val, isCrossDay) {
       const dCount = parseInt(document.getElementById("edit-driver-count").value || "1", 10) === 2 ? 2 : 1;
       const divisor = dCount === 2 ? 2 : 1;
+      const brk = brkTotalHours();
       let displayTotal = rawTotal / divisor, normal = 0, ot = 0;
+      let gross = displayTotal, dayBrkWarn = 0;
 
       if (isCrossDay && d1Val !== null && d2Val !== null) {
-        const adj1 = d1Val / divisor, adj2 = d2Val / divisor;
+        let adj1 = d1Val / divisor, adj2 = d2Val / divisor;
+        gross = adj1 + adj2;
+        const bd = brkByDay(); // พักวันไหน หักจากวันนั้น
+        dayBrkWarn = bd.d1 > adj1 + 0.001 ? 1 : (bd.d2 > adj2 + 0.001 ? 2 : 0);
+        adj1 = Math.max(0, adj1 - bd.d1); adj2 = Math.max(0, adj2 - bd.d2);
         displayTotal = adj1 + adj2;
         const c1 = Math.min(adj1, 12), c2 = Math.min(adj2, 12);
         normal = Math.min(c1, 8) + Math.min(c2, 8);
         ot = Math.max(0, c1 - 8) + Math.max(0, c2 - 8);
       } else {
+        displayTotal = Math.max(0, displayTotal - brk);
         const cap = Math.min(displayTotal, 12);
         normal = Math.min(cap, 8);
         ot = Math.max(0, cap - 8);
@@ -4083,45 +4690,26 @@
       document.getElementById("live-total").textContent = `${displayTotal.toFixed(1)} ชม.`;
       document.getElementById("live-normal").textContent = normal.toFixed(1);
       document.getElementById("live-ot").textContent = ot.toFixed(1);
+
+      document.getElementById("brk-total").textContent = brk.toFixed(2);
+      document.getElementById("brk-total-hm").textContent = brk > 0 ? `ชม. (${brkHM(brk)})` : "ชม.";
+      document.getElementById("brk-net").textContent = displayTotal.toFixed(2);
+      const warn = brk > gross + 0.001 || dayBrkWarn > 0;
+      document.getElementById("brk-sum").classList.toggle("warn", warn);
+      document.getElementById("brk-hint").textContent = warn
+        ? (dayBrkWarn > 0 ? `⚠ เวลาพักของวันที่ ${dayBrkWarn} มากกว่าชั่วโมงทำงานของวันนั้น กรุณาตรวจสอบวันที่พัก` : "⚠ เวลาพักรวมมากกว่าชั่วโมงทำงาน กรุณาตรวจสอบเวลาพัก")
+        : (isCrossDay ? "งานข้ามวัน: เลือกว่าแต่ละช่วงพักอยู่ในวันที่ 1 หรือวันที่ 2 ระบบหักจากชั่วโมงของวันนั้น • พักข้ามเที่ยงคืนให้ใส่เวลาสิ้นสุดน้อยกว่าเวลาเริ่มได้"
+          : "กรอกช่วงที่พัก (เริ่ม – สิ้นสุด) ระบบรวมเวลาพักให้ แล้วหักออกจากชั่วโมงทำงาน • พักข้ามเที่ยงคืนให้ใส่เวลาสิ้นสุดน้อยกว่าเวลาเริ่มได้");
     }
 
     ["edit-in", "edit-out", "edit-d1-out", "edit-d2-in"].forEach(id => mxEl(id).addEventListener("input", () => syncSplitUI()));
     mxEl("edit-in-date").addEventListener("input", () => {
-      // single-day job: keep the end date in step with the start date
-      if (mxEl("day2-block").classList.contains("hidden")) mxEl("edit-out-date").value = mxEl("edit-in-date").value;
+      // ถ้ายังไม่เคยเลือกวันออกเอง ให้วันออก = วันเข้า (ปรับเป็นวันถัดไปได้ด้วยตนเอง)
+      if (!mxEl("edit-out-date").value || mxEl("edit-out-date").value < mxEl("edit-in-date").value) mxEl("edit-out-date").value = mxEl("edit-in-date").value;
       applyDayMode();
     });
     mxEl("edit-out-date").addEventListener("input", applyDayMode);
-    mxEl("btn-toggle-cross").addEventListener("click", () => {
-      if (isCrossMode()) {
-        mxEl("edit-out-date").value = mxEl("edit-in-date").value;
-      } else {
-        const base = mxEl("edit-in-date").value;
-        if (!base) return;
-        const d = new Date(`${base}T00:00:00`); d.setDate(d.getDate() + 1);
-        mxEl("edit-out-date").value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-        if (!mxEl("edit-d1-out").value) mxEl("edit-d1-out").value = "23:59";
-        if (!mxEl("edit-d2-in").value) mxEl("edit-d2-in").value = "00:00";
-      }
-      applyDayMode();
-    });
 
-    document.getElementById("btn-clear-split").addEventListener("click", async () => {
-      if (!activeEditContext || !canUserEditDrawer()) return;
-      try {
-        await deleteDoc(doc(db, "adjustments", activeEditContext.adjKey));
-        delete adjustmentsMap[activeEditContext.adjKey];
-        document.getElementById("split-d1-hours").value = "";
-        document.getElementById("split-d2-hours").value = "";
-        document.getElementById("split-clear-wrap").classList.add("hidden");
-        mxEl("edit-d1-out").value = "23:59"; mxEl("edit-d2-in").value = "00:00";
-        syncSplitUI();
-        renderAll();
-        showToast("ล้างค่าที่แบ่งแล้ว กลับไปรวมยอดไว้ที่วันแรก");
-      } catch (err) {
-        showToast("ล้างค่าไม่สำเร็จ: " + err.message);
-      }
-    });
 
     function openDrawer(uid) {
       const raw = attendanceData.find(r => r._uid === uid);
@@ -4153,12 +4741,22 @@
       }
 
       const logs = raw.logs?.length ? raw.logs : [`เข้า: ${raw.inTime || "-"} / ออก: ${raw.outTime || "-"}`];
+      // log มีแค่ วัน/เดือน → เติมปีให้เต็ม (เลือกปีที่ใกล้วันที่ของรายการที่สุด รองรับข้ามปี)
+      const lgFullDate = (dm) => {
+        const [ld, lm] = dm.split("/").map(Number);
+        const [by, bm, bd] = String(raw.date).split("-").map(Number);
+        if (!by) return dm;
+        const base = new Date(by, bm - 1, bd).getTime();
+        let best = by, bestDiff = Infinity;
+        [by - 1, by, by + 1].forEach(y => { const diff = Math.abs(new Date(y, lm - 1, ld).getTime() - base); if (diff < bestDiff) { bestDiff = diff; best = y; } });
+        return `${String(ld).padStart(2, "0")}/${String(lm).padStart(2, "0")}/${best}`;
+      };
       document.getElementById("drawer-logs").innerHTML = logs.map(l => {
         const m = String(l).trim().match(/^(\d{1,2}\/\d{1,2})\s+(\d{1,2}:\d{2})\s+(IN|OUT)\b\s*(.*)$/i);
-        if (!m) return `<div class="lg-row"><span class="lg-time" style="font-size:15px">${escapeAttr(l)}</span></div>`;
+        if (!m) return `<div class="lg-row"><span class="lg-time" style="font-size:15px;grid-column:1/-1">${escapeAttr(l)}</span></div>`;
         const isIn = m[3].toUpperCase() === "IN";
         const note = m[4].replace(/[()]/g, "").trim();
-        return `<div class="lg-row"><span class="lg-badge ${isIn ? "in" : "out"}">${isIn ? "เข้า" : "ออก"}</span><span class="lg-time">${m[2]}</span><span class="lg-date">${m[1]}</span>${note ? `<span class="lg-note">${escapeAttr(note)}</span>` : ""}</div>`;
+        return `<div class="lg-row"><span class="lg-badge ${isIn ? "in" : "out"}">${isIn ? "เข้า" : "ออก"}</span><span class="lg-time">${m[2]}</span><span class="lg-date">${lgFullDate(m[1])}</span>${note ? `<span class="lg-note">${escapeAttr(note)}</span>` : ""}</div>`;
       }).join("");
 
       document.getElementById("edit-in-date").value = adj?.in_date || raw.date;
@@ -4174,6 +4772,8 @@
       else if (typeof adj?.d2_hours === "number" && mxToMin(adj.out_time) !== null) d2i = mxFmt(Math.max(0, mxToMin(adj.out_time) - Math.round(adj.d2_hours * 60)));
       mxEl("edit-d1-out").value = d1o;
       mxEl("edit-d2-in").value = d2i;
+      // รายการที่เคยบันทึกแบบไม่แบ่งวัน เปิดมาแบบไม่แบ่ง (กดแบ่งใหม่ได้) / รายการใหม่ข้ามวัน แบ่งอัตโนมัติ
+      splitOptOut = Boolean(adj && !(typeof adj.d1_hours === "number" && typeof adj.d2_hours === "number"));
 
       const canEdit = canUserEditDrawer();
       const isOfficerMode = Boolean(userProfile.permissions.can_adjust_allowance && activeTab === "matrix");
@@ -4183,7 +4783,7 @@
         revertInDrawerBtn.classList.toggle("hidden", !adj || !canEdit);
       }
 
-      ["edit-in-date", "edit-in", "edit-out-date", "edit-out", "edit-note", "edit-d1-out", "edit-d2-in", "btn-toggle-cross", "btn-driver-1", "btn-driver-2", "btn-submit-drawer"].forEach(id => {
+      ["edit-in-date", "edit-in", "edit-out-date", "edit-out", "edit-d1-out", "edit-d2-in", "s1-date", "s1-in", "s2-date", "s2-out", "btn-split-midnight", "btn-clear-split", "edit-note", "btn-driver-1", "btn-driver-2", "btn-submit-drawer"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.disabled = !canEdit;
       });
@@ -4191,11 +4791,14 @@
 
       document.getElementById("btn-submit-drawer").textContent = "บันทึก";
 
-      const hasSavedSplit = Boolean(adj && typeof adj.d1_hours === "number" && typeof adj.d2_hours === "number");
-      document.getElementById("split-clear-wrap").classList.toggle("hidden", !hasSavedSplit || !canEdit);
+
+      document.getElementById("break-rows").innerHTML = "";
+      (Array.isArray(adj?.breaks) ? adj.breaks : []).forEach(b => addBreakRow(b.from || "", b.to || "", b.day === 2 ? 2 : (b.day === 1 ? 1 : null)));
+      document.getElementById("btn-add-break").disabled = !canEdit;
 
       setDriverCountUI(adj?.driver_count === 2 ? 2 : 1);
       applyDayMode();
+      drHolidaySync();
       document.getElementById("drawer-backdrop").classList.remove("hidden");
     }
 
@@ -4216,12 +4819,33 @@
       }
 
       const span = getRawShiftSpan();
-      const isCross = Boolean(span && span.isCrossDay);
-      const rawD1 = document.getElementById("split-d1-hours").value;
-      const rawD2 = document.getElementById("split-d2-hours").value;
+      const isCross = isCrossMode(); // true เมื่อเลือกแบ่งชั่วโมงข้ามวัน (เช่น ตัดที่ 23:59)
+      let rawD1 = "", rawD2 = "";
+      if (isCross) {
+        const cd = calcCrossDays();
+        if (cd.msg || cd.d1 === null || cd.d2 === null) {
+          errBox.textContent = cd.msg || "กรุณากรอกเวลาตัดของวันที่ 1 และเวลาเริ่มวันที่ 2 ให้ครบ";
+          errBox.classList.remove("hidden");
+          return;
+        }
+        rawD1 = String(cd.d1); rawD2 = String(cd.d2);
+      }
 
       if (isCross && (rawD1 === "" || rawD2 === "")) {
         errBox.textContent = "กรุณากรอกเวลาเข้า-ออกของวันที่ 1 และวันที่ 2 ให้ครบ และเวลาออกต้องหลังเวลาเข้า";
+        errBox.classList.remove("hidden");
+        return;
+      }
+      const brkRows = brkReadRows();
+      if (brkRows.some(x => (x.from && !x.to) || (!x.from && x.to))) {
+        errBox.textContent = "กรุณากรอกเวลาพักให้ครบทั้งเวลาเริ่มและเวลาสิ้นสุด หรือกดลบช่วงที่ไม่ใช้";
+        errBox.classList.remove("hidden");
+        return;
+      }
+      const brkDone = brkRows.filter(x => x.from && x.to);
+      const breakHoursTotal = brkTotalHours();
+      if (span && breakHoursTotal > span.totalHours + 0.001) {
+        errBox.textContent = `เวลาพักรวม ${breakHoursTotal.toFixed(2)} ชม. มากกว่าช่วงเวลาทำงาน ${span.totalHours.toFixed(2)} ชม. กรุณาตรวจสอบ`;
         errBox.classList.remove("hidden");
         return;
       }
@@ -4230,6 +4854,16 @@
       const d1Hours = isCross ? Math.max(0, parseFloat(rawD1) || 0) : null;
       const d2Hours = isCross ? Math.max(0, parseFloat(rawD2) || 0) : null;
       const driverCount = parseInt(document.getElementById("edit-driver-count").value || "1", 10) === 2 ? 2 : 1;
+      const brkDays = isCross ? brkByDay() : null;
+      if (isCross) {
+        const g1 = d1Hours / driverCount, g2 = d2Hours / driverCount;
+        const badDay = brkDays.d1 > g1 + 0.001 ? 1 : (brkDays.d2 > g2 + 0.001 ? 2 : 0);
+        if (badDay) {
+          errBox.textContent = `เวลาพักของวันที่ ${badDay} (${(badDay === 1 ? brkDays.d1 : brkDays.d2).toFixed(2)} ชม.) มากกว่าชั่วโมงทำงานของวันนั้น (${(badDay === 1 ? g1 : g2).toFixed(2)} ชม.) กรุณาตรวจสอบวันที่พัก`;
+          errBox.classList.remove("hidden");
+          return;
+        }
+      }
       const actorRole = actorRoleKey();
       const isOfficerMode = actorRole === "officer";
 
@@ -4252,6 +4886,10 @@
           d1_hours: d1Hours,
           d2_hours: d2Hours,
           driver_count: driverCount,
+          breaks: brkDone.map(x => ({ from: x.from, to: x.to, day: isCross ? x.day : 1 })),
+          break_hours: breakHoursTotal,
+          break_d1_hours: brkDays ? brkDays.d1 : null,
+          break_d2_hours: brkDays ? brkDays.d2 : null,
           sent_to_allowance: true,
           adjusted_by_officer: isOfficerMode,
           updated_by_role: actorRole,
@@ -4342,6 +4980,8 @@
       });
     }
 
+    let roleFormIsSelf = false;   // กำลังแก้ไขสิทธิ์ของอีเมลตัวเองอยู่หรือไม่
+
     function applyRolePreset(presetKey) {
       setRolePresetUI(presetKey);
       const allCb = document.getElementById("rf-depot-all");
@@ -4402,16 +5042,22 @@
         tabs.forEach(cb => { if (cb.value === "admin") { cb.checked = false; cb.disabled = true; } });
         note = "ผู้บริหารเลือกหน้าที่ให้เข้าได้ตามต้องการ และปรับสิทธิ์แก้ไข/ยืนยันได้ (ค่าเริ่มต้น = ดูอย่างเดียว)";
       } else if (key === "admin") {
-        tabs.forEach(cb => { if (cb.value === "admin") { cb.checked = true; cb.disabled = true; } });
-        const r = document.getElementById("rf-perm-roles"); r.checked = true; r.disabled = true;
+        // ผู้ดูแลระบบ: เลือกได้ว่าจะให้ "จัดการสิทธิ์ผู้ใช้งาน" หรือไม่ (หน้าจัดการสิทธิ์ตามสิทธิ์นี้)
+        const r = document.getElementById("rf-perm-roles");
+        if (roleFormIsSelf) r.checked = true;          // ปิดสิทธิ์ของตัวเองไม่ได้ ป้องกันล็อกตัวเองออก
+        r.disabled = roleFormIsSelf;
+        tabs.forEach(cb => { if (cb.value === "admin") { cb.checked = r.checked; cb.disabled = true; } });
         const h = document.getElementById("rf-perm-holiday"); h.checked = true; h.disabled = true;
-        note = "ผู้ดูแลระบบทำได้ทุกอย่าง หรือปรับหน้า/สิทธิ์ได้ตามต้องการ (ล็อกหน้าจัดการสิทธิ์ไว้เพื่อไม่ให้ล็อกตัวเองออก)";
+        note = roleFormIsSelf
+          ? "นี่คืออีเมลของคุณเอง จึงปิดสิทธิ์ \"จัดการสิทธิ์ผู้ใช้งาน\" ของตัวเองไม่ได้ (กันล็อกตัวเองออก)"
+          : "ผู้ดูแลระบบทำได้ทุกอย่าง และคุณเลือกได้ว่าจะให้ \"จัดการสิทธิ์ผู้ใช้งาน\" (เข้าหน้านี้) หรือไม่ ด้านล่างในข้อ 3";
       }
       const noteEl = document.getElementById("rf-role-note");
       if (noteEl) noteEl.textContent = note;
     }
 
     function resetRoleForm() {
+      roleFormIsSelf = false;
       document.getElementById("role-form-title").textContent = "เพิ่มผู้ใช้งานใหม่";
       const emailInput = document.getElementById("rf-email");
       emailInput.value = "";
@@ -4424,6 +5070,7 @@
     }
 
     function loadRoleIntoForm(item) {
+      roleFormIsSelf = Boolean(currentUser && item.email.toLowerCase() === currentUser.email.toLowerCase());
       const norm = normalizeUserPermissions(item.email, item);
       document.getElementById("role-form-title").textContent = `แก้ไขสิทธิ์: ${item.email}`;
       const emailInput = document.getElementById("rf-email");
@@ -4459,8 +5106,7 @@
       document.getElementById("rf-perm-holiday").checked = norm.permissions.can_edit_holiday;
       applyRoleLocks(presetKey);
 
-      const isSelf = currentUser && item.email.toLowerCase() === currentUser.email.toLowerCase();
-      document.getElementById("btn-delete-role").classList.toggle("hidden", isSelf);
+      document.getElementById("btn-delete-role").classList.toggle("hidden", roleFormIsSelf);
     }
 
     async function loadAllUserRoles() {
@@ -4559,6 +5205,11 @@
       document.getElementById("role-editor-form").classList.remove("open");
       document.getElementById("role-panel-backdrop").classList.remove("open");
     }
+    document.getElementById("rf-perm-roles").addEventListener("change", () => {
+      if (document.getElementById("rf-role-key").value !== "admin") return;
+      const on = document.getElementById("rf-perm-roles").checked;
+      document.querySelectorAll(".rf-tab-cb").forEach(cb => { if (cb.value === "admin") cb.checked = on; });
+    });
     document.getElementById("btn-new-role").addEventListener("click", () => { resetRoleForm(); openRolePanel(); });
     document.getElementById("btn-close-role-panel").addEventListener("click", closeRolePanel);
     document.getElementById("role-panel-backdrop").addEventListener("click", closeRolePanel);
@@ -4605,6 +5256,13 @@
         can_edit_holiday: document.getElementById("rf-perm-holiday").checked,
         can_manage_roles: document.getElementById("rf-perm-roles").checked
       };
+
+      // กันล็อกตัวเอง: แก้สิทธิ์ของอีเมลตัวเอง ต้องยังจัดการสิทธิ์ได้อยู่
+      if (email === currentUser.email.toLowerCase() && !permissions.can_manage_roles) {
+        errEl.textContent = "ไม่สามารถปิดสิทธิ์จัดการสิทธิ์ของตัวเองได้ เพราะจะเข้าหน้านี้ไม่ได้อีก (ให้ผู้ดูแลระบบอีกคนเป็นผู้แก้ให้)";
+        errEl.classList.remove("hidden");
+        return;
+      }
 
       const saveBtn = document.getElementById("btn-save-role");
       saveBtn.disabled = true;
@@ -4709,6 +5367,13 @@
     let hdRoster = [];
     let hdPaint = null;
     let hdSaveTimer = null, hdSaving = false;
+    // ตารางรายเดือน: โหมดแก้วันหยุด
+    let mxEdit = false;     // เปิด/ปิดโหมดลากลงวันหยุด
+    let mxTool = "H";       // H | P | T | X (ลบ)
+    let mxPaint = null;     // { code } ระหว่างกดค้างแล้วลาก
+    let mxMonthCur = "";    // เดือนที่ตารางกำลังแสดง (YYYY-MM)
+    let mxEmpMap = {};      // empId -> { empId, name, depot, position }
+    let mxPopEl = null, mxPopTd = null; // ป๊อปอัปเลือกประเภทวันหยุด
 
     const hdPad = (n) => String(n).padStart(2, "0");
     const hdIsToday = (y, m, d) => { const t = new Date(); return t.getFullYear() === y && t.getMonth() + 1 === m && t.getDate() === d; };
@@ -4780,6 +5445,7 @@
         if (selectedNorms.length && !selectedNorms.includes(nd)) return false;
         if (selectedPositions.size && !selectedPositions.has(String(pos || "").trim())) return false;
         if (q && !`${empId} ${name}`.toLowerCase().includes(q)) return false;
+        if (selectedOffTypes.size && !hasOffType(empId, month)) return false;
         return true;
       };
       const map = new Map();
@@ -4804,10 +5470,13 @@
     }
 
     function hdSetStatus(kind, text) {
-      const b = document.getElementById("hd-status");
-      b.className = "hd-status " + kind;
-      b.textContent = text;
-      b.disabled = kind !== "err";
+      ["hd-status", "mx-hd-status"].forEach(id => {
+        const b = document.getElementById(id);
+        if (!b) return;
+        b.className = "hd-status " + kind;
+        b.textContent = text;
+        b.disabled = kind !== "err";
+      });
     }
 
     function renderHolidayPage() {
@@ -4867,11 +5536,19 @@
         : `<span>เดือนนี้ไม่มีวันนักขัตฤกษ์ในรายการ</span>`;
     }
 
-    function hdSetDays(emp, month, days) {
+    // วันหยุดประจำสัปดาห์ของคน ๆ หนึ่ง (0=อา … 6=ส) เก็บในเอกสารรายเดือนเดียวกันที่ field weekly_off
+    const wkNorm = (a) => Array.from(new Set((a || []).map(Number).filter(n => n >= 0 && n <= 6))).sort((x, y) => x - y);
+    function mxWeeklyOf(empId, month) {
+      const id = hdDocId(month, empId);
+      return wkNorm(dayOffDraft[id] ? dayOffDraft[id].weekly : (dayOffMap[id] && dayOffMap[id].weekly_off));
+    }
+    function hdSetDays(emp, month, days, weekly) {
       const id = hdDocId(month, emp.empId);
       const next = hdNorm(days);
-      if (hdSame(next, hdSavedDays(id))) delete dayOffDraft[id];
-      else dayOffDraft[id] = { empId: emp.empId, name: emp.name, depot: emp.depot, position: emp.position, month, days: next };
+      const savedW = wkNorm(dayOffMap[id] && dayOffMap[id].weekly_off);
+      const curW = weekly !== undefined ? wkNorm(weekly) : (dayOffDraft[id] ? wkNorm(dayOffDraft[id].weekly) : savedW);
+      if (hdSame(next, hdSavedDays(id)) && JSON.stringify(curW) === JSON.stringify(savedW)) delete dayOffDraft[id];
+      else dayOffDraft[id] = { empId: emp.empId, name: emp.name, depot: emp.depot, position: emp.position, month, days: next, weekly: curW };
     }
 
     function hdScheduleSave() {
@@ -4949,14 +5626,16 @@
           const dr = dayOffDraft[id];
           if (!dr) return;
           const snap = JSON.stringify(hdNorm(dr.days));
+          const wk = wkNorm(dr.weekly), wsnap = JSON.stringify(wk);
           try {
-            if (snap === "{}") {
+            if (snap === "{}" && !wk.length) {
               if (dayOffMap[id]) await deleteDoc(doc(db, DAYOFF_COL, id));
               delete dayOffMap[id];
             } else {
               const payload = {
                 empId: dr.empId, name: dr.name, depot: dr.depot, position: dr.position, month: dr.month,
                 days: JSON.parse(snap),
+                weekly_off: wk,
                 schema: 2,
                 updated_by: currentUser.email.toLowerCase(),
                 updated_by_role: actorRoleKey(),
@@ -4966,7 +5645,7 @@
               dayOffMap[id] = { ...payload, updated_at: null };
             }
             // ถ้าระหว่างบันทึกมีการแก้ซ้ำ ให้คงแบบร่างไว้บันทึกรอบถัดไป
-            if (dayOffDraft[id] && JSON.stringify(hdNorm(dayOffDraft[id].days)) === snap) delete dayOffDraft[id];
+            if (dayOffDraft[id] && JSON.stringify(hdNorm(dayOffDraft[id].days)) === snap && JSON.stringify(wkNorm(dayOffDraft[id].weekly)) === wsnap) delete dayOffDraft[id];
             ok++;
           } catch (err) { fail++; lastErr = err.message; }
         }));
@@ -5306,6 +5985,338 @@
       hdScheduleSave();
     });
 
+    // =========================================================
+    // ตารางรายเดือน: จิ้ม / ลาก เพื่อแก้วันหยุด (หยุด / นักขัต / อบรม)
+    // ใช้ข้อมูลและการบันทึกอัตโนมัติชุดเดียวกับหน้าวันหยุด (day_off_schedules)
+    // =========================================================
+    const mxToolCode = () => (mxTool === "X" ? "" : mxTool);
+    function mxWorkTip(code) { return "ทำงานใน" + (code === "H" ? "วันหยุด" : code === "P" ? "วันนักขัตฤกษ์" : "วันอบรม"); }
+    function mxCrownHtml(code) { return `<i class="mx-crown" title="${mxWorkTip(code)}"></i>`; }
+    // ใส่มงกุฎที่ชิปแรกของช่องวัน (ปุ่มแรกใน HTML)
+    function mxWithCrown(html, code) { return html.replace("</button>", mxCrownHtml(code) + "</button>"); }
+
+    function mxSyncBar(canEdit) {
+      const bar = document.getElementById("mx-hd-bar");
+      if (!bar) return;
+      if (!canEdit && mxEdit) mxEdit = false;
+      bar.classList.toggle("hidden", !canEdit);
+      bar.classList.toggle("on", mxEdit);
+      document.getElementById("mx-hd-tools").classList.toggle("hidden", !mxEdit);
+      document.getElementById("mx-hd-hint").classList.toggle("hidden", mxEdit);
+      document.getElementById("mx-hd-toggle-txt").textContent = mxEdit ? "กำลังแก้วันหยุด" : "แก้วันหยุด / ลา / อบรม";
+      document.getElementById("matrix-table").classList.toggle("mx-editing", mxEdit);
+      mxHidePop();
+    }
+    function mxSetEdit(on) {
+      mxEdit = Boolean(on);
+      mxPaint = null;
+      mxSyncBar(Boolean(mxMonthCur && hdCanEdit()));
+    }
+    function mxSetTool(t) {
+      mxTool = t;
+      document.querySelectorAll("#mx-hd-tools .mx-tool").forEach(b => b.classList.toggle("on", b.dataset.tool === t));
+    }
+
+    // อัปเดตช่องเดียวโดยไม่วาดตารางใหม่ (ลื่นตอนลาก)
+    function mxPaintTd(td, code) {
+      const hasChips = Boolean(td.querySelector(".mx-stack"));
+      td.dataset.code = code || "";
+      td.classList.add("mx-dirty");
+      if (hasChips) {
+        td.classList.remove("mx-onoff-H", "mx-onoff-P", "mx-onoff-T");
+        td.classList.toggle("mx-onoff", Boolean(code));
+        td.querySelectorAll(".mx-crown").forEach(n => n.remove());
+        if (code) {
+          td.classList.add("mx-onoff-" + code);
+          td.title = mxWorkTip(code);
+          const c0 = td.querySelector(".mx-chip");
+          if (c0) c0.insertAdjacentHTML("beforeend", mxCrownHtml(code));
+        } else td.removeAttribute("title");
+      } else {
+        td.innerHTML = code ? `<span class="mx-off mx-off-${code}" title="${DAYOFF[code].tip}">${DAYOFF[code].label}</span>` : "";
+      }
+    }
+    function mxApplyOff(td, code) {
+      const month = mxMonthCur, empId = td.dataset.emp, d = parseInt(td.dataset.d, 10);
+      const emp = mxEmpMap[empId];
+      if (!emp || !month || !hdCanEdit()) return;
+      hdUndo = null;
+      const days = { ...hdDays(hdDocId(month, empId)) };
+      if (code) days[String(d)] = code; else delete days[String(d)];
+      hdSetDays(emp, month, days);
+      mxPaintTd(td, code);
+    }
+
+    // ----- ป๊อปอัปจิ้มทีละช่อง (โหมดปกติ) -----
+    function mxHidePop() {
+      if (mxPopEl) mxPopEl.classList.add("hidden");
+      if (mxPopTd) mxPopTd.classList.remove("mx-sel");
+      mxPopTd = null;
+    }
+    function mxShowPop(td) {
+      if (!mxPopEl) {
+        mxPopEl = document.createElement("div");
+        mxPopEl.id = "mx-pop";
+        mxPopEl.className = "mx-pop hidden";
+        document.body.appendChild(mxPopEl);
+        mxPopEl.addEventListener("mousedown", (e) => e.stopPropagation());
+        mxPopEl.addEventListener("click", (e) => {
+          const b = e.target.closest("button[data-code]");
+          if (!b || !mxPopTd) return;
+          const td2 = mxPopTd;
+          mxHidePop();
+          mxApplyOff(td2, b.dataset.code);
+          hdScheduleSave();
+        });
+      }
+      mxHidePop();
+      const emp = mxEmpMap[td.dataset.emp];
+      if (!emp) return;
+      const d = parseInt(td.dataset.d, 10), m = parseInt(mxMonthCur.slice(5, 7), 10);
+      const cur = td.dataset.code || "";
+      const item = (code, dot, label) => `<button type="button" data-code="${code}" class="${cur === code ? "cur" : ""}"><i class="hd-dot hd-${dot}"></i>${label}</button>`;
+      mxPopEl.innerHTML = `<div class="mx-pop-t">${hdEsc(emp.name)} • ${d} ${THAI_MONTHS_FULL[m - 1]}</div>`
+        + item("H", "H", "หยุด") + item("P", "P", "นักขัต") + item("T", "T", "อบรม") + item("", "X", "ล้างวันหยุด");
+      mxPopTd = td;
+      td.classList.add("mx-sel");
+      mxPopEl.classList.remove("hidden");
+      const r = td.getBoundingClientRect(), w = mxPopEl.offsetWidth, h = mxPopEl.offsetHeight;
+      let left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), window.innerWidth - w - 8);
+      let top = r.bottom + 6;
+      if (top + h > window.innerHeight - 8) top = r.top - h - 6;
+      mxPopEl.style.left = left + "px";
+      mxPopEl.style.top = Math.max(8, top) + "px";
+    }
+
+    // =========================================================
+    // ตารางรายเดือน: วันหยุดประจำสัปดาห์รายคน (เช่น นาย ก. หยุดทุกวันเสาร์)
+    // คลิกไอคอนปฏิทินท้ายชื่อ → เลือกวัน → ลงหยุดทุกวันนั้นของเดือนให้ทันที
+    // และจำกฎไว้ในเอกสารเดือนนั้น (weekly_off) เพื่อดึงไปใช้เดือนถัดไปได้ในคลิกเดียว
+    // =========================================================
+    let wkPopEl = null, wkEmpId = null, wkSel = new Set(), wkBtnEl = null;
+
+    function wkDates(month, sel) {
+      const [y, m] = month.split("-").map(Number), n = hdDaysIn(month), out = [];
+      for (let d = 1; d <= n; d++) if (sel.has(new Date(y, m - 1, d).getDay())) out.push(d);
+      return out;
+    }
+    // ลงหยุดตามกฎ: เพิ่มวันที่ตรงกับวันที่เลือก (ไม่ทับช่องที่ลงไว้แล้ว) / เอาวันที่เคยลงตามกฎเดิมแต่เลิกเลือกแล้วออก
+    function wkApply(emp, month, newSel) {
+      const id = hdDocId(month, emp.empId);
+      const oldSel = new Set(mxWeeklyOf(emp.empId, month));
+      const days = { ...hdDays(id) };
+      const [y, m] = month.split("-").map(Number), n = hdDaysIn(month);
+      for (let d = 1; d <= n; d++) {
+        const wd = new Date(y, m - 1, d).getDay(), cur = days[String(d)];
+        if (oldSel.has(wd) && !newSel.has(wd) && (cur === "H" || (cur === "P" && hdPH(month, d)))) delete days[String(d)];
+        if (newSel.has(wd) && !days[String(d)]) days[String(d)] = hdKind(month, d);
+      }
+      hdSetDays(emp, month, days, Array.from(newSel));
+    }
+    function wkHide() {
+      if (wkPopEl) wkPopEl.classList.add("hidden");
+      wkEmpId = null; wkBtnEl = null;
+    }
+    function wkRender() {
+      const month = mxMonthCur, emp = mxEmpMap[wkEmpId];
+      if (!emp || !month) return;
+      const m = parseInt(month.slice(5, 7), 10);
+      const had = mxWeeklyOf(wkEmpId, month).length > 0;
+      const dates = wkDates(month, wkSel);
+      const chips = [0, 1, 2, 3, 4, 5, 6].map(w => `<button type="button" class="wk-chip ${wkSel.has(w) ? "on" : ""}" data-wd="${w}">${MX_WEEKDAYS[w]}</button>`).join("");
+      const sum = dates.length
+        ? `หยุดวันที่ <b>${dates.join(", ")}</b> <span class="wk-n">${dates.length} วัน</span>`
+        : (had ? "จะเอาวันหยุดประจำที่เคยลงไว้ออก" : "แตะวันที่ต้องการหยุดประจำทุกสัปดาห์");
+      wkPopEl.innerHTML =
+        `<div class="wk-name">${hdEsc(emp.name)}</div>`
+        + `<div class="wk-sub">หยุดประจำสัปดาห์ • ${THAI_MONTHS_FULL[m - 1]}</div>`
+        + `<div class="wk-chips">${chips}</div>`
+        + `<div class="wk-sum">${sum}</div>`
+        + `<div class="wk-act"><button type="button" data-act="cancel">ยกเลิก</button><button type="button" class="wk-ok" data-act="ok" ${!dates.length && !had ? "disabled" : ""}>${dates.length ? "ลงหยุดเดือนนี้" : "ล้างวันหยุดประจำ"}</button></div>`;
+    }
+    function wkShow(btn) {
+      const month = mxMonthCur, empId = btn.dataset.emp;
+      if (!month || !mxEmpMap[empId] || !hdCanEdit()) return;
+      mxHidePop();
+      if (!wkPopEl) {
+        wkPopEl = document.createElement("div");
+        wkPopEl.id = "mx-wk-pop";
+        wkPopEl.className = "mx-wk-pop hidden";
+        document.body.appendChild(wkPopEl);
+        wkPopEl.addEventListener("mousedown", (e) => e.stopPropagation());
+        wkPopEl.addEventListener("click", (e) => {
+          const chip = e.target.closest(".wk-chip");
+          if (chip) {
+            const w = parseInt(chip.dataset.wd, 10);
+            if (wkSel.has(w)) wkSel.delete(w); else wkSel.add(w);
+            wkRender();
+            return;
+          }
+          const act = e.target.closest("button[data-act]");
+          if (!act) return;
+          if (act.dataset.act === "cancel") { wkHide(); return; }
+          const emp = mxEmpMap[wkEmpId], month2 = mxMonthCur;
+          if (!emp || !month2) { wkHide(); return; }
+          const n = wkDates(month2, wkSel).length;
+          wkApply(emp, month2, new Set(wkSel));
+          wkHide();
+          renderAll();
+          hdScheduleSave();
+          showToast(n ? `ลงหยุดประจำให้ ${emp.name} แล้ว (${n} วัน)` : `ล้างวันหยุดประจำของ ${emp.name} แล้ว`);
+        });
+      }
+      wkEmpId = empId; wkBtnEl = btn;
+      wkSel = new Set(mxWeeklyOf(empId, month));
+      wkRender();
+      wkPopEl.classList.remove("hidden");
+      const r = btn.getBoundingClientRect(), w = wkPopEl.offsetWidth, h = wkPopEl.offsetHeight;
+      let left = Math.min(Math.max(8, r.left), window.innerWidth - w - 8);
+      let top = r.bottom + 6;
+      if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 6);
+      wkPopEl.style.left = left + "px";
+      wkPopEl.style.top = top + "px";
+    }
+
+    // คัดลอกวันหยุดประจำสัปดาห์จากเดือนก่อนมาใส่ให้เดือนนี้ (เฉพาะคนที่ยังไม่ได้ตั้งไว้ในเดือนนี้)
+    async function mxCopyWeeklyFromPrev() {
+      const month = mxMonthCur;
+      if (!month || !hdCanEdit()) return;
+      const btn = document.getElementById("mx-wk-copy");
+      const [y, m] = month.split("-").map(Number);
+      const pd = new Date(y, m - 2, 1);
+      const prev = `${pd.getFullYear()}-${hdPad(pd.getMonth() + 1)}`;
+      btn.disabled = true;
+      try {
+        const snap = await fetchCollectionWithDepotFallback(DAYOFF_COL, [where("month", "==", prev)], userProfile);
+        const rules = {};
+        snap.forEach(d => { const x = d.data(); const w = wkNorm(x.weekly_off); if (w.length) rules[String(x.empId)] = w; });
+        const targets = Object.values(mxEmpMap).filter(e => rules[e.empId] && !mxWeeklyOf(e.empId, month).length);
+        if (!targets.length) { showToast("ไม่พบวันหยุดประจำจากเดือนก่อนที่ยังไม่ได้ใส่ในเดือนนี้"); return; }
+        if (!confirm(`ใส่วันหยุดประจำสัปดาห์จากเดือน ${hdMonthLabel(prev)} ให้ ${targets.length} คนที่แสดงอยู่?\n(ช่องที่ลงไว้แล้วจะไม่ถูกแก้)`)) return;
+        targets.forEach(e => wkApply(e, month, new Set(rules[e.empId])));
+        renderAll();
+        hdScheduleSave();
+        showToast(`ใส่วันหยุดประจำให้ ${targets.length} คนแล้ว`);
+      } catch (err) {
+        showToast("ดึงข้อมูลเดือนก่อนไม่สำเร็จ: " + err.message);
+      } finally { btn.disabled = false; }
+    }
+
+    (function wkWire() {
+      document.getElementById("matrix-body").addEventListener("click", (e) => {
+        const b = e.target.closest(".mx-wk-btn");
+        if (!b) return;
+        e.stopPropagation();
+        if (wkBtnEl === b) { wkHide(); return; }
+        wkShow(b);
+      });
+      document.getElementById("mx-wk-copy").addEventListener("click", mxCopyWeeklyFromPrev);
+      document.addEventListener("mousedown", (e) => { if (wkPopEl && !wkPopEl.classList.contains("hidden") && !wkPopEl.contains(e.target) && !e.target.closest(".mx-wk-btn")) wkHide(); });
+      document.addEventListener("scroll", (e) => { if (wkPopEl && !wkPopEl.contains(e.target)) wkHide(); }, true);
+      window.addEventListener("resize", wkHide);
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") wkHide(); });
+    })();
+
+    (function mxWire() {
+      const body = document.getElementById("matrix-body");
+      document.getElementById("mx-hd-toggle").addEventListener("click", () => mxSetEdit(!mxEdit));
+      document.getElementById("mx-hd-done").addEventListener("click", () => mxSetEdit(false));
+      document.getElementById("mx-hd-status").addEventListener("click", () => hdSave());
+      document.querySelectorAll("#mx-hd-tools .mx-tool").forEach(b => b.addEventListener("click", () => mxSetTool(b.dataset.tool)));
+
+      // โหมดแก้: คลิก = ลงประเภทที่เลือก (คลิกซ้ำประเภทเดิม = ลบ) | กดค้างแล้วลาก = ลง/ลบต่อเนื่อง
+      body.addEventListener("mousedown", (e) => {
+        if (!mxEdit || e.button !== 0) return;
+        const td = e.target.closest("td[data-emp]");
+        if (!td) return;
+        e.preventDefault();
+        const tool = mxToolCode();
+        mxPaint = { code: tool && (td.dataset.code || "") === tool ? "" : tool };
+        mxApplyOff(td, mxPaint.code);
+      });
+      body.addEventListener("mouseover", (e) => {
+        if (!mxPaint) return;
+        const td = e.target.closest("td[data-emp]");
+        if (td && (td.dataset.code || "") !== mxPaint.code) mxApplyOff(td, mxPaint.code);
+      });
+      document.addEventListener("mouseup", () => {
+        if (!mxPaint) return;
+        mxPaint = null;
+        hdScheduleSave();
+      });
+
+      // โหมดปกติ: จิ้มช่องว่าง/ช่องวันหยุด -> เมนูเลือกประเภท
+      body.addEventListener("click", (e) => {
+        if (mxEdit) return;
+        const td = e.target.closest("td.mx-clk");
+        if (!td) return;
+        if (mxPopTd === td) { mxHidePop(); return; }
+        mxShowPop(td);
+      });
+      // คลิกขวา (หรือกดค้างบนมือถือ) ที่ช่องที่มีเวลาทำงาน -> ลงว่าเป็นวันหยุด (ทำงานในวันหยุด)
+      body.addEventListener("contextmenu", (e) => {
+        if (mxEdit) return;
+        const td = e.target.closest("td[data-emp]");
+        if (!td) return;
+        e.preventDefault();
+        mxShowPop(td);
+      });
+      document.addEventListener("mousedown", (e) => { if (mxPopEl && !mxPopEl.classList.contains("hidden") && !mxPopEl.contains(e.target) && !e.target.closest("td.mx-clk")) mxHidePop(); });
+      document.addEventListener("scroll", () => mxHidePop(), true);
+      window.addEventListener("resize", mxHidePop);
+
+      // ทางลัดคีย์บอร์ด (โหมดแก้): 1 หยุด • 2 นักขัต • 3 อบรม • 0 ลบ • Esc ออก
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { mxHidePop(); if (mxEdit && activeTab === "matrix") mxSetEdit(false); return; }
+        if (!mxEdit || activeTab !== "matrix" || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName || "")) return;
+        const t = { "1": "H", "2": "P", "3": "T", "0": "X" }[e.key];
+        if (t) mxSetTool(t);
+      });
+    })();
+
+    // ----- หน้ารายละเอียดงาน: ลงว่าวันนั้นเป็นวันหยุด (ทำงานในวันหยุด) บันทึกอัตโนมัติ -----
+    function drHolidayCtx() {
+      const c = activeEditContext;
+      if (!c || !c.date) return null;
+      return { c, month: String(c.date).slice(0, 7), d: parseInt(String(c.date).slice(8, 10), 10) };
+    }
+    function drHolidaySync() {
+      const box = document.getElementById("dr-hd-box");
+      if (!box) return;
+      const x = drHolidayCtx();
+      const can = Boolean(x && hdCanEdit());
+      box.classList.toggle("hidden", !can);
+      if (!can) return;
+      const cur = hdDays(hdDocId(x.month, x.c.empId))[String(x.d)] || "";
+      document.getElementById("dr-hd-date").textContent = formatDateDMY(x.c.date);
+      box.querySelectorAll("button[data-code]").forEach(b => b.classList.toggle("on", b.dataset.code === cur));
+      box.classList.toggle("has-off", Boolean(cur));
+      document.getElementById("dr-hd-note").textContent = cur
+        ? `ลงเป็น "${DAYOFF[cur].label}" แล้ว • มีเวลาทำงานในวันนี้ = ทำงานใน${cur === "H" ? "วันหยุด" : cur === "P" ? "วันนักขัตฤกษ์" : "วันอบรม"} (ตารางรายเดือนจะขึ้นมงกุฎ) • บันทึกอัตโนมัติ`
+        : "ทำงานปกติ • เลือกประเภทด้านบนหากวันนี้เป็นวันหยุดของคนนี้ (บันทึกอัตโนมัติ ไม่ต้องกดบันทึกด้านล่าง)";
+    }
+    (function drHolidayWire() {
+      const box = document.getElementById("dr-hd-box");
+      if (!box) return;
+      box.addEventListener("click", (e) => {
+        const b = e.target.closest("button[data-code]");
+        const x = drHolidayCtx();
+        if (!b || !x || !hdCanEdit()) return;
+        const code = b.dataset.code;
+        const days = { ...hdDays(hdDocId(x.month, x.c.empId)) };
+        if (code) days[String(x.d)] = code; else delete days[String(x.d)];
+        hdUndo = null;
+        hdSetDays({ empId: x.c.empId, name: x.c.name, depot: x.c.depot, position: x.c.position }, x.month, days);
+        drHolidaySync();
+        if (x.month === mxMonthCur) { // อัปเดตช่องในตารางรายเดือนทันที (มงกุฎขึ้น/หาย)
+          const td = Array.from(document.querySelectorAll(`#matrix-body td[data-d="${x.d}"]`)).find(t => t.dataset.emp === String(x.c.empId));
+          if (td) mxPaintTd(td, code);
+        }
+        hdScheduleSave();
+      });
+    })();
+
     function switchTab(tabName) {
       if (userProfile && !userProfile.allowedTabs.includes(tabName)) return;
       if (tabName === "dashboard" && window.__lbSearch) {
@@ -5313,6 +6324,7 @@
         document.getElementById("filter-search").value = "";
         document.getElementById("btn-clear-search").classList.add("hidden");
       }
+      if (tabName !== "matrix" && mxEdit) mxSetEdit(false);
       activeTab = tabName;
       closeRolePanel();
       syncLbBanner();
@@ -5408,13 +6420,60 @@
       const { adjKey, empId, name, date } = activeEditContext;
       openConfirmModal(
         "ยืนยันยกเลิกการแก้ไขและคืนค่าเดิม",
-        `ต้องการยกเลิกการแก้ไขของ ${empId} ${name} (วันที่ ${formatDateDMY(date)}) และคืนค่ากลับเป็นเวลาเดิมจากเครื่องสแกนใช่หรือไม่?`,
+        `ต้องการยกเลิกการแก้ไขของ ${empId} ${name} (วันที่ ${formatDateDMY(date)}) และคืนค่ากลับเป็นเวลาเดิมจากไฟล์สแกนใช่หรือไม่?`,
         async () => {
           await revertAdjustment(adjKey, `${empId} ${name}`);
           closeDrawer();
         }
       );
     });
+
+    // =========================================================
+    // ตัวกรองประเภทวันหยุด + ปุ่มล้างตัวกรองทั้งหมด
+    // =========================================================
+    const OFF_TYPES = ["H", "P", "T"];
+    const OFF_LABELS = { H: "หยุด", P: "นักขัต", T: "อบรม" };
+    const offLabel = (c) => `<i class="hd-dot hd-${c}"></i>${OFF_LABELS[c] || c}`;
+    function renderOffMultiSelect() {
+      renderMultiSelect("ms-off-btn", "ms-off-menu", OFF_TYPES, selectedOffTypes, "ทุกประเภทวันหยุด", renderAll, offLabel);
+    }
+    renderOffMultiSelect();
+    function hasOffType(empId, month) {
+      return Object.values(hdDays(hdDocId(month, String(empId)))).some(c => selectedOffTypes.has(c));
+    }
+    function syncFilterBar() {
+      const offRelevant = activeTab === "matrix" || activeTab === "holiday";
+      const wrap = document.getElementById("off-filter");
+      if (wrap) {
+        wrap.classList.toggle("hidden", !offRelevant);
+      }
+      let n = 0;
+      if (userProfile && !userProfile.isSingleLockedDepot && selectedDepots.size) n++;
+      if (selectedPositions.size) n++;
+      if (document.getElementById("filter-search").value.trim()) n++;
+      if (offRelevant && selectedOffTypes.size) n++;
+      if (filterOnlyOtOver104 && activeTab === "matrix") n++;
+      document.getElementById("btn-clear-filters").classList.toggle("hidden", n === 0);
+      document.getElementById("clear-filters-n").textContent = n;
+    }
+    function clearAllFilters() {
+      window.__lbSearch = false;
+      syncLbBanner();
+      const si = document.getElementById("filter-search");
+      si.value = "";
+      document.getElementById("btn-clear-search").classList.add("hidden");
+      if (userProfile && !userProfile.isSingleLockedDepot) {
+        selectedDepots.clear();
+        renderMultiSelect("ms-depot-btn", "ms-depot-menu", availableDepots, selectedDepots, userProfile.hasAllDepots ? "ทุกคลัง" : `${availableDepots.length} คลัง`, renderAll);
+      }
+      selectedPositions.clear();
+      refreshPositionMultiSelect();
+      selectedOffTypes.clear();
+      renderOffMultiSelect();
+      filterOnlyOtOver104 = false;
+      renderAll();
+    }
+    document.getElementById("btn-clear-filters").addEventListener("click", clearAllFilters);
 
     document.getElementById("btn-toggle-ot104").addEventListener("click", () => {
       filterOnlyOtOver104 = !filterOnlyOtOver104;
