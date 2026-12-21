@@ -1543,15 +1543,6 @@
     .mx-sb-sent { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2' fill='%23475569' fill-opacity='.18'/%3E%3Cpath d='M8 11V8a4 4 0 018 0v3'/%3E%3C/svg%3E"); }
     .mx-sb-ret { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ea580c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 14L4 9l5-5'/%3E%3Cpath d='M4 9h10a6 6 0 010 12h-3'/%3E%3C/svg%3E"); box-shadow: 0 0 0 1.5px #fdba74, 0 1px 2px rgba(15, 23, 18, .28); }
     #matrix-table td.mx-lk { cursor: not-allowed; }
-    /* เวลาที่หัวหน้า/ค่าเที่ยวเพิ่มเอง (ไม่ได้มาจากไฟล์สแกน) */
-    .mx-man { position: absolute; left: -5px; bottom: -5px; z-index: 3; width: 15px; height: 15px; border-radius: 50%; display: block;
-      background: #7c3aed url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9'/%3E%3Cpath d='M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z'/%3E%3C/svg%3E") center / 9px 9px no-repeat;
-      box-shadow: 0 0 0 1.5px #fff, 0 1px 3px rgba(15, 23, 18, .4); }
-    .mx-legend .sw.mxw-man { position: relative; box-shadow: 0 0 0 2px #c4b5fd; margin-right: 8px; }
-    .mx-pop .mx-pop-add { background: #f3effe; color: #5b21b6; }
-    .mx-pop .mx-pop-add:hover { background: #e7defd; }
-    .mx-pop .mx-pop-ico { display: inline-flex; align-items: center; justify-content: center; width: 20px; }
-    .mx-pop .mx-pop-sep { height: 1px; margin: 4px 6px; background: #eef0ee; }
     .vf-seg { display: inline-flex; align-self: flex-start; gap: 4px; padding: 4px; border-radius: 14px; background: #e9eee9; }
     .vf-seg button { height: 42px; padding: 0 18px; border-radius: 11px; border: 0; background: transparent; color: #36423b; font: 600 15px 'Prompt', sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
     .vf-seg button:hover { background: rgba(255, 255, 255, .6); }
@@ -2646,7 +2637,6 @@ body #drawer-panel.dr-modal { border-radius: 24px !important; max-height: min(92
                     <span><i class="sw mx-done">9.0</i>ส่งแล้ว</span>
                     <span><i class="sw mx-off mx-off-H">หยุด</i>วันหยุด</span><span><i class="sw mx-off mx-off-P">นักขัต</i>นักขัตฤกษ์</span><span><i class="sw mx-off mx-off-T">อบรม</i>อบรม</span><span><i class="sw mx-off mx-off-M">PM</i>PM</span><span><i class="sw mx-off mx-off-L">ลา</i>ลา</span>
                     <span><i class="sw mx-mid mxw-H">8.0<i class="mx-crown"></i></i>มงกุฎ = ทำงานในวันหยุด / นักขัต / อบรม / PM / ลา</span>
-            <span><i class="sw mx-normal mxw-man">8.0<i class="mx-man"></i></i>เพิ่มเวลาเอง (ไม่ได้มาจากไฟล์สแกน)</span>
                   </div>
                 </div>
               </div>
@@ -3057,6 +3047,20 @@ body #drawer-panel.dr-modal { border-radius: 24px !important; max-height: min(92
 
             
           </div>
+        </div>
+        <div id="trip-clear-card" class="bg-white border border-rose-200 rounded-2xl p-5 sm:p-6 shadow-soft">
+          <div class="flex items-center gap-2.5">
+            <span class="w-1.5 h-5 rounded-full bg-rose-600"></span>
+            <h2 class="text-lg font-bold text-slate-900">ล้างประวัติการส่งให้ค่าเที่ยว</h2>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700">ใช้ครั้งเดียว • ทุกคลัง</span>
+          </div>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">ลบสถานะ "ส่งแล้ว / ถูกตีกลับ / ขอตีกลับ" ของทุกรายการในทุกคลัง ให้กลับเป็น "ยังไม่ส่ง" ทั้งหมด<br>
+            <b>ไม่ลบ</b>เวลาที่แก้ไขไว้ วันหยุดรายคน หรือการปิดยอด และ<b>ลบแล้วกู้คืนไม่ได้</b> (ระบบจะดาวน์โหลดไฟล์สำรองให้ก่อนลบ)</p>
+          <div class="mt-4 flex flex-wrap items-center gap-3">
+            <button type="button" id="tc-scan" class="h-10 px-4 rounded-xl border border-slate-300 bg-white hover:border-rose-500 hover:text-rose-700 text-sm font-semibold cursor-pointer transition">ตรวจนับรายการก่อน</button>
+            <span id="tc-status" class="text-sm text-slate-500"></span>
+          </div>
+          <div id="tc-result" class="mt-4 hidden"></div>
         </div>
       </section>
     </div>
@@ -4009,7 +4013,6 @@ body #drawer-panel.dr-modal { border-radius: 24px !important; max-height: min(92
 
         // ตัดพนักงาน Senior ทั้งคน (กรณีบางวันตำแหน่งว่างแต่ที่อื่นเป็น Senior)
         if (seniorEmpIds.size) attendanceData = attendanceData.filter(r => !seniorEmpIds.has(String(r.empId)));
-        syncManualRecords();
         // เติมตำแหน่งที่ว่าง/"-" จากวันอื่นของพนักงานคนเดียวกัน (หรือจากประวัติ Adjust) เพื่อให้แสดงและจัดกลุ่มตรงกัน
         {
           const blank = (p) => { const t = String(p == null ? "" : p).trim(); return !t || t === "-"; };
@@ -4165,55 +4168,6 @@ body #drawer-panel.dr-modal { border-radius: 24px !important; max-height: min(92
       const res = [], cur = new Date(`${inD}T00:00:00`), end = new Date(`${outD}T00:00:00`);
       for (let i = 0; i < 62 && cur <= end; i++) { res.push(ymd(cur)); cur.setDate(cur.getDate() + 1); }
       return res;
-    }
-
-    // =========================================================
-    // เพิ่มเวลาเข้า-ออกเอง (กรณี พขร. ลืมสแกนทั้งเข้าและออก = ไม่มีรายการจากไฟล์สแกนเลย)
-    // เก็บเป็นเอกสาร adjustments (รหัส empId_วันที่) ที่มี manual_add = true แล้วสร้างเป็นรายการให้เห็นในตาราง
-    // บันทึกว่าใครเพิ่ม/เมื่อไหร่/เหตุผล และติดป้าย "เพิ่มเอง ไม่ได้มาจากไฟล์สแกน"
-    // =========================================================
-    let pendingManualRec = null;   // รายการที่กำลังเพิ่ม (ยังไม่บันทึก) เปิดในหน้าต่างรายละเอียด
-    const MAN_ROLE_LABEL = { depot: "เจ้าหน้าที่คลัง", officer: "เจ้าหน้าที่ค่าเที่ยว", allowance: "เจ้าหน้าที่ค่าเที่ยว", admin: "ผู้ดูแลระบบ" };
-    function syncManualRecords() {
-      attendanceData = attendanceData.filter(r => !r._manual);
-      const scanKeys = new Set(attendanceData.map(r => `${r.empId}_${r.date}`));
-      Object.keys(adjustmentsMap).forEach(k => {
-        const a = adjustmentsMap[k];
-        if (!a || a.manual_add !== true || !a.emp_id || !a.date) return;
-        if (scanKeys.has(`${a.emp_id}_${a.date}`)) return;                       // มีข้อมูลสแกนของวันนั้นแล้ว = ถือเป็นการแก้ไขปกติ
-        if (isSeniorPosition(a.position) || seniorEmpIds.has(String(a.emp_id))) return;
-        const who = String(a.added_by || a.updated_by || "").split("@")[0] || "-";
-        const role = MAN_ROLE_LABEL[a.added_by_role || a.updated_by_role] || "";
-        const when = a.added_at_text || a.updated_at_text || "";
-        attendanceData.push({
-          empId: String(a.emp_id), name: a.emp_name || "", position: a.position || "", depot: a.depot || "",
-          date: a.date, outDate: a.out_date || a.date, inTime: "", outTime: "", flag: "missing_in",
-          flagText: `➕ เวลานี้ถูกเพิ่มโดย ${who}${role ? ` (${role})` : ""}${when ? ` เมื่อ ${when}` : ""} — ไม่ได้มาจากไฟล์สแกน`,
-          logs: [`➕ ไม่มีข้อมูลสแกนในวันนี้ — เพิ่มเวลาเองโดย ${who}${when ? ` • ${when}` : ""}`, ...(a.note ? [`เหตุผล: ${a.note}`] : [])],
-          _uid: `${a.emp_id}_${a.date}_m`, _manual: true, manualBy: who, manualAt: when, manualNote: a.note || ""
-        });
-      });
-    }
-    function manualFieldsFor(ctx) {
-      if (!ctx || !ctx._manual) return {};
-      const prev = adjustmentsMap[ctx.adjKey];
-      if (prev && prev.manual_add) return { manual_add: true, added_by: prev.added_by || prev.updated_by || "", added_by_role: prev.added_by_role || prev.updated_by_role || "", added_at_text: prev.added_at_text || prev.updated_at_text || "" };
-      return { manual_add: true, added_by: currentUser.email.toLowerCase(), added_by_role: actorRoleKey(), added_at_text: formatNowDMY() };
-    }
-    function mxManualTip(r) { return `✎ เวลานี้ถูกเพิ่มโดย ${r.manualBy || "-"}${r.manualAt ? " เมื่อ " + r.manualAt : ""} — ไม่ได้มาจากไฟล์สแกน` + (r.manualNote ? `\nเหตุผล: ${r.manualNote}` : ""); }
-    function mxManualBadge(r) { return `<i class="mx-man" title="${escapeAttr(mxManualTip(r))}"></i>`; }
-    // เปิดหน้าต่างกรอกเวลาสำหรับวันที่ไม่มีข้อมูลสแกน (คลิกช่องว่างในตารางรายเดือน)
-    function openManualAdd(td) {
-      const emp = mxEmpMap[td.dataset.emp];
-      if (!emp || !mxMonthCur || !canUserEditDrawer()) return;
-      const d = parseInt(td.dataset.d, 10), date = `${mxMonthCur}-${String(d).padStart(2, "0")}`;
-      if (attendanceData.some(r => String(r.empId) === String(emp.empId) && r.date === date)) { showToast("วันนี้มีรายการอยู่แล้ว คลิกที่เวลาเพื่อแก้ไข"); return; }
-      pendingManualRec = {
-        empId: emp.empId, name: emp.name, position: emp.position, depot: emp.depot, date, outDate: date, inTime: "", outTime: "", flag: "missing_in",
-        flagText: "➕ ไม่มีข้อมูลสแกนของวันนี้ — กรอกเวลาเข้า-ออกที่ถูกต้อง ระบบจะบันทึกว่าเวลานี้ถูกเพิ่มโดยคุณ (ไม่ได้มาจากไฟล์สแกน)",
-        logs: ["ไม่มีข้อมูลจากไฟล์สแกนในวันนี้"], _uid: `${emp.empId}_${date}_m`, _manual: true, _draft: true
-      };
-      openDrawer(pendingManualRec._uid);
     }
 
     function getFilteredRecords(ignoreDepotPos = false) {
@@ -4781,8 +4735,7 @@ body #drawer-panel.dr-modal { border-radius: 24px !important; max-height: min(92
       }
 
       const chip = (cls, uid, inner, title) => {
-        const rr = mxRecByUid[uid], sb = rr ? mxSendBadge(rr) : "", mn = rr && rr._manual ? mxManualBadge(rr) : "";
-        if (rr && rr._manual) title = mxManualTip(rr) + "\n" + title;
+        const rr = mxRecByUid[uid], sb = rr ? mxSendBadge(rr) : "";
         const sObj = rr ? sendOf(rr.empId, rr.date) : null;
         const sendSt = !sObj ? "unsent" : (sObj.status === "sent" && sObj.rr_status === "pending" ? "req" : (sObj.status === "sent" ? "sent" : (sObj.status === "returned" ? "returned" : "unsent")));
         let pk = "", ck = "", kAttr = "";
@@ -4790,7 +4743,7 @@ body #drawer-panel.dr-modal { border-radius: 24px !important; max-height: min(92
           const key = sendKey(rr.empId, rr.date);
           pk = ` mx-pick${sendSel.has(key) ? " mx-picked" : ""}`; ck = `<i class="mx-ck"></i>`; kAttr = ` data-key="${escapeAttr(key)}"`;
         }
-        return `<button type="button" class="cell-badge mx-chip ${cls}${pk}" data-uid="${uid}" data-send-st="${sendSt}"${kAttr} title="${escapeAttr(title)}">${inner}${sb}${mn}${ck}</button>`;
+        return `<button type="button" class="cell-badge mx-chip ${cls}${pk}" data-uid="${uid}" data-send-st="${sendSt}"${kAttr} title="${escapeAttr(title)}">${inner}${sb}${ck}</button>`;
       };
       const tileFor = (hours) => hours > 12 ? "mx-high" : (hours >= 8 ? "mx-mid" : "mx-low");
 
@@ -4826,14 +4779,12 @@ body #drawer-panel.dr-modal { border-radius: 24px !important; max-height: min(92
           const edAttr = canCell ? ` data-emp="${escapeAttr(emp.empId)}" data-d="${d}" data-code="${offCode}"` : "";
           const dirtyCls = canCell && offDirty && (offSaved[String(d)] || "") !== offCode ? " mx-dirty" : "";
           if (!items?.length) {
-            const canAddDay = Boolean(mxMonthKey && canUserEditDrawer() && !dayInfo[d].na);   // วันที่ไม่มีข้อมูลสแกน → เพิ่มเวลาเองได้
-            const emptyEd = (canCell || canAddDay) ? ` data-emp="${escapeAttr(emp.empId)}" data-d="${d}" data-code="${offCode}"${canAddDay ? ' data-add="1"' : ""}` : "";
-            const emptyCls = `${tdCls}${canCell || canAddDay ? " mx-clk" : ""}${dirtyCls}`;
+            const emptyCls = `${tdCls}${canCell ? " mx-clk" : ""}${dirtyCls}`;
             row += offCode
-              ? `<td class="${emptyCls}"${emptyEd}><span class="mx-off mx-off-${offCode}${dayInfo[d].wd !== null && wkSetE.has(dayInfo[d].wd) && (offCode === "H" || offCode === "P") ? " mx-rule" : ""}" title="${escapeAttr(DAYOFF[offCode].tip + (dayInfo[d].wd !== null && wkSetE.has(dayInfo[d].wd) ? " (หยุดประจำสัปดาห์)" : "") + (hdMetaTip(offId, d, offCode) ? "\n" + hdMetaTip(offId, d, offCode) : ""))}">${DAYOFF[offCode].label}</span></td>`
+              ? `<td class="${emptyCls}"${edAttr}><span class="mx-off mx-off-${offCode}${dayInfo[d].wd !== null && wkSetE.has(dayInfo[d].wd) && (offCode === "H" || offCode === "P") ? " mx-rule" : ""}" title="${escapeAttr(DAYOFF[offCode].tip + (dayInfo[d].wd !== null && wkSetE.has(dayInfo[d].wd) ? " (หยุดประจำสัปดาห์)" : "") + (hdMetaTip(offId, d, offCode) ? "\n" + hdMetaTip(offId, d, offCode) : ""))}">${DAYOFF[offCode].label}</span></td>`
               : (dayInfo[d].ph
-                ? `<td class="${emptyCls}"${emptyEd}><span class="mx-off mx-off-P mx-auto" title="${escapeAttr("วันนักขัตฤกษ์: " + dayInfo[d].ph + "\n(ใส่ให้อัตโนมัติตามปฏิทินบริษัท)")}">นักขัต</span></td>`
-                : `<td class="${emptyCls}"${emptyEd}></td>`);
+                ? `<td class="${emptyCls}"${edAttr}><span class="mx-off mx-off-P mx-auto" title="${escapeAttr("วันนักขัตฤกษ์: " + dayInfo[d].ph + "\n(ใส่ให้อัตโนมัติตามปฏิทินบริษัท)")}">นักขัต</span></td>`
+                : `<td class="${emptyCls}"${edAttr}></td>`);
             continue;
           }
 
@@ -4952,7 +4903,7 @@ body #drawer-panel.dr-modal { border-radius: 24px !important; max-height: min(92
       tbody.innerHTML = list.map(r => {
         const stCls = r.adj ? "text-emerald-600 font-semibold" : r.calc.status === "cross" ? "text-indigo-600 font-semibold" : r.calc.status === "missing" ? "text-amber-600 font-semibold" : "text-rose-600 font-semibold";
         const sr = sendOf(r.empId, r.date);
-        const stTxt = sr && sr.status === "sent" ? "🔒 ส่งให้ค่าเที่ยวแล้ว" : sr && sr.status === "returned" ? "↩ ถูกตีกลับ" : r._manual ? "➕ เพิ่มเวลาเอง • รอส่ง" : r.adj ? ({ officer: "Adjust โดยค่าเที่ยวแล้ว", admin: "บันทึกโดยผู้ดูแลระบบ" }[actorRoleOf(r.adj)] || "ตรวจสอบแล้ว • รอส่ง") : r.calc.label;
+        const stTxt = sr && sr.status === "sent" ? "🔒 ส่งให้ค่าเที่ยวแล้ว" : sr && sr.status === "returned" ? "↩ ถูกตีกลับ" : r.adj ? ({ officer: "Adjust โดยค่าเที่ยวแล้ว", admin: "บันทึกโดยผู้ดูแลระบบ" }[actorRoleOf(r.adj)] || "ตรวจสอบแล้ว • รอส่ง") : r.calc.label;
         const startTxt = r.inTime ? `${formatDateDMY(r.inDate)} ${r.inTime}` : "-";
         const endTxt = r.outTime ? `${formatDateDMY(r.outDate)} ${r.outTime}` : "-";
         const driverPill = r.adj ? `<span class="ml-1.5 px-2 py-0.5 rounded-full text-[11px] font-bold ${r.driverCount === 2 ? 'bg-sky-100 text-sky-700' : 'bg-emerald-100 text-emerald-700'}">${r.driverCount} คน</span>` : "";
@@ -5119,7 +5070,6 @@ body #drawer-panel.dr-modal { border-radius: 24px !important; max-height: min(92
         const prevAdj = adjustmentsMap[adjId] || null;
         await deleteDoc(doc(db, "adjustments", adjId));
         delete adjustmentsMap[adjId];
-        syncManualRecords();
         if (prevAdj) logActivity({ action: "adjust_revert", month: String(prevAdj.date || "").slice(0, 7), emp_id: prevAdj.emp_id, emp_name: prevAdj.emp_name || "", depot: prevAdj.depot || "", date: prevAdj.date, prev: actSnap(prevAdj) });
         renderAll();
         showToast(`คืนค่าเดิมของ ${labelName} เรียบร้อยแล้ว`);
@@ -5422,7 +5372,7 @@ body #drawer-panel.dr-modal { border-radius: 24px !important; max-height: min(92
 
 
     function openDrawer(uid) {
-      const raw = attendanceData.find(r => r._uid === uid) || (pendingManualRec && pendingManualRec._uid === uid ? pendingManualRec : null);
+      const raw = attendanceData.find(r => r._uid === uid);
       if (!raw) return;
       const adjKey = `${raw.empId}_${raw.date}`, adj = adjustmentsMap[adjKey];
       activeEditContext = { ...raw, adjKey };
@@ -5474,7 +5424,6 @@ body #drawer-panel.dr-modal { border-radius: 24px !important; max-height: min(92
       document.getElementById("edit-out-date").value = adj?.out_date || raw.outDate || raw.date;
       document.getElementById("edit-out").value = adj ? adj.out_time : (raw.outTime || "");
       document.getElementById("edit-note").value = adj?.note || "";
-      document.getElementById("edit-note").placeholder = raw._manual ? "เหตุผลที่เพิ่มเวลา เช่น พขร. ลืมสแกนทั้งเข้าและออก (จำเป็นต้องระบุ)" : "";
 
       let d1o = "23:59", d2i = "00:00";
       if (adj?.d1_out_time) d1o = adj.d1_out_time;
@@ -5495,7 +5444,6 @@ body #drawer-panel.dr-modal { border-radius: 24px !important; max-height: min(92
       const revertInDrawerBtn = document.getElementById("btn-revert-in-drawer");
       if (revertInDrawerBtn) {
         revertInDrawerBtn.classList.toggle("hidden", !adj || !canEdit);
-        revertInDrawerBtn.textContent = adj && adj.manual_add ? "ลบรายการที่เพิ่ม" : "คืนค่าเดิม";
       }
 
       ["edit-in-date", "edit-in", "edit-out-date", "edit-out", "edit-d1-out", "edit-d2-in", "s1-date", "s1-in", "s2-date", "s2-out", "btn-split-midnight", "btn-clear-split", "edit-note", "btn-driver-1", "btn-driver-2", "btn-submit-drawer"].forEach(id => {
@@ -5518,7 +5466,6 @@ body #drawer-panel.dr-modal { border-radius: 24px !important; max-height: min(92
     }
 
     function closeDrawer() {
-      pendingManualRec = null;
       document.getElementById("drawer-backdrop").classList.add("hidden");
     }
 
@@ -5531,12 +5478,6 @@ body #drawer-panel.dr-modal { border-radius: 24px !important; max-height: min(92
 
       if (!inTime || !outTime) {
         errBox.textContent = "กรุณาระบุเวลาเข้าและเวลาออกให้ครบถ้วน";
-        errBox.classList.remove("hidden");
-        return;
-      }
-
-      if (activeEditContext._manual && !document.getElementById("edit-note").value.trim()) {
-        errBox.textContent = "กรุณาระบุเหตุผลที่เพิ่มเวลาเอง เช่น พขร. ลืมสแกนทั้งเข้าและออก";
         errBox.classList.remove("hidden");
         return;
       }
@@ -5617,7 +5558,6 @@ body #drawer-panel.dr-modal { border-radius: 24px !important; max-height: min(92
           adjusted_by_officer: isOfficerMode,
           updated_by_role: actorRole,
           note: document.getElementById("edit-note").value.trim(),
-          ...manualFieldsFor(activeEditContext),
           updated_by: currentUser.email.toLowerCase(),
           updated_at_text: formatNowDMY(),
           updated_at: serverTimestamp()
@@ -5626,16 +5566,15 @@ body #drawer-panel.dr-modal { border-radius: 24px !important; max-height: min(92
         const prevAdj = adjustmentsMap[activeEditContext.adjKey] || null;
         await setDoc(doc(db, "adjustments", activeEditContext.adjKey), payload);
         adjustmentsMap[activeEditContext.adjKey] = { ...payload, updated_at: Date.now() };
-        syncManualRecords();
         logActivity({
           action: "adjust_save", month: String(activeEditContext.date).slice(0, 7),
           emp_id: activeEditContext.empId, emp_name: activeEditContext.name || "", depot: activeEditContext.depot || "", date: activeEditContext.date,
           scan: { in_date: activeEditContext.date, in_time: activeEditContext.inTime || "", out_date: activeEditContext.outDate || activeEditContext.date, out_time: activeEditContext.outTime || "" },
-          prev: prevAdj ? actSnap(prevAdj) : null, now: actSnap(payload), note: payload.note || "", manual_add: Boolean(activeEditContext._manual)
+          prev: prevAdj ? actSnap(prevAdj) : null, now: actSnap(payload), note: payload.note || ""
         });
         renderAll();
         showToast(
-          activeEditContext._manual ? "➕ เพิ่มเวลาเข้า-ออกเรียบร้อย — ระบบบันทึกว่าเพิ่มโดยคุณ (ไม่ได้มาจากไฟล์สแกน)" : actorRole === "depot"
+          actorRole === "depot"
             ? `บันทึกการตรวจสอบแล้ว (${driverCount} คน) • ยังไม่ได้ส่ง ไปกดส่งที่ตารางรายเดือน`
             : `บันทึกการ Adjust (${driverCount} คน) เรียบร้อยแล้ว`
         );
@@ -6162,7 +6101,7 @@ body #drawer-panel.dr-modal { border-radius: 24px !important; max-height: min(92
         if (base && Number(base.brk || 0) !== Number(n.brk || 0)) lines.push(rtDiff(`พัก ${Number(base.brk || 0).toFixed(2)} ชม.`, `พัก ${Number(n.brk || 0).toFixed(2)} ชม.`));
         if (n.d1 != null && n.d2 != null) lines.push(`<span class="rt-note">แบ่งวัน ${Number(n.d1).toFixed(1)} + ${Number(n.d2).toFixed(1)} ชม.</span>`);
         if (l.note) lines.push(`<span class="rt-note">หมายเหตุ: ${rtEsc(l.note)}</span>`);
-        return { by: l.by, role: l.role, at: l.at_ms, kind: "edit", label: l.manual_add && !l.prev ? "เพิ่มเวลาเอง (ไม่มีข้อมูลสแกน)" : (l.prev ? "แก้ไขข้อมูลอีกครั้ง" : "แก้ไขเวลา / ส่งให้ค่าเที่ยว"), lines };
+        return { by: l.by, role: l.role, at: l.at_ms, kind: "edit", label: l.prev ? "แก้ไขข้อมูลอีกครั้ง" : "แก้ไขเวลา / ส่งให้ค่าเที่ยว", lines };
       });
       if (!logs.length && r.adj) {   // ข้อมูลเก่าก่อนมีระบบเก็บประวัติ: มีแค่ครั้งล่าสุด
         const oldR = `${r.origInTime || "-"} - ${r.origOutTime || "-"}`, newR = `${r.inTime || "-"} - ${r.outTime || "-"}`;
@@ -7218,8 +7157,6 @@ body #drawer-panel.dr-modal { border-radius: 24px !important; max-height: min(92
         document.body.appendChild(mxPopEl);
         mxPopEl.addEventListener("mousedown", (e) => e.stopPropagation());
         mxPopEl.addEventListener("click", (e) => {
-          const ad = e.target.closest('button[data-act="addtime"]');
-          if (ad && mxPopTd) { const td0 = mxPopTd; mxHidePop(); openManualAdd(td0); return; }
           const b = e.target.closest("button[data-code]");
           if (!b || !mxPopTd) return;
           const td2 = mxPopTd;
@@ -7234,13 +7171,8 @@ body #drawer-panel.dr-modal { border-radius: 24px !important; max-height: min(92
       const d = parseInt(td.dataset.d, 10), m = parseInt(mxMonthCur.slice(5, 7), 10);
       const cur = td.dataset.code || "";
       const item = (code, dot, label) => `<button type="button" data-code="${code}" class="${cur === code ? "cur" : ""}"><i class="hd-dot hd-${dot}"></i>${label}</button>`;
-      const offItems = hdCanEdit()
-        ? item("H", "H", "หยุด") + item("P", "P", "นักขัต") + item("T", "T", "อบรม") + item("M", "M", "PM") + item("L", "L", "ลา") + item("", "X", "ล้างวันหยุด")
-        : "";
-      const addItem = td.dataset.add === "1"
-        ? `<button type="button" class="mx-pop-add" data-act="addtime"><span class="mx-pop-ico">➕</span>เพิ่มเวลาเข้า-ออก (ลืมสแกน)</button>${offItems ? '<div class="mx-pop-sep"></div>' : ""}`
-        : "";
-      mxPopEl.innerHTML = `<div class="mx-pop-t">${hdEsc(emp.name)} • ${d} ${THAI_MONTHS_FULL[m - 1]}</div>` + addItem + offItems;
+      mxPopEl.innerHTML = `<div class="mx-pop-t">${hdEsc(emp.name)} • ${d} ${THAI_MONTHS_FULL[m - 1]}</div>`
+        + item("H", "H", "หยุด") + item("P", "P", "นักขัต") + item("T", "T", "อบรม") + item("M", "M", "PM") + item("L", "L", "ลา") + item("", "X", "ล้างวันหยุด");
       mxPopTd = td;
       td.classList.add("mx-sel");
       mxPopEl.classList.remove("hidden");
@@ -7524,6 +7456,96 @@ body #drawer-panel.dr-modal { border-radius: 24px !important; max-height: min(92
     function hdDayLocked(empId, month, d) { return sendLockedFor(empId, `${month}-${hdPad(d)}`); }
     const sdWho = (e) => String(e || "").split("@")[0] || "-";
 
+    // =========================================================
+    // (ผู้ดูแลระบบ) ล้างประวัติการส่งให้ค่าเที่ยวทั้งหมด = ลบเอกสารทั้งหมดใน trip_sends
+    // =========================================================
+    let tcDocs = [];
+    const tcIsAdmin = () => Boolean(userProfile && userProfile.role === "admin");
+    function tcBackup() {
+      const payload = { exported_at: new Date().toISOString(), exported_by: currentUser && currentUser.email, collection: SEND_COL, count: tcDocs.length, docs: tcDocs.map(x => ({ id: x.id, data: x.data })) };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `สำรอง_trip_sends_${new Date().toISOString().slice(0, 16).replace(/[:T]/g, "-")}.json`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    }
+    function tcRender() {
+      const box = document.getElementById("tc-result");
+      box.classList.remove("hidden");
+      const n = tcDocs.length;
+      if (!n) { box.innerHTML = `<div class="rounded-xl bg-emerald-50 text-emerald-800 text-sm font-semibold px-4 py-3">ไม่มีรายการส่งค้างอยู่เลย (0 รายการ) ✓</div>`; return; }
+      const by = (f) => { const m = {}; tcDocs.forEach(x => { const k = f(x.data) || "-"; m[k] = (m[k] || 0) + 1; }); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
+      const st = by(d => d.status === "returned" ? "ถูกตีกลับ" : (d.rr_status === "pending" ? "ขอตีกลับ (รอค่าเที่ยว)" : "ส่งแล้ว"));
+      const dp = by(d => d.depot);
+      const chips = (arr) => arr.map(([k, v]) => `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-sm"><b>${escapeAttr(k)}</b> ${v.toLocaleString()}</span>`).join(" ");
+      box.innerHTML = `
+        <div class="rounded-xl border border-rose-200 bg-rose-50/60 p-4">
+          <div class="text-base font-bold text-rose-800">พบ ${n.toLocaleString()} รายการ ที่จะถูกลบ</div>
+          <div class="mt-2 flex flex-wrap gap-2">${chips(st)}</div>
+          <div class="mt-2 flex flex-wrap gap-2">${chips(dp)}</div>
+          <div class="mt-4 flex flex-wrap items-center gap-3">
+            <input id="tc-confirm" type="text" autocomplete="off" placeholder="พิมพ์คำว่า ล้างทั้งหมด เพื่อยืนยัน" class="h-10 w-72 px-3 rounded-xl border border-slate-300 bg-white text-sm" />
+            <button type="button" id="tc-run" disabled class="h-10 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold cursor-pointer transition disabled:opacity-40 disabled:cursor-not-allowed">ล้างทั้งหมด (${n.toLocaleString()} รายการ)</button>
+            <button type="button" id="tc-save" class="h-10 px-4 rounded-xl border border-slate-300 bg-white text-sm font-semibold cursor-pointer">ดาวน์โหลดสำรองอย่างเดียว</button>
+          </div>
+        </div>`;
+      const inp = document.getElementById("tc-confirm"), run = document.getElementById("tc-run");
+      inp.addEventListener("input", () => { run.disabled = inp.value.trim() !== "ล้างทั้งหมด"; });
+      document.getElementById("tc-save").addEventListener("click", tcBackup);
+      run.addEventListener("click", tcRun);
+    }
+    async function tcScan() {
+      if (!tcIsAdmin()) return;
+      const st = document.getElementById("tc-status");
+      st.textContent = "กำลังนับ…";
+      try {
+        const snap = await getDocs(collection(db, SEND_COL));
+        tcDocs = snap.docs.map(d => ({ id: d.id, data: d.data() }));
+        st.textContent = "";
+        tcRender();
+      } catch (err) {
+        st.innerHTML = `<span class="text-rose-700">นับไม่ได้: ${escapeAttr(err && err.message || err)}</span>`;
+      }
+    }
+    async function tcRun() {
+      if (!tcIsAdmin() || !tcDocs.length) return;
+      const run = document.getElementById("tc-run"), st = document.getElementById("tc-status");
+      if (!confirm(`ยืนยันครั้งสุดท้าย: ลบประวัติการส่งทั้งหมด ${tcDocs.length.toLocaleString()} รายการ ทุกคลัง?\nลบแล้วกู้คืนไม่ได้ (ระบบจะดาวน์โหลดไฟล์สำรองให้ก่อน)`)) return;
+      run.disabled = true;
+      tcBackup();
+      let done = 0;
+      try {
+        for (let i = 0; i < tcDocs.length; i += 400) {
+          const chunk = tcDocs.slice(i, i + 400), b = writeBatch(db);
+          chunk.forEach(x => b.delete(doc(db, SEND_COL, x.id)));
+          await b.commit();
+          done += chunk.length;
+          st.textContent = `กำลังลบ… ${done.toLocaleString()} / ${tcDocs.length.toLocaleString()}`;
+        }
+      } catch (err) {
+        const denied = /permission/i.test(String(err && err.message));
+        st.innerHTML = `<span class="text-rose-700">${denied
+          ? `ลบไม่ได้ (ลบไปแล้ว ${done} รายการ): Rules ของ <b>trip_sends</b> ยังห้ามลบ กรุณาเปลี่ยน <code>allow delete: if false;</code> เป็น <code>allow delete: if isAdmin();</code> ชั่วคราว แล้วกดใหม่`
+          : `ลบไม่สำเร็จ (ลบไปแล้ว ${done} รายการ): ${escapeAttr(err && err.message || err)}`}</span>`;
+        run.disabled = false;
+        return;
+      }
+      const total = tcDocs.length;
+      tripSendMap = {};
+      if (typeof ibSel !== "undefined" && ibSel.clear) ibSel.clear();
+      if (typeof dsSel !== "undefined" && dsSel.clear) dsSel.clear();
+      if (typeof logActivity === "function") logActivity({ action: "trip_sends_cleared", month: "", count: total });
+      tcDocs = [];
+      st.textContent = "";
+      const box = document.getElementById("tc-result");
+      box.classList.remove("hidden");
+      box.innerHTML = `<div class="rounded-xl bg-emerald-50 text-emerald-800 text-sm font-semibold px-4 py-3">ล้างเรียบร้อย ${total.toLocaleString()} รายการ ✓ ทุกรายการกลับเป็น "ยังไม่ส่ง" • ให้ผู้ใช้คนอื่นรีเฟรชหน้าเว็บ 1 ครั้ง</div>`;
+      showToast(`ล้างประวัติการส่งให้ค่าเที่ยวแล้ว ${total.toLocaleString()} รายการ`);
+      renderAll();
+    }
+    document.getElementById("tc-scan").addEventListener("click", tcScan);
+
     function mxSendBadge(r) {
       const s = sendOf(r.empId, r.date);
       if (!s) return "";
@@ -7764,7 +7786,7 @@ body #drawer-panel.dr-modal { border-radius: 24px !important; max-height: min(92
           emp_id: r.empId, emp_name: r.name || "", position: r.position || "", depot: r.depot || "", date: r.date, month: String(r.date).slice(0, 7),
           status: "sent", batch_id: batchId, batch_label: label || "",
           hours: Math.round((r.calc.total || 0) * 100) / 100, normal: Math.round((r.calc.normal || 0) * 100) / 100, ot: Math.round((r.calc.ot || 0) * 100) / 100,
-          driver_count: r.driverCount === 2 ? 2 : 1, in_time: r.inTime || "", out_time: r.outTime || "", adjusted: Boolean(r.adj), manual_add: Boolean(r._manual), added_by: r._manual ? (r.manualBy || "") : "", flagged: Boolean(r.isPending), note: (r.isPending && r.calc && r.calc.label) || "",
+          driver_count: r.driverCount === 2 ? 2 : 1, in_time: r.inTime || "", out_time: r.outTime || "", adjusted: Boolean(r.adj), flagged: Boolean(r.isPending), note: (r.isPending && r.calc && r.calc.label) || "",
           sent_by: by, sent_by_role: role, sent_at_text: nowText, return_count: (prev && prev.return_count) || 0, events: ev
         } };
       });
@@ -8403,12 +8425,9 @@ body #drawer-panel.dr-modal { border-radius: 24px !important; max-height: min(92
     document.getElementById("btn-revert-in-drawer").addEventListener("click", () => {
       if (!activeEditContext || !canUserEditDrawer()) return;
       const { adjKey, empId, name, date } = activeEditContext;
-      const isMan = Boolean(activeEditContext._manual);
       openConfirmModal(
-        isMan ? "ยืนยันลบรายการที่เพิ่มเอง" : "ยืนยันยกเลิกการแก้ไขและคืนค่าเดิม",
-        isMan
-          ? `ต้องการลบเวลาที่เพิ่มเองของ ${empId} ${name} (วันที่ ${formatDateDMY(date)}) ใช่หรือไม่? วันนั้นจะกลับเป็นไม่มีข้อมูล`
-          : `ต้องการยกเลิกการแก้ไขของ ${empId} ${name} (วันที่ ${formatDateDMY(date)}) และคืนค่ากลับเป็นเวลาเดิมจากไฟล์สแกนใช่หรือไม่?`,
+        "ยืนยันยกเลิกการแก้ไขและคืนค่าเดิม",
+        `ต้องการยกเลิกการแก้ไขของ ${empId} ${name} (วันที่ ${formatDateDMY(date)}) และคืนค่ากลับเป็นเวลาเดิมจากไฟล์สแกนใช่หรือไม่?`,
         async () => {
           await revertAdjustment(adjKey, `${empId} ${name}`);
           closeDrawer();
